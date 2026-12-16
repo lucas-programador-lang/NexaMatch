@@ -866,3 +866,30 @@ main .pending-item {
     #profiles-grid .card,
     #matches-content .grid .card { animation: none; }
 }
+
+/* ==========================================================
+   CORREÇÕES (v11.1)
+   ========================================================== */
+
+/* o menu do computador herdava top/right do estilo antigo e ficava
+   deslocado para baixo e para a esquerda */
+@media (min-width: 861px) {
+    header nav,
+    header nav.nx-ready {
+        top: auto;
+        right: auto;
+        left: auto;
+        bottom: auto;
+        margin: 0;
+    }
+}
+
+/* estado vazio do Descobrir: o ícone e o texto voltam ao centro */
+#profiles-grid > .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 34rem;
+    margin: 1.5rem auto;
+}
