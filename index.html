@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexaMatch</title>
-    <link rel="stylesheet" href="style.css?v=20261119a">
+    <meta name="theme-color" content="#0d0b1c">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="style.css?v=20261216a">
+    <!-- Tema visual (cores, fundo, menus). Vem depois do style.css para valer por cima. -->
+    <link rel="stylesheet" href="theme.css?v=20261216a">
     <!-- Só entra quem estiver logado: o script.js confere o login no Firebase e, se
          não houver, manda para o login. Até lá a página fica escondida (se algo falhar,
          ela aparece depois de 6 segundos para você ver o que está acontecendo). -->
@@ -148,7 +154,7 @@
     <!-- Aviso rápido (ex.: "Deu match!") -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="background.js?v=20261113a" defer></script>
+    <script src="background.js?v=20261216a" defer></script>
     <script src="nav.js?v=20261112c" defer></script>
     <script src="drawer.js?v=20261119a" defer></script>
     <script src="swipe.js?v=20261114a" defer></script>
