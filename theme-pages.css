@@ -1,0 +1,780 @@
+/* ==========================================================
+   NexaMatch — theme-pages.css (v12 · páginas internas)
+   Vem DEPOIS do theme.css. Redesenha por cima:
+   • Meus Matches   • Mensagens   • Avisos   • Meu Perfil
+   Mesma linguagem do resto do app:
+   – superfícies sólidas (ameixa) com borda fina, sem brilho
+   – nada girando, pulsando ou piscando
+   – cor de destaque (rosé → orquídea) só em ações e contadores
+   – títulos e rótulos em letra normal (sem caixa-alta)
+   – verde só para "online" e "completo"; amarelo só para "pendente"
+   ========================================================== */
+
+:root {
+    --mint: #5be3b0;
+    --amber: #ffd58a;
+}
+
+/* ==========================================================
+   MEUS MATCHES
+   ========================================================== */
+main .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: #fff;
+}
+
+main .section-title .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--hair-2);
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+main .section-hint {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--hair);
+    border-radius: 1.1rem;
+    color: var(--text-muted);
+}
+
+#matches-content .grid {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.25rem;
+}
+
+/* bio: sem a barra rosa do lado, só o texto */
+#matches-content .grid .card-info { padding: 0.9rem 0.85rem 0.85rem; }
+
+#matches-content .grid .card-info p {
+    height: auto;
+    min-height: 2.6rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* botões do cartão: "Ver perfil" neutro, "Mensagem" em destaque */
+#matches-content .grid .btn-view,
+#matches-content .btn-view {
+    min-height: 2.8rem;
+    color: #fff;
+    background: var(--tint);
+    border: 1px solid var(--hair-2);
+    border-radius: 0.95rem;
+    font-weight: 600;
+}
+
+#matches-content .grid .btn-msg,
+#matches-content .btn-msg {
+    min-height: 2.8rem;
+    color: #fff;
+    background: var(--grad-brand);
+    border: 0;
+    border-radius: 0.95rem;
+    font-weight: 700;
+    box-shadow: 0 12px 22px -14px rgba(255, 79, 163, 0.8);
+}
+
+#matches-content .btn-msg:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+#matches-content .btn-unmatch,
+main .btn-unmatch {
+    min-height: 2.5rem;
+    color: #ff9fbf;
+    background: transparent;
+    border: 1px solid var(--hair-2);
+    border-radius: 0.95rem;
+    font-weight: 600;
+}
+
+#matches-content .btn-unmatch:hover,
+main .btn-unmatch:hover {
+    color: #fff;
+    background: rgba(255, 79, 163, 0.14);
+    border-color: rgba(255, 79, 163, 0.5);
+    box-shadow: none;
+}
+
+/* quem curtiu e ainda não respondeu */
+main .pending-item {
+    background: var(--plum);
+    border: 1px solid var(--hair);
+    border-radius: 1.2rem;
+    box-shadow: none;
+}
+
+main .pending-item:hover { border-color: var(--hair-2); transform: none; }
+
+/* ==========================================================
+   AVISOS
+   ========================================================== */
+main .notification-chip {
+    color: #d8d3f5;
+    background: var(--tint);
+    border: 1px solid var(--hair-2);
+    font-weight: 600;
+}
+
+main .notification-chip.chip-new {
+    color: #fff;
+    background: var(--grad-brand);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* data do grupo: frase comum, em vez de caixa-alta espaçada */
+main .notification-day {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #a39fc9;
+}
+
+main .notification-list { gap: 0.6rem; }
+
+main .notification-item {
+    padding: 0.9rem 1.1rem 0.9rem 1.3rem;
+    background: var(--plum);
+    border: 1px solid var(--hair);
+    border-radius: 1.3rem;
+    box-shadow: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+main .notification-item:hover { border-color: var(--hair-2); }
+
+/* faixa do lado: curta e arredondada, sempre na cor da marca */
+main .notification-item::after,
+main .notification-item.is-match::after {
+    inset: 1.1rem auto 1.1rem 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--grad-brand);
+    opacity: 0.35;
+}
+
+/* não lido: um véu rosa e a faixa acesa, sem contorno brilhando */
+main .notification-item.unread,
+main .notification-item.is-match.unread {
+    background:
+        linear-gradient(90deg, rgba(255, 79, 163, 0.09), transparent 45%),
+        var(--plum);
+    border-color: var(--hair-2);
+    box-shadow: none;
+}
+
+main .notification-item.unread::after,
+main .notification-item.is-match.unread::after { opacity: 1; }
+
+main .notification-kind,
+main .notification-item.is-match .notification-kind {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--rose-ink);
+}
+
+main .notification-item.is-like .notification-kind { color: #cdbdff; }
+
+main .notification-title {
+    font-size: 1.02rem;
+    color: #f1eefc;
+}
+
+/* o nome da pessoa: branco forte, sem degradê */
+main .notification-title b,
+main .notification-title strong,
+main .notification-title em,
+main .notification-title span {
+    background: none;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    font-style: normal;
+    font-weight: 700;
+}
+
+main .notification-meta { color: #9b97c2; }
+
+/* foto sem anel de degradê */
+.notification-avatar,
+.notification-item.unread .notification-avatar {
+    width: 3.6rem;
+    height: 3.6rem;
+    padding: 0;
+    background: none;
+}
+
+.notification-avatar img {
+    border: 2px solid var(--hair-2);
+    box-shadow: none;
+}
+
+.notification-item.unread .notification-avatar img { border-color: var(--pink); }
+
+.notification-type-icon {
+    width: 1.45rem;
+    height: 1.45rem;
+    border: 2.5px solid var(--plum);
+}
+
+main .notification-actions button { border-radius: 0.95rem; }
+
+/* ==========================================================
+   MENSAGENS
+   ========================================================== */
+#messages-content .chat-shell { gap: 1rem; }
+
+/* painéis: sólidos, sem a borda de luz girando */
+#messages-content .chat-list,
+#messages-content .chat-window {
+    background: var(--plum);
+    border: 1px solid var(--hair);
+    border-radius: 1.5rem;
+    box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.85);
+}
+
+#messages-content .chat-list::before,
+#messages-content .chat-window::before,
+#messages-content .chat-window::after { display: none; }
+
+#messages-content .chat-list { padding: 0.9rem; }
+
+/* título da lista */
+main .chat-list-title { padding: 0.5rem 0.4rem 0.75rem; }
+
+main .chat-list-title strong {
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #cfcaf2;
+}
+
+main .chat-list-title .count {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--hair-2);
+}
+
+/* ----- saldo / ganhos ----- */
+#messages-content .wallet-bar,
+#messages-content .wallet-bar.earn {
+    margin: 0 0 0.9rem;
+    padding: 0.95rem 1rem;
+    background: linear-gradient(180deg, var(--plum-2), #181431);
+    border: 1px solid var(--hair-2);
+    border-radius: 1.2rem;
+    box-shadow: none;
+}
+
+#messages-content .wallet-bar.earn { border-color: rgba(255, 213, 138, 0.3); }
+
+#messages-content .wallet-bar::before,
+#messages-content .wallet-bar::after,
+#messages-content .wallet-bar.earn::before,
+#messages-content .wallet-bar button::before,
+#messages-content .wallet-bar button::after { display: none; }
+
+#messages-content .wallet-bar small,
+main .wallet-bar small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #a39fc9;
+}
+
+#messages-content .wallet-bar strong,
+main .wallet-bar strong {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+#messages-content .wallet-bar button,
+main .wallet-bar button {
+    background: var(--grad-brand);
+    border-radius: 0.9rem;
+    box-shadow: 0 10px 20px -12px rgba(255, 79, 163, 0.85);
+}
+
+#messages-content .wallet-bar button:hover { filter: brightness(1.07); }
+
+#messages-content .wallet-bar.earn span { color: var(--amber); font-weight: 600; }
+
+/* ----- lista de conversas ----- */
+#messages-content .chat-item {
+    margin: 0.15rem 0;
+    padding: 0.75rem 0.8rem;
+    border-radius: 1.1rem;
+}
+
+#messages-content .chat-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: transparent;
+    transform: none;
+}
+
+#messages-content .chat-item.active {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--hair-2);
+    box-shadow: none;
+}
+
+#messages-content .chat-item.active::after {
+    background: var(--grad-brand);
+    box-shadow: none;
+}
+
+#messages-content .chat-item .chat-avatar,
+#messages-content .chat-item.active .chat-avatar { box-shadow: none; }
+
+#messages-content .chat-item .chat-avatar img,
+#messages-content .chat-item.active .chat-avatar img {
+    border: 2px solid var(--hair-2);
+    box-shadow: none;
+}
+
+#messages-content .chat-item.active .chat-avatar img { border-color: rgba(255, 255, 255, 0.4); }
+#messages-content .chat-item.has-unread .chat-avatar img { border-color: var(--pink); }
+
+#messages-content .chat-item-info strong { font-family: var(--font-display); font-weight: 700; }
+#messages-content .chat-item-info > span:not(.chat-tag) { color: #9b97c2; }
+#messages-content .chat-item.has-unread .chat-item-meta small { color: var(--rose-ink); }
+
+#messages-content .unread-badge,
+#messages-content .chat-item .unread-badge {
+    background: var(--grad-brand);
+    box-shadow: none;
+    animation: none;
+}
+
+/* ----- cabeçalho da conversa ----- */
+#messages-content .chat-header {
+    background: transparent;
+    border-bottom: 1px solid var(--hair);
+}
+
+#messages-content .chat-header .chat-avatar img {
+    border: 2px solid var(--hair-2);
+    box-shadow: none;
+}
+
+#messages-content .chat-header .chat-avatar::before,
+#messages-content .chat-header .chat-avatar::after { display: none; }
+
+#messages-content .chat-header-info strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* cidade e "visto": pino discreto, sem azul-ciano */
+#messages-content #chat-sub .sub-loc svg,
+#messages-content #chat-sub .sub-seen svg {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #cfcaf2;
+    box-shadow: none;
+}
+
+#messages-content .chat-header .btn-view {
+    background: var(--tint);
+    border: 1px solid var(--hair-2);
+    box-shadow: none;
+}
+
+#messages-content .chat-header .btn-view:hover { background: rgba(255, 255, 255, 0.11); }
+
+/* avisos dentro da conversa */
+#messages-content .chat-banner {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hair);
+    box-shadow: none;
+}
+
+/* ----- mensagens ----- */
+#messages-content .chat-thread { padding: 1.1rem 1.2rem; }
+
+#messages-content .bubble.me {
+    background: linear-gradient(135deg, #8b5cf6 0%, #d24f9d 100%);
+    box-shadow: none;
+}
+
+#messages-content .bubble.them {
+    background: var(--plum-3);
+    border: 1px solid var(--hair);
+    color: #f1eefc;
+}
+
+#messages-content .thread-day span,
+main .thread-day span {
+    color: #a39fc9;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--hair);
+    box-shadow: none;
+    letter-spacing: 0;
+}
+
+/* ----- barra de digitar ----- */
+#messages-content .chat-form {
+    margin: 0.5rem 0.9rem 0.9rem;
+    background: var(--plum-2);
+    border: 1px solid var(--hair-2);
+    box-shadow: none;
+}
+
+#messages-content .chat-form:focus-within {
+    border-color: rgba(255, 79, 163, 0.55);
+    box-shadow: 0 0 0 3px rgba(255, 79, 163, 0.14);
+}
+
+#messages-content .chat-attach { color: #cfcaf2; }
+#messages-content .chat-attach:hover { background: rgba(255, 255, 255, 0.08); }
+
+#messages-content .chat-send {
+    background: var(--grad-brand);
+    box-shadow: 0 10px 18px -10px rgba(255, 79, 163, 0.85);
+    animation: none;
+}
+
+#messages-content .chat-placeholder::before { animation: none; }
+
+/* ==========================================================
+   MEU PERFIL
+   ========================================================== */
+
+/* ----- topo ----- */
+.me-page .me-hero {
+    background: var(--plum);
+    border: 1px solid var(--hair);
+    border-radius: 1.7rem;
+    box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.85);
+}
+
+.me-page .me-banner {
+    height: 7.5rem;
+    background:
+        radial-gradient(28rem 9rem at 12% 0%, rgba(139, 92, 246, 0.4), transparent 70%),
+        radial-gradient(24rem 9rem at 100% 0%, rgba(255, 79, 163, 0.26), transparent 70%);
+    background-size: auto;
+    animation: none;
+}
+
+/* avatar: sem o anel colorido girando */
+main .me-page .me-avatar-wrap::before { display: none; }
+
+.me-page .me-avatar {
+    background: var(--grad-brand);
+    border: 4px solid var(--plum);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18), 0 18px 30px -16px rgba(0, 0, 0, 0.85);
+}
+
+.me-page .me-avatar-edit {
+    background: var(--plum-3);
+    border: 3px solid var(--plum);
+    box-shadow: 0 0 0 1px var(--hair-2);
+}
+
+.me-page .me-avatar-edit:hover {
+    background: var(--grad-brand);
+    transform: scale(1.08);
+}
+
+.me-page .me-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+/* etiquetas: @usuario, idade, cidade */
+.me-chip {
+    color: #e2def8;
+    background: var(--tint);
+    border: 1px solid var(--hair-2);
+}
+
+.me-chip.handle {
+    color: var(--rose-ink);
+    background: rgba(255, 79, 163, 0.1);
+    border-color: rgba(255, 79, 163, 0.32);
+}
+
+/* anel de progresso: rosé → orquídea, sem pulsar */
+.me-page .me-ring svg { animation: none; filter: none; }
+.me-page .me-ring .ring-bg { stroke: rgba(255, 255, 255, 0.1); }
+.me-page .me-ring stop:first-child { stop-color: #ff5fa8; }
+.me-page .me-ring stop:last-child { stop-color: #8b5cf6; }
+
+.me-page .me-ring b {
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.me-page .me-ring small {
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-size: 0.62rem;
+    color: #a39fc9;
+}
+
+/* ----- números: quatro cartões iguais, sem cor de arco-íris ----- */
+.me-page .me-stat {
+    --tone: #cdbdff;
+    gap: 0.9rem;
+    padding: 1.1rem 1.15rem 1.15rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--hair);
+    border-radius: 1.2rem;
+    box-shadow: none;
+}
+
+.me-page .me-stat::after { display: none; }
+
+.me-page .me-stat:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--hair-2);
+    box-shadow: none;
+}
+
+.me-page .me-stat > i {
+    color: var(--rose-ink);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--hair);
+    box-shadow: none;
+}
+
+.me-page .me-stat strong {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 700;
+}
+
+.me-page .me-stat span { color: #a39fc9; font-weight: 500; }
+.me-page .me-stat.is-zero strong { color: rgba(255, 255, 255, 0.45); }
+
+/* ----- atalhos das seções ----- */
+.me-tabs {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hair);
+    border-radius: 1.15rem;
+    box-shadow: none;
+}
+
+.me-tab { color: #a7a3cd; border: 0; }
+.me-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+.me-tab.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.11);
+    box-shadow: inset 0 0 0 1px var(--hair-2);
+}
+
+.me-tab:focus-visible { outline: 2px solid #ffb3d1; outline-offset: 2px; }
+
+.me-tab .dot { background: var(--amber); box-shadow: none; }
+.me-tab.done .dot { background: var(--mint); box-shadow: none; }
+
+/* ----- seções do formulário ----- */
+.me-page .me-step,
+.me-page #me-step-1,
+.me-page #me-step-2,
+.me-page #me-step-3,
+.me-page #me-step-4 { --sc: 255, 120, 180; }
+
+.me-page .me-step {
+    padding: 1.5rem 1.7rem 1.7rem;
+    background: var(--plum);
+    border: 1px solid var(--hair);
+    border-radius: 1.5rem;
+    box-shadow: none;
+}
+
+.me-page .me-step:hover,
+.me-page .me-step:focus-within,
+.me-page .me-step.done { border-color: var(--hair-2); }
+
+.me-page .me-step-head { border-bottom: 1px solid var(--hair); }
+
+.me-page .me-step-head > i,
+.me-page .me-step.done .me-step-head > i {
+    color: var(--rose-ink);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--hair-2);
+    box-shadow: none;
+}
+
+.me-page .me-step-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.me-page .me-step-head p { color: #a39fc9; }
+
+/* estado: "Pendente" amarelo e "Completo" verde, em letra normal */
+.me-page .me-step .me-step-state,
+.me-page .me-step.done .me-step-state {
+    height: 1.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--amber);
+    background: rgba(255, 213, 138, 0.08);
+    border: 1px solid rgba(255, 213, 138, 0.28);
+}
+
+.me-page .me-step.done .me-step-state {
+    color: var(--mint);
+    background: rgba(91, 227, 176, 0.08);
+    border-color: rgba(91, 227, 176, 0.3);
+}
+
+.me-page .me-count {
+    color: #d8d3f5;
+    background: var(--tint);
+    border: 1px solid var(--hair-2);
+}
+
+/* ----- campos ----- */
+.me-page .field > span { color: #d8d3f5; font-weight: 600; }
+
+.me-page .input-wrap,
+.me-page textarea {
+    background: rgba(8, 6, 22, 0.55);
+    border: 1px solid var(--hair-2);
+    border-radius: 0.95rem;
+}
+
+.me-page .input-wrap:focus-within,
+.me-page textarea:focus {
+    border-color: rgba(255, 79, 163, 0.6);
+    box-shadow: 0 0 0 4px rgba(255, 79, 163, 0.14);
+}
+
+.me-page .me-locked-note {
+    color: #a39fc9;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hair);
+}
+
+/* ----- interesses: etiquetas calmas, todas da mesma cor ----- */
+.me-page .chip-edit,
+.me-page .pv-body .chip,
+.me-page .chips > :nth-child(n) {
+    --c: 255, 255, 255;
+}
+
+.me-page .chip-edit,
+.me-page .pv-body .chip {
+    color: #f1eefc;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--hair-2);
+    box-shadow: none;
+}
+
+.me-page .chip-edit { animation: none; }
+
+.me-page .chip-edit:hover,
+.me-page .pv-body .chip:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.11);
+    box-shadow: none;
+}
+
+.me-page .chip-edit button { background: rgba(255, 255, 255, 0.14); }
+.me-page .chip-edit button:hover { background: var(--pink); }
+
+.me-page .me-suggest button { color: #cfcaf2; border-color: var(--hair-2); }
+.me-page .me-suggest button:hover { box-shadow: none; background: rgba(255, 255, 255, 0.07); }
+
+.me-page .btn-add { box-shadow: 0 10px 18px -12px rgba(255, 79, 163, 0.85); }
+
+/* ----- prévia ao vivo ----- */
+.me-page .me-preview-col .me-preview { animation: none; }
+
+.me-page .me-preview,
+.me-page .me-tips {
+    background: var(--plum);
+    border: 1px solid var(--hair);
+    box-shadow: none;
+}
+
+.me-page .me-preview:hover { box-shadow: none; border-color: var(--hair-2); }
+
+.me-page .me-preview-label { color: #e2def8; font-weight: 700; }
+.me-page .me-preview-label small { color: #a39fc9; font-weight: 500; }
+
+.me-page .me-tips li.ok i { box-shadow: none; }
+
+/* ----- grupos "Pessoas bloqueadas" e "Conta" ----- */
+.me-group-title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: #fff;
+}
+
+.me-page .me-account,
+.me-page .me-blocked {
+    background: var(--plum);
+    border: 1px solid var(--hair);
+    border-radius: 1.5rem;
+    box-shadow: none;
+}
+
+/* ----- barra de salvar ----- */
+.me-page .me-save-bar {
+    background: rgba(21, 17, 43, 0.92);
+    border: 1px solid var(--hair-2);
+    box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* ==========================================================
+   CELULAR
+   ========================================================== */
+@media (max-width: 860px) {
+    #matches-content .grid { grid-template-columns: minmax(0, 1fr); }
+
+    main .notification-item { padding: 0.85rem 0.9rem 0.85rem 1.1rem; }
+
+    #messages-content .chat-list,
+    #messages-content .chat-window { border-radius: 1.3rem; }
+
+    .me-page .me-step { padding: 1.2rem 1.1rem 1.35rem; border-radius: 1.3rem; }
+    .me-page .me-stat strong { font-size: 1.8rem; }
+}
+
+/* quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    main .notification-item,
+    #messages-content .chat-item { transition: none; }
+}
