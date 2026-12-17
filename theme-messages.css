@@ -403,3 +403,118 @@
     #messages-content .chat-form,
     #messages-content .sound-toggle { transition: none; }
 }
+
+/* ==========================================================
+   CORES DE FUNDO (v14.1)
+   Os painéis voltam a ter a cor da marca: violeta em cima,
+   rosé no canto de baixo, sobre um azul-ameixa profundo.
+   Fica suave o bastante para o texto continuar bem legível.
+   ========================================================== */
+
+/* ----- lista de conversas ----- */
+#messages-content .chat-list {
+    background:
+        radial-gradient(22rem 16rem at 0% 0%, rgba(139, 92, 246, 0.30), transparent 70%),
+        radial-gradient(20rem 16rem at 100% 100%, rgba(255, 79, 163, 0.14), transparent 70%),
+        linear-gradient(180deg, #1f1945 0%, #171232 100%);
+    border-color: rgba(167, 139, 250, 0.22);
+}
+
+/* ----- janela da conversa ----- */
+#messages-content .chat-window {
+    background:
+        radial-gradient(34rem 22rem at 100% 0%, rgba(139, 92, 246, 0.26), transparent 70%),
+        radial-gradient(30rem 20rem at 0% 100%, rgba(255, 79, 163, 0.15), transparent 70%),
+        linear-gradient(180deg, #1c1642 0%, #150f30 100%);
+    border-color: rgba(167, 139, 250, 0.22);
+}
+
+#messages-content .chat-header {
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.20), rgba(255, 79, 163, 0.08));
+    border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+/* a área das mensagens deixa a cor do painel aparecer */
+#messages-content .chat-thread {
+    background: rgba(12, 8, 32, 0.18);
+}
+
+/* ----- saldo ----- */
+#messages-content .wallet-bar,
+#messages-content .wallet-bar.earn {
+    background:
+        radial-gradient(14rem 8rem at 0% 0%, rgba(139, 92, 246, 0.42), transparent 72%),
+        radial-gradient(12rem 8rem at 100% 100%, rgba(255, 79, 163, 0.26), transparent 72%),
+        #231c4d;
+    border-color: rgba(167, 139, 250, 0.38);
+}
+
+#messages-content .wallet-bar.earn { border-color: rgba(255, 213, 138, 0.38); }
+
+/* ----- itens da lista ----- */
+#messages-content .chat-item:hover { background: rgba(139, 92, 246, 0.12); }
+
+#messages-content .chat-item.active {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.34), rgba(255, 79, 163, 0.16));
+    border-color: rgba(167, 139, 250, 0.45);
+}
+
+#messages-content .chat-item.active .chat-avatar .presence-dot { border-color: #2a2058; }
+
+#messages-content .chat-list-title .count,
+#messages-content .sound-toggle {
+    background: rgba(139, 92, 246, 0.18);
+    border-color: rgba(167, 139, 250, 0.35);
+}
+
+#messages-content .sound-toggle:hover { background: rgba(139, 92, 246, 0.32); }
+
+/* ----- mensagens ----- */
+#messages-content .bubble.them {
+    color: #f4f1ff;
+    background: linear-gradient(180deg, #2d2559, #272051);
+    border: 1px solid rgba(167, 139, 250, 0.24);
+}
+
+#messages-content .thread-day span {
+    color: #d9ccff;
+    background: rgba(139, 92, 246, 0.18);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+#messages-content .thread-day::before,
+#messages-content .thread-day::after { background: rgba(167, 139, 250, 0.2); }
+
+#messages-content .thread-empty { color: #cfc6f5; }
+
+/* ----- campo de digitar ----- */
+#messages-content .chat-form {
+    background:
+        linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(255, 79, 163, 0.10)),
+        #1f1946;
+    border-color: rgba(167, 139, 250, 0.34);
+}
+
+#messages-content .chat-form:focus-within {
+    border-color: rgba(255, 95, 168, 0.6);
+    box-shadow: 0 0 0 3px rgba(255, 95, 168, 0.14);
+}
+
+#messages-content .chat-form #chat-input::placeholder { color: #a79fd6; }
+
+#messages-content .chat-attach:hover { background: rgba(139, 92, 246, 0.28); }
+
+#messages-content .chat-send:disabled {
+    color: #b7aee6;
+    background: rgba(139, 92, 246, 0.26);
+}
+
+/* ----- botões do cabeçalho ----- */
+#messages-content .chat-header .btn-view,
+#messages-content .chat-header .chat-block-btn,
+#messages-content .chat-back {
+    background: rgba(139, 92, 246, 0.18);
+    border-color: rgba(167, 139, 250, 0.34);
+}
+
+#messages-content .chat-header .btn-view:hover { background: rgba(139, 92, 246, 0.32); }
