@@ -778,3 +778,87 @@ main .me-page .me-avatar-wrap::before { display: none; }
     main .notification-item,
     #messages-content .chat-item { transition: none; }
 }
+
+/* ==========================================================
+   FOTOS PREENCHENDO O QUADRO (v12.1)
+   Toda foto de perfil cobre o círculo/quadro por inteiro (cover),
+   sem faixa escura em volta e sem anel colorido girando.
+   ========================================================== */
+
+/* avatar do cabeçalho da conversa: a foto não tinha tamanho e ficava solta */
+#messages-content .chat-header .chat-avatar {
+    width: 3.4rem;
+    height: 3.4rem;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    border-radius: 50%;
+    box-shadow: none;
+    animation: none;
+}
+
+#messages-content .chat-header .chat-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: 0 0 0 2px var(--hair-2);
+}
+
+@media (max-width: 860px) {
+    #messages-content .chat-header .chat-avatar { width: 3rem; height: 3rem; }
+}
+
+/* foto grande do perfil (Ver perfil): cobre o quadro todo, borda fina */
+#profile-detail .profile-photo {
+    padding: 0;
+    overflow: hidden;
+    background: var(--plum);
+    border: 1px solid var(--hair-2);
+    animation: none;
+    box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.85);
+}
+
+#profile-detail .profile-photo::before { display: none; }
+
+#profile-detail .profile-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center;
+}
+
+#profile-detail .profile-photo:hover img { transform: scale(1.02); }
+
+/* miniaturas da galeria */
+.gal-thumb {
+    background: var(--plum);
+    border: 1px solid var(--hair-2);
+}
+
+.gal-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gal-thumb:first-child { box-shadow: none; border-color: rgba(255, 255, 255, 0.34); }
+.gal-thumb:hover { border-color: rgba(255, 255, 255, 0.4); box-shadow: none; }
+
+/* cartões (Descobrir e Matches) e avisos */
+#profiles-grid .card-image-wrapper img,
+#matches-content .grid .card-image-wrapper img,
+.notification-avatar img,
+.me-photo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
