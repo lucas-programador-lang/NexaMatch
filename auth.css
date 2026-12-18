@@ -962,3 +962,40 @@ body.auth-page {
 @media (prefers-reduced-motion: reduce) {
     .af-geo:disabled { animation: none; }
 }
+
+/* ==========================================================
+   País com bandeira (cadastro)
+   ========================================================== */
+.af-country .af-flag {
+    position: absolute;
+    left: 0.95rem;
+    top: 50%;
+    width: 1.5rem;
+    height: auto;
+    transform: translateY(-50%);
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+}
+
+.af-country .af-flag[hidden] { display: none; }
+
+.af-country select {
+    width: 100%;
+    height: 3rem;
+    padding: 0 2.3rem 0 3.2rem;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0b8d8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") right 0.8rem center / 1.1rem no-repeat;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.95rem;
+    font-size: 0.95rem;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.af-country select:hover { background-color: rgba(255, 255, 255, 0.07); }
+.af-country select:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25); }
+.af-country select option { background: #12163a; color: var(--text-main); }
+.af-field.is-invalid .af-country select { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 79, 163, 0.16); }
