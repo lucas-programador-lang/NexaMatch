@@ -513,8 +513,34 @@
 #messages-content .chat-header .btn-view,
 #messages-content .chat-header .chat-block-btn,
 #messages-content .chat-back {
-    background: rgba(139, 92, 246, 0.18);
+    background-color: rgba(139, 92, 246, 0.18);
     border-color: rgba(167, 139, 250, 0.34);
 }
 
-#messages-content .chat-header .btn-view:hover { background: rgba(139, 92, 246, 0.32); }
+#messages-content .chat-header .btn-view:hover { background-color: rgba(139, 92, 246, 0.32); }
+
+/* ==========================================================
+   AJUSTES (v14.2)
+   ========================================================== */
+
+/* no computador o botão "Ver perfil" é liso (no celular o ícone é uma imagem
+   de fundo, por isso só mexemos em background-color lá) */
+@media (min-width: 601px) {
+    #messages-content .chat-header .btn-view { background-image: none; }
+}
+
+/* bolinha de presença do cabeçalho: sem halo estranho em volta */
+#messages-content .chat-header .chat-avatar .presence-dot {
+    box-shadow: none;
+    border: 2px solid #2a2058;
+}
+
+#messages-content .chat-header .chat-avatar::after { display: none; }
+
+/* nome comprido: no máximo duas linhas, sem empurrar os botões */
+#messages-content .chat-name-row strong {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
