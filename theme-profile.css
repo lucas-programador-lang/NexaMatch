@@ -904,3 +904,305 @@
     .me-page .input-wrap,
     .me-page textarea { transition: none; }
 }
+
+/* ==========================================================
+   ABAS DE VERDADE + CORES (v13.1)
+   O profile-tabs.js marca .has-tabs e .tab-on:
+   só a seção da aba escolhida aparece.
+   Os fundos voltam a ter a cor da marca (violeta + rosé).
+   ========================================================== */
+
+/* ----- só a aba escolhida aparece ----- */
+.me-page.has-tabs .me-step:not(.tab-on),
+.me-page.has-tabs .me-account:not(.tab-on),
+.me-page.has-tabs .me-blocked:not(.tab-on) { display: none !important; }
+
+/* aba Conta: sem formulário, sem prévia, sem barra de salvar */
+.me-page[data-tab="me-account"] .me-form,
+.me-page[data-tab="me-account"] .me-preview-col,
+.me-page[data-tab="me-account"] .me-save-bar { display: none; }
+
+.me-page[data-tab="me-account"] .me-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "account"
+        "blocked";
+}
+
+/* ----- barra de abas ----- */
+.me-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.3rem;
+    background: rgba(28, 22, 66, 0.9);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: 1.2rem;
+}
+
+.me-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-width: 0;
+    padding: 0.7rem 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #b7aee6;
+    background: transparent;
+    border: 0;
+    border-radius: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.me-tab:hover { color: #fff; background: rgba(139, 92, 246, 0.2); }
+
+.me-tab.active,
+.me-tab.active:hover {
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.62), rgba(255, 79, 163, 0.42));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.me-tab i { display: grid; place-items: center; flex: none; }
+.me-tab i svg { width: 1.15rem; height: 1.15rem; }
+.me-tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ----- fundos coloridos ----- */
+.me-page .me-hero {
+    background:
+        radial-gradient(32rem 16rem at 100% 0%, rgba(255, 79, 163, 0.18), transparent 70%),
+        radial-gradient(34rem 18rem at 0% 0%, rgba(139, 92, 246, 0.32), transparent 70%),
+        linear-gradient(180deg, #1d1744 0%, #151030 100%);
+    border-color: rgba(167, 139, 250, 0.24);
+}
+
+.me-page .me-stat {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(167, 139, 250, 0.24);
+}
+
+.me-page .me-stat:hover {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: rgba(167, 139, 250, 0.4);
+}
+
+.me-page .me-stat > i {
+    background: rgba(139, 92, 246, 0.24);
+    border-color: rgba(167, 139, 250, 0.38);
+}
+
+.me-page .me-step,
+.me-page #me-step-1,
+.me-page #me-step-2,
+.me-page #me-step-3,
+.me-page #me-step-4 {
+    background:
+        radial-gradient(30rem 14rem at 100% 0%, rgba(139, 92, 246, 0.24), transparent 70%),
+        radial-gradient(26rem 14rem at 0% 100%, rgba(255, 79, 163, 0.11), transparent 70%),
+        linear-gradient(180deg, #1c1642 0%, #150f30 100%);
+    border-color: rgba(167, 139, 250, 0.24);
+}
+
+.me-page .me-step:hover,
+.me-page .me-step:focus-within,
+.me-page #me-step-1:focus-within,
+.me-page #me-step-2:focus-within,
+.me-page #me-step-3:focus-within,
+.me-page #me-step-4:focus-within { border-color: rgba(167, 139, 250, 0.4); }
+
+.me-page .me-step-head { border-bottom-color: rgba(167, 139, 250, 0.2); }
+
+.me-page .me-step-head > i,
+.me-page .me-step.done .me-step-head > i {
+    background: rgba(139, 92, 246, 0.26);
+    border-color: rgba(167, 139, 250, 0.42);
+}
+
+/* campos mais escuros que o cartão, com borda lilás */
+.me-page .input-wrap,
+.me-page textarea,
+.int-field,
+.me-page .int-field {
+    background: rgba(10, 7, 28, 0.6);
+    border-color: rgba(167, 139, 250, 0.3);
+}
+
+.me-page .input-wrap:focus-within,
+.me-page textarea:focus,
+.int-field:focus-within {
+    border-color: rgba(255, 95, 168, 0.65);
+    box-shadow: 0 0 0 4px rgba(255, 95, 168, 0.15);
+}
+
+.me-page .me-locked-note {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(167, 139, 250, 0.26);
+}
+
+.me-page .me-suggest { border-top-color: rgba(167, 139, 250, 0.22); }
+
+.me-page .me-suggest button,
+.me-page .chip-edit,
+.me-page .pv-body .chip {
+    background: rgba(139, 92, 246, 0.16);
+    border-color: rgba(167, 139, 250, 0.34);
+}
+
+.me-page .me-suggest button:hover { background: rgba(139, 92, 246, 0.32); border-color: rgba(167, 139, 250, 0.55); }
+
+.me-drop { background: rgba(139, 92, 246, 0.1); border-color: rgba(167, 139, 250, 0.4); }
+.me-drop-ico,
+.me-photo-add-ico { background: rgba(139, 92, 246, 0.26); border-color: rgba(167, 139, 250, 0.42); }
+.me-page .me-photo-add { background: rgba(139, 92, 246, 0.1); border-color: rgba(167, 139, 250, 0.4); }
+
+.me-page .me-preview,
+.me-page .me-tips,
+.me-page .acct-card,
+.me-page .blocked-empty,
+.me-page .blocked-item {
+    background:
+        linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(255, 79, 163, 0.07)),
+        #1a1439;
+    border-color: rgba(167, 139, 250, 0.26);
+}
+
+.me-page .acct-card.danger {
+    background:
+        linear-gradient(135deg, rgba(255, 79, 163, 0.16), rgba(139, 92, 246, 0.08)),
+        #1a1439;
+    border-color: rgba(255, 79, 163, 0.34);
+}
+
+.me-page .acct-icon,
+.me-page .acct-card.danger .acct-icon {
+    background: rgba(139, 92, 246, 0.26);
+    border-color: rgba(167, 139, 250, 0.42);
+}
+
+.me-page .acct-btn,
+.me-page .acct-btn:not(.acct-btn-danger) {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: rgba(167, 139, 250, 0.38);
+}
+
+.me-page .acct-btn:not(.acct-btn-danger):hover { background: rgba(139, 92, 246, 0.34); }
+
+.me-page .me-save-bar {
+    background:
+        linear-gradient(135deg, rgba(139, 92, 246, 0.26), rgba(255, 79, 163, 0.1)),
+        #1c1642;
+    border-color: rgba(167, 139, 250, 0.36);
+}
+
+/* ----- "Voltar" e "Próximo" no fim de cada seção ----- */
+.me-step-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.3rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.me-nav-btn {
+    min-height: 2.6rem;
+    padding: 0 1.15rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e9e3ff;
+    background: rgba(139, 92, 246, 0.18);
+    border: 1px solid rgba(167, 139, 250, 0.36);
+    border-radius: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.me-nav-btn:hover { background: rgba(139, 92, 246, 0.34); border-color: rgba(167, 139, 250, 0.6); }
+
+.me-nav-prev { color: #b7aee6; background: transparent; }
+
+.me-nav-next { margin-left: auto; }
+
+.me-nav-btn:focus-visible,
+.me-tab:focus-visible { outline: 2px solid #ffb3d1; outline-offset: 2px; }
+
+/* ==========================================================
+   CELULAR — abas em barra, topo mais compacto
+   ========================================================== */
+@media (max-width: 860px) {
+    /* ícone em cima, nome embaixo: cinco abas sempre à vista */
+    .me-tabs {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.15rem;
+        padding: 0.25rem;
+        overflow: visible;
+    }
+
+    .me-tab {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.55rem 0.1rem 0.5rem;
+        font-size: 0.68rem;
+        border-radius: 0.85rem;
+    }
+
+    .me-tab i svg { width: 1.25rem; height: 1.25rem; }
+
+    .me-tab .dot {
+        position: absolute;
+        top: 0.4rem;
+        right: calc(50% - 1.2rem);
+        width: 0.42rem;
+        height: 0.42rem;
+    }
+
+    /* topo menor para chegar mais rápido no formulário */
+    .me-page .me-banner { height: 4.2rem; }
+    .me-page .me-hero-body { margin-top: -2.6rem; gap: 0.6rem; }
+    .me-page .me-avatar-wrap,
+    .me-page .me-avatar { width: 5.4rem; height: 5.4rem; }
+    .me-page .me-avatar span { font-size: 2rem; }
+    .me-page .me-name { font-size: 1.35rem; }
+
+    /* os quatro números numa linha só */
+    .me-page .me-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.4rem;
+        margin: 1rem 0.8rem 0;
+    }
+
+    .me-page .me-stat {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.2rem;
+        padding: 0.65rem 0.3rem;
+        text-align: center;
+    }
+
+    .me-page .me-stat > i { display: none; }
+    .me-page .me-stat-body { align-items: center; gap: 0.2rem; }
+    .me-page .me-stat strong { font-size: 1.3rem; }
+    .me-page .me-stat span { font-size: 0.64rem; line-height: 1.2; }
+
+    /* botões de navegação dividem a linha */
+    .me-step-nav { padding-top: 0.95rem; }
+    .me-nav-btn { flex: 1 1 0; padding: 0 0.6rem; font-size: 0.85rem; }
+    .me-nav-next { margin-left: 0; }
+}
+
+@media (max-width: 380px) {
+    .me-tab { font-size: 0.64rem; }
+    .me-page .me-stat span { font-size: 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .me-tab,
+    .me-nav-btn { transition: none; }
+}
