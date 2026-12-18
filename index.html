@@ -17,6 +17,9 @@
     <link rel="stylesheet" href="theme-profile.css?v=20261216e">
     <!-- Tela de Mensagens: lista de conversas, janela e campo de digitar. -->
     <link rel="stylesheet" href="theme-messages.css?v=20261216f">
+    <!-- Logo nova: ícone com coração + N, e o nome Nexa/Match. Fica por último. -->
+    <link rel="stylesheet" href="logo.css?v=20261217a">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
     <!-- Só entra quem estiver logado: o script.js confere o login no Firebase e, se
          não houver, manda para o login. Até lá a página fica escondida (se algo falhar,
          ela aparece depois de 6 segundos para você ver o que está acontecendo). -->
@@ -27,7 +30,7 @@
 </head>
 <body class="auth-pending">
     <header>
-        <div class="logo">NEXA<span>MATCH</span></div>
+        <div class="logo" role="img" aria-label="NexaMatch"><b class="logo-word">Nexa<i>Match</i></b></div>
         <nav>
             <a href="#" class="active" onclick="changePage('descobrir', this)"><span class="nav-label">Descobrir</span></a>
             <a href="#" onclick="changePage('matches', this)"><span class="nav-label"><span class="nav-extra">Meus </span>Matches</span> <span class="nav-badge" id="matches-badge"></span></a>
