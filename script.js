@@ -19,6 +19,16 @@ import {
     getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot,
     writeBatch, runTransaction, serverTimestamp, increment, deleteUser
 } from './firebase.js';
+import { DEFAULT_COUNTRY, cleanCountry, countryName, flagHtml, countryOptionsHtml } from './countries.js';
+
+// País: se o perfil ainda não tem país salvo mas o local é "Cidade, UF" (estado brasileiro), conta como Brasil
+const BR_UFS = new Set(['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']);
+function inferCountry(data) {
+    const saved = cleanCountry(data && data.country);
+    if (saved) return saved;
+    const match = String((data && data.location) || '').match(/(?:,|\/|\s-\s|-)\s*([A-Za-z]{2})\s*$/);
+    return match && BR_UFS.has(match[1].toUpperCase()) ? 'BR' : '';
+}
 
 // Gêneros disponíveis (para o filtro do Descobrir)
 const GENDERS = [
@@ -96,7 +106,7 @@ const USERNAME_RE = /^[a-z0-9][a-z0-9._]{1,18}[a-z0-9]$/;      // 3 a 20: letras
 const RESERVED_USERNAMES = ['admin', 'nexamatch', 'suporte', 'support', 'ajuda', 'perfil', 'login', 'u'];
 
 let profileLoaded = false; // só deixa salvar se o perfil foi lido do Firebase (evita apagar dados por erro de rede/regras)
-let myProfile = { username: '', name: '', age: '', location: '', bio: '', interests: [], photo: '', photos: [], interestedIn: [...ALL_GENDER_IDS] };
+let myProfile = { username: '', name: '', age: '', location: '', country: '', bio: '', interests: [], photo: '', photos: [], interestedIn: [...ALL_GENDER_IDS] };
 
 async function loadMyProfile() {
   try {
@@ -113,6 +123,7 @@ async function loadMyProfile() {
         name: String(publicData.name || currentUser.name || '').slice(0, 40),
         age: publicData.age ? Number(publicData.age) : '',
         location: String(publicData.location || ''),
+        country: cleanCountry(publicData.country),
         bio: String(publicData.bio || ''),
         interests: Array.isArray(publicData.interests) ? publicData.interests.map(String).slice(0, 8) : [],
         photo: String(publicData.photo || ''),
@@ -339,6 +350,7 @@ function normalizeProfile(id, data) {
         name: escapeHtml(name),
         age: Number(data.age) || '',
         location: escapeHtml(String(data.location || '').slice(0, 60) || 'Local não informado'),
+        country: inferCountry(data),
         bio: escapeHtml(String(data.bio || '').slice(0, 200) || 'Ainda sem bio.'),
         interests: Array.isArray(data.interests)
             ? data.interests.slice(0, 8).map(item => escapeHtml(String(item).slice(0, 20)))
@@ -349,6 +361,16 @@ function normalizeProfile(id, data) {
             : []
     };
 }
+
+// Local com bandeira: [bandeira] Cidade, UF · País (location já vem escapado em normalizeProfile)
+function placeHtml(profile) {
+    const country = profile && profile.country;
+    const text = `<span class="place-text">${profile.location}${country ? `<span class="place-country"> · ${escapeHtml(countryName(country))}</span>` : ''}</span>`;
+    return flagHtml(country) + text;
+}
+
+// Meu país para exibição: o salvo ou, se faltar, o inferido pelo estado
+const myCountry = () => myProfile.country || inferCountry(myProfile);
 
 // ==========================================================
 // Tempo real — escuta o Firestore e atualiza a tela sozinha
@@ -720,7 +742,7 @@ function updateTypingBubble() {
     }
 }
 
-const cityLabelHtml = profile => profile.location ? `<b class="cs-city">${escapeHtml(profile.location)}</b>` : '';
+const cityLabelHtml = profile => profile.location ? `<b class="cs-city">${placeHtml(profile)}</b>` : '';
 
 // Cabeçalho da conversa: selo Online/Offline, bolinha na foto e "visto por último"
 function updateChatPresence() {
@@ -1137,7 +1159,7 @@ function renderProfiles() {
                 ${isMatch(profile.id) ? '<div class="match-badge">Match</div>' : ''}
                 <div class="card-head">
                     <h2>${profile.name} <span>${profile.age}</span></h2>
-                    <div class="location-tag">${profile.location}</div>
+                    <div class="location-tag">${placeHtml(profile)}</div>
                 </div>
             </div>
             <div class="card-info">
@@ -1189,7 +1211,7 @@ function renderMatches() {
                     <div class="match-badge">Match</div>
                     <div class="card-head">
                         <h2>${profile.name} <span>${profile.age}</span></h2>
-                        <div class="location-tag">${profile.location}</div>
+                        <div class="location-tag">${placeHtml(profile)}</div>
                     </div>
                 </div>
                 <div class="card-info">
@@ -1216,7 +1238,7 @@ function renderMatches() {
                     <img src="${profile.photo}" alt="Foto de ${profile.name}" onclick="viewProfile('${profile.id}')">
                     <div class="pending-info">
                         <strong>${profile.name}, ${profile.age}</strong>
-                        <span>${profile.location}</span>
+                        <span>${placeHtml(profile)}</span>
                     </div>
                     <button class="btn-unmatch btn-unmatch-x" onclick="removeLike('${profile.id}')">Cancelar curtida</button>
                 </div>
@@ -1426,12 +1448,12 @@ function renderProfileDetail(id) {
         <div class="profile-layout">
             <div class="profile-photo">
                 <img src="${profile.photo}" alt="Foto de ${profile.name}" onclick="openGallery('${profile.id}', 0)">
-                <div class="location-tag">${profile.location}</div>
+                <div class="location-tag">${placeHtml(profile)}</div>
             </div>
 
             <div class="profile-panel">
                 <h2 class="profile-name">${profile.name} <span>${profile.age}</span></h2>
-                <p class="profile-location">${profile.location}</p>
+                <p class="profile-location">${placeHtml(profile)}</p>
                 ${isMatch(id) ? '<p class="match-pill">Vocês deram match</p>' : ''}
 
                 <div class="profile-section">
@@ -1721,7 +1743,7 @@ function renderNotifications() {
                     <p class="notification-title">${text}</p>
                     <p class="notification-meta">
                         <span>${profile.age} anos</span>
-                        <span>${profile.location}</span>
+                        <span>${placeHtml(profile)}</span>
                         <span class="notification-time">${formatNotificationTime(n.time)}</span>
                     </p>
                 </div>
@@ -2859,6 +2881,15 @@ function renderMyProfile() {
                             </label>
 
                             <label class="field">
+                                <span>País</span>
+                                <div class="input-wrap country-wrap${lockClass(myProfile.country)}">
+                                    <span class="me-flag" id="me-country-flag">${flagHtml(myCountry() || DEFAULT_COUNTRY)}</span>
+                                    <select id="me-country-input" ${myProfile.country ? 'disabled aria-readonly="true"' : ''} autocomplete="country"
+                                            onchange="updateCountryFlag()">${countryOptionsHtml(myCountry() || DEFAULT_COUNTRY)}</select>
+                                </div>
+                            </label>
+
+                            <label class="field">
                                 <span>Cidade</span>
                                 <div class="input-wrap${lockClass(myProfile.location)}">
                                     ${meIcon('pin')}
@@ -3003,6 +3034,7 @@ function updateMePreview() {
     const name = val('me-name-input') || 'Seu nome';
     const age = parseInt(val('me-age-input'), 10);
     const city = val('me-location-input');
+    const countryCode = cleanCountry(val('me-country-input'));
     const bio = val('me-bio-input');
     const initial = escapeHtml((name.trim()[0] || '?').toUpperCase());
 
@@ -3014,7 +3046,7 @@ function updateMePreview() {
             <div class="pv-shade"></div>
             <div class="pv-title">
                 <h4>${escapeHtml(name)}${age >= 18 ? `<em>, ${age}</em>` : ''}</h4>
-                ${city ? `<p>${meIcon('pin')}${escapeHtml(city)}</p>` : ''}
+                ${city ? `<p>${countryCode ? flagHtml(countryCode) : meIcon('pin')}${escapeHtml(city)}${countryCode ? ` · ${escapeHtml(countryName(countryCode))}` : ''}</p>` : ''}
             </div>
         </div>
         <div class="pv-body">
@@ -3167,7 +3199,10 @@ function updateProfileSummary() {
     const bits = [];
     if (myProfile.username) bits.push(`<span class="me-chip handle">@${escapeHtml(myProfile.username)}</span>`);
     if (myProfile.age) bits.push(`<span class="me-chip">${escapeHtml(myProfile.age)} anos</span>`);
-    if (myProfile.location) bits.push(`<span class="me-chip">${meIcon('pin')}${escapeHtml(myProfile.location)}</span>`);
+    if (myProfile.location) {
+        const country = myCountry();
+        bits.push(`<span class="me-chip">${country ? flagHtml(country) : meIcon('pin')}${escapeHtml(myProfile.location)}${country ? ` · ${escapeHtml(countryName(country))}` : ''}</span>`);
+    }
     document.getElementById('me-sub').innerHTML = bits.join('') || 'Complete seu perfil';
     document.getElementById('me-percent').textContent = percent + '%';
 
@@ -3458,6 +3493,7 @@ async function doSaveProfile(auto) {
     const name = document.getElementById('me-name-input').value.trim();
     const age = parseInt(document.getElementById('me-age-input').value, 10);
     const location = document.getElementById('me-location-input').value.trim();
+    const country = cleanCountry(document.getElementById('me-country-input')?.value) || myCountry() || DEFAULT_COUNTRY;
     const bio = document.getElementById('me-bio-input').value.trim();
 
     if (!name) {
@@ -3492,7 +3528,7 @@ async function doSaveProfile(auto) {
     }
     const oldUsername = myProfile.username || '';
 
-    const next = { name, age, location, bio, interests: [...draftInterests], photo: draftPhoto, photos: draftPhotos.filter(isOwnPhoto).slice(0, MAX_EXTRA_PHOTOS) };
+    const next = { name, age, location, country, bio, interests: [...draftInterests], photo: draftPhoto, photos: draftPhotos.filter(isOwnPhoto).slice(0, MAX_EXTRA_PHOTOS) };
 
     try {
         if (typedUser !== oldUsername || typedUser) {
@@ -3643,7 +3679,7 @@ function writeDraftNow() {
         const val = id => document.getElementById(id)?.value || '';
         const draft = {
             name: val('me-name-input'), age: val('me-age-input'), username: val('me-username-input'),
-            location: val('me-location-input'), bio: val('me-bio-input'),
+            location: val('me-location-input'), country: val('me-country-input'), bio: val('me-bio-input'),
             interests: draftInterests, photo: draftPhoto, photos: draftPhotos, at: Date.now()
         };
         try {
@@ -3677,6 +3713,10 @@ function restoreDraft(draft) {
     put('me-age-input', draft.age);
     put('me-username-input', draft.username);
     put('me-location-input', draft.location);
+    if (!myProfile.country && cleanCountry(draft.country)) {
+        put('me-country-input', cleanCountry(draft.country));
+        updateCountryFlag();
+    }
     put('me-bio-input', draft.bio);
     if (Array.isArray(draft.interests)) draftInterests = draft.interests.filter(item => typeof item === 'string').slice(0, 8);
     if (typeof draft.photo === 'string' && draft.photo.length <= 700000) draftPhoto = draft.photo;
@@ -3914,7 +3954,7 @@ function renderBlockedList() {
             const person = rawProfiles.find(p => p.id === id);
             const name = person ? person.name : 'Conta removida';
             const photo = person ? `<img src="${person.photo}" alt="">` : `<span>?</span>`;
-            const place = person ? person.location : '';
+            const place = person ? placeHtml(person) : '';
             return `
                 <article class="blocked-item">
                     <div class="blocked-avatar">${photo}</div>
@@ -4032,6 +4072,14 @@ async function deleteMyAccount() {
 }
 
 
+// Troca a bandeira ao lado do país escolhido em Meu Perfil
+function updateCountryFlag() {
+    const select = document.getElementById('me-country-input');
+    const box = document.getElementById('me-country-flag');
+    if (!select || !box) return;
+    box.innerHTML = flagHtml(select.value);
+}
+
 // ---------- Preencher a cidade com a localização ----------
 // Só roda quando a pessoa toca no botão (o navegador pede a permissão nessa hora).
 // Salvamos apenas "Cidade, UF" no campo; as coordenadas não ficam guardadas.
@@ -4074,6 +4122,12 @@ async function fillLocation() {
             || String(data.principalSubdivision || '').trim();
 
         input.value = [city, uf].filter(Boolean).join(', ').slice(0, 60);
+        const geoCountry = cleanCountry(data.countryCode);
+        const countrySelect = document.getElementById('me-country-input');
+        if (geoCountry && countrySelect && !countrySelect.disabled) {
+            countrySelect.value = geoCountry;
+            updateCountryFlag();
+        }
         input.dispatchEvent(new Event('input', { bubbles: true }));
         say('Cidade preenchida. Confira e salve o perfil.');
     } catch (error) {
@@ -4090,7 +4144,7 @@ async function fillLocation() {
 // precisam ser publicadas no window.
 Object.assign(window, {
     addInterest, meJump, backToDiscover, changePage, closeChat, deleteMyAccount, goBack, goToMessages, openPhoto, openTopUp, sendChatPhoto,
-    fillLocation, setStateFilter, setCityFilter, clearLocationFilter, handleLike, handlePhotoUpload, handleExtraPhotos, removeExtraPhoto, openGallery, interestKey, logoutUser, openChat, quickInterest, removeInterest,
+    fillLocation, updateCountryFlag, setStateFilter, setCityFilter, clearLocationFilter, handleLike, handlePhotoUpload, handleExtraPhotos, removeExtraPhoto, openGallery, interestKey, logoutUser, openChat, quickInterest, removeInterest,
     removeLike, removeMyPhoto, renderMyAvatar, saveProfileForm, selectAllGenders, sendMessage,
     showToast, toggleDiscoverGender, toggleSound, updateMePreview, updateBioCount, viewProfile,
     blockPerson, unblockPerson, profileKeyOf, resolveProfileKey, copyMyLink, updateUsernameHint
