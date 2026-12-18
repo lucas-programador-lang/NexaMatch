@@ -1,12 +1,13 @@
 /* ==========================================================
-   NexaMatch — logo.css (v2 · marca com brilho)
+   NexaMatch — logo.css (v3 · nome desenhado)
    Carregue DEPOIS de todos os outros CSS (index, login e cadastro).
 
    ÍCONE   quadrado arredondado em degradê com brilho de vidro,
            coração em relevo com um "N" recortado e uma estrelinha
            que pisca de vez em quando
-   NOME    "NexaMatch" pesado, branco → rosé → lilás, com brilho
-           (halo) e um reflexo de luz que passa pelas letras
+   NOME    "nexamatch" desenhado sob medida (logo-wordmark.svg):
+           letras arredondadas de traço único, branco → rosé → lilás,
+           com halo de luz e um reflexo que atravessa as letras
    TAMANHO tudo em "em": acompanha o font-size de quem contém a logo
    ========================================================== */
 
@@ -15,10 +16,8 @@ header .logo {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.55em;
-    font-family: var(--font-display, 'Bricolage Grotesque'), 'Figtree', system-ui, sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.035em;
+    gap: 0.5em;
+    font-size: 1.6rem;
     line-height: 1;
     white-space: nowrap;
     text-decoration: none;
@@ -33,9 +32,9 @@ header .logo {
 header .logo::before {
     content: "";
     flex: none;
-    width: 1.72em;
-    height: 1.72em;
-    border-radius: 0.54em;
+    width: 1.55em;
+    height: 1.55em;
+    border-radius: 0.5em;
     background:
         url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><defs><linearGradient id='h' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='white'/><stop offset='1' stop-color='%23ffd0e8'/></linearGradient></defs><path transform='translate(0 1.5)' fill='%23460a82' fill-opacity='.34' fill-rule='evenodd' d='M24 42C9 31.5 4.5 22.5 4.5 15.2 4.5 9.6 8.9 5.5 14.2 5.5c4 0 7.6 2.2 9.8 6 2.2-3.8 5.8-6 9.8-6 5.3 0 9.7 4.1 9.7 9.7 0 7.3-4.5 16.3-19.5 26.8zM15.7 30.5V13.5H19.7L28.3 23.65V13.5H32.3V30.5H28.3L19.7 20.35V30.5z'/><path fill='url(%23h)' fill-rule='evenodd' d='M24 42C9 31.5 4.5 22.5 4.5 15.2 4.5 9.6 8.9 5.5 14.2 5.5c4 0 7.6 2.2 9.8 6 2.2-3.8 5.8-6 9.8-6 5.3 0 9.7 4.1 9.7 9.7 0 7.3-4.5 16.3-19.5 26.8zM15.7 30.5V13.5H19.7L28.3 23.65V13.5H32.3V30.5H28.3L19.7 20.35V30.5z'/></svg>") center / 72% no-repeat,
         radial-gradient(110% 70% at 22% -5%, rgba(255, 255, 255, 0.5), transparent 58%),
@@ -66,7 +65,7 @@ header .logo:hover::before {
 header .logo::after {
     content: "";
     position: absolute;
-    left: 1.42em;
+    left: 1.28em;
     top: -0.2em;
     width: 0.5em;
     height: 0.5em;
@@ -85,41 +84,53 @@ header .logo::after {
 
 /* ----- nome ----- */
 .logo-word {
-    display: inline-block;
-    font-style: normal;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    padding-bottom: 0.06em;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    background:
-        linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%) 100% 0 / 250% 100% no-repeat,
-        linear-gradient(90deg, #ffffff 0%, #ffffff 34%, #ffc4df 50%, #ff8fc4 68%, #c9a8ff 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
+    position: relative;
+    display: block;
+    flex: none;
+    height: 1.25em;
+    aspect-ratio: 660 / 112;
+    /* as letras têm só a altura do "n": sobe um pouco para centralizar com o ícone */
+    transform: translateY(-13%);
     filter:
-        drop-shadow(0 0 0.32em rgba(255, 120, 190, 0.42))
-        drop-shadow(0 0.08em 0.55em rgba(139, 92, 246, 0.55));
+        drop-shadow(0 0 0.28em rgba(255, 120, 190, 0.45))
+        drop-shadow(0 0.08em 0.5em rgba(139, 92, 246, 0.55));
+}
+
+.logo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* reflexo de luz: uma faixa clara que passa só por cima das letras
+   (usa o próprio desenho do nome como molde) */
+.logo-word::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%) 100% 0 / 250% 100% no-repeat;
+    -webkit-mask: url("logo-wordmark.svg") center / 100% 100% no-repeat;
+    mask: url("logo-wordmark.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
     animation: nxShine 6s ease-in-out 0.8s infinite;
 }
 
-.logo-word i {
-    font-style: normal;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-}
-
-/* o reflexo atravessa o nome da esquerda para a direita e descansa */
+/* a faixa atravessa o nome da esquerda para a direita e descansa */
 @keyframes nxShine {
-    0%, 55% { background-position: 100% 0, 0 0; }
-    100% { background-position: 0% 0, 0 0; }
+    0%, 55% { background-position: 100% 0; }
+    100% { background-position: 0% 0; }
 }
 
 /* ----- tamanhos ----- */
-header .logo { font-size: 1.6rem; gap: 0.55em; }
+/* notebook: um pouco menor para caber ao lado das abas */
+@media (max-width: 1250px) {
+    header .logo { font-size: 1.35rem; }
+}
 
+/* celular: ícone + nome cabem entre o avatar e o saldo */
 @media (max-width: 860px) {
-    header .logo { font-size: 1.2rem; gap: 0.5em; }
+    header .logo { font-size: 1.05rem; gap: 0.5em; }
+    header .logo-word { height: 1.05em; }
 }
 
 /* telas muito estreitas: só o ícone, para o saldo caber */
@@ -130,6 +141,6 @@ header .logo { font-size: 1.6rem; gap: 0.55em; }
 /* menos movimento: sem reflexo e sem estrelinha; o brilho fixo continua */
 @media (prefers-reduced-motion: reduce) {
     .logo::after { display: none; }
-    .logo-word { animation: none; background-position: 100% 0, 0 0; }
+    .logo-word::after { display: none; }
     .logo::before { transition: none; }
 }
