@@ -12030,57 +12030,72 @@ main #matches-content .pending-info::after {
     border-radius: 999px;
 }
 
-/* ação no rodapé do card, de ponta a ponta */
+/* botão Cancelar curtida: pílula com contorno em degradê */
+main #matches-content .pending-item {
+    padding-bottom: var(--pad);
+}
+
 main #matches-content .pending-item .btn-unmatch-x {
+    --icon-heart-crack: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/><path d='m12 13-1-1 2-2-3-3 2-2'/></svg>");
     grid-column: 1 / -1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    width: auto;
-    min-height: 3.1rem;
-    margin: 1.15rem calc(var(--pad) * -1) 0;
-    padding: 0 1rem;
-    font-size: 0.88rem;
-    font-weight: 600;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 3rem;
+    margin: 1.2rem 0 0;
+    padding: 0 1.2rem;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 700;
     letter-spacing: 0.01em;
     white-space: nowrap;
-    color: #ff9fc8;
-    background: rgba(255, 255, 255, 0.03);
-    border: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 0;
-    box-shadow: none;
+    color: #fff;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    background:
+        linear-gradient(var(--plum-2), var(--plum-2)) padding-box,
+        linear-gradient(135deg, #ff5fa8, #8b5cf6) border-box;
+    box-shadow: 0 10px 22px -14px rgba(255, 79, 163, 0.8);
     cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+    transition: box-shadow 0.25s, transform 0.15s, filter 0.25s;
 }
 
+/* ícone de coração partido em degradê */
 main #matches-content .pending-item .btn-unmatch-x::before {
     content: "";
-    width: 0.9rem;
-    height: 0.9rem;
+    width: 1.15rem;
+    height: 1.15rem;
     flex: none;
-    background-color: currentColor;
-    -webkit-mask: var(--icon-x) center / contain no-repeat;
-    mask: var(--icon-x) center / contain no-repeat;
-    transition: transform 0.25s;
+    background: linear-gradient(135deg, #ff7ab8, #a78bfa);
+    -webkit-mask: var(--icon-heart-crack) center / contain no-repeat;
+    mask: var(--icon-heart-crack) center / contain no-repeat;
+    transition: transform 0.25s, background 0.25s;
 }
 
 main #matches-content .pending-item .btn-unmatch-x:hover {
     color: #fff;
-    background: rgba(255, 79, 163, 0.16);
-    box-shadow: none;
+    background:
+        linear-gradient(135deg, #ff5fa8, #8b5cf6) padding-box,
+        linear-gradient(135deg, #ff5fa8, #8b5cf6) border-box;
+    box-shadow: 0 14px 28px -12px rgba(255, 79, 163, 0.95);
+    transform: translateY(-1px);
 }
 
-main #matches-content .pending-item .btn-unmatch-x:hover::before { transform: rotate(90deg); }
-main #matches-content .pending-item .btn-unmatch-x:active { background: rgba(255, 79, 163, 0.26); }
-main #matches-content .pending-item .btn-unmatch-x:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; }
+main #matches-content .pending-item .btn-unmatch-x:hover::before {
+    background: #fff;
+    transform: scale(1.12) rotate(-8deg);
+}
+
+main #matches-content .pending-item .btn-unmatch-x:active { transform: scale(0.98); }
+main #matches-content .pending-item .btn-unmatch-x:focus-visible { outline: 2px solid #ffb3d1; outline-offset: 3px; }
 
 /* celular: a lista ocupa a largura toda */
 @media (max-width: 860px) {
     main #matches-content .pending-list { grid-template-columns: minmax(0, 1fr); }
     main #matches-content .pending-item { --pad: 1.1rem; }
-    main #matches-content .pending-item .btn-unmatch-x { min-height: 3.3rem; }
+    main #matches-content .pending-item .btn-unmatch-x { min-height: 3.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
