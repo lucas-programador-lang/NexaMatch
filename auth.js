@@ -25,6 +25,7 @@ import {
   writeBatch,
   serverTimestamp,
 } from "./firebase.js";
+import { DEFAULT_COUNTRY, cleanCountry, isCountry, flagSrc, countryName, countryOptionsHtml } from "./countries.js";
 
 const MIN_AGE = 18;
 const GENDERS = ["mulher", "homem", "outro"];
@@ -134,11 +135,12 @@ function toSessionUser(user) {
   };
 }
 
-async function register({ name, email, password, confirmPassword, gender, birthDay, birthMonth, birthYear, username, city }) {
+async function register({ name, email, password, confirmPassword, gender, birthDay, birthMonth, birthYear, username, city, country }) {
   name = String(name || "").trim();
   email = normalizeEmail(email);
   username = cleanUsernameInput(username);
   city = String(city || "").trim().slice(0, 60);
+  country = cleanCountry(country);
 
   if (name.length < 2) throw new Error("Informe seu nome.");
   if (!isValidEmail(email)) throw new Error("E-mail inválido.");
@@ -150,6 +152,7 @@ async function register({ name, email, password, confirmPassword, gender, birthD
   if (!GENDERS.includes(gender)) throw new Error("Escolha seu gênero.");
   const userProblem = usernameProblem(username);
   if (userProblem) throw new Error(userProblem);
+  if (!country) throw new Error("Escolha seu país.");
   if (city.length < 2) throw new Error("Informe sua cidade.");
 
   if (!password || password.length < 6)
@@ -182,6 +185,7 @@ async function register({ name, email, password, confirmPassword, gender, birthD
       age,
       gender,
       location: city,
+      country,
       bio: "",
       interests: [],
       photo: "",
@@ -347,6 +351,8 @@ function fieldMessage(form, name) {
       return form.gender.value ? "" : "Escolha uma opção.";
     case "username":
       return usernameProblem(form.username.value);
+    case "country":
+      return isCountry(form.country.value) ? "" : "Escolha seu país.";
     case "city":
       return form.city.value.trim().length < 2 ? "Informe sua cidade." : "";
     case "password": {
@@ -577,7 +583,29 @@ async function wirePage() {
   }
 
   if (registerForm) {
-    const names = ["name", "email", "username", "birth", "gender", "city", "password", "confirmPassword"];
+    const names = ["name", "email", "username", "birth", "gender", "country", "city", "password", "confirmPassword"];
+
+    // país: lista completa (Brasil já vem marcado) e a bandeira ao lado
+    const countrySelect = registerForm.country;
+    const countryFlag = document.getElementById("country-flag");
+    const showCountryFlag = function () {
+      if (!countryFlag) return;
+      const code = cleanCountry(countrySelect.value);
+      countryFlag.hidden = !code;
+      if (code) {
+        countryFlag.src = flagSrc(code, 40);
+        countryFlag.srcset = flagSrc(code, 80) + " 2x";
+        countryFlag.alt = "Bandeira: " + countryName(code);
+      }
+    };
+    countrySelect.innerHTML = countryOptionsHtml(DEFAULT_COUNTRY);
+    countrySelect.addEventListener("change", function () {
+      showCountryFlag();
+      const placeholder = cleanCountry(countrySelect.value) === DEFAULT_COUNTRY ? "Ex.: Porto Velho, RO" : "Ex.: Lisboa";
+      registerForm.city.placeholder = placeholder;
+    });
+    showCountryFlag();
+
     liveValidate(registerForm, names);
 
     // username: só letras minúsculas, números, ponto e _
@@ -609,6 +637,12 @@ async function wirePage() {
         if (!cityName) throw new Error("geocode");
         const uf = String(data.principalSubdivisionCode || "").split("-")[1] || String(data.principalSubdivision || "").trim();
         registerForm.city.value = [cityName, uf].filter(Boolean).join(", ").slice(0, 60);
+        const geoCountry = cleanCountry(data.countryCode);
+        if (geoCountry) {
+          countrySelect.value = geoCountry;
+          showCountryFlag();
+          setFieldError(registerForm, "country", "");
+        }
         setFieldError(registerForm, "city", "");
         say("Cidade preenchida. Confira se está certo.");
       } catch (error) {
@@ -632,6 +666,7 @@ async function wirePage() {
           confirmPassword: registerForm.confirmPassword.value,
           gender: registerForm.gender.value,
           username: registerForm.username.value,
+          country: registerForm.country.value,
           city: registerForm.city.value,
           birthDay: registerForm.birthDay.value,
           birthMonth: registerForm.birthMonth.value,
