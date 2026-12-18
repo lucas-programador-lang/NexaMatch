@@ -11919,3 +11919,189 @@ nav a.active .nav-badge { box-shadow: 0 0 10px rgba(255, 79, 163, 0.8); }
     .dw-open::before,
     .hd-wallet-plus { animation: none; }
 }
+
+/* ==========================================================
+   AGUARDANDO RESPOSTA: card e botão redesenhados (v12)
+   Computador: foto · nome/local/status · botão
+   Celular: foto · nome/local/status em cima, botão embaixo
+   ========================================================== */
+main #matches-content .pending-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+    gap: 1rem;
+}
+
+main #matches-content .pending-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 1rem 1.1rem;
+    overflow: hidden;
+    background:
+        radial-gradient(14rem 7rem at 0% 0%, rgba(255, 79, 163, 0.14), transparent 70%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+        var(--plum);
+    border: 1px solid var(--hair-2);
+    border-radius: 1.4rem;
+    box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+main #matches-content .pending-item:hover {
+    border-color: rgba(255, 79, 163, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 24px 44px -26px rgba(255, 79, 163, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* foto com anel em degradê */
+main #matches-content .pending-item img {
+    width: 4rem;
+    height: 4rem;
+    padding: 3px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--grad-brand);
+    box-shadow: 0 10px 22px -10px rgba(139, 92, 246, 0.9);
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.25s;
+}
+
+main #matches-content .pending-item:hover img { transform: scale(1.05); }
+
+main #matches-content .pending-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+main #matches-content .pending-info strong {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #fff;
+    white-space: normal;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* local com pino */
+main #matches-content .pending-info span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+main #matches-content .pending-info span::before {
+    content: "";
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: none;
+    background-color: var(--rose-ink);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/><circle cx='12' cy='10' r='3'/></svg>") center / contain no-repeat;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/><circle cx='12' cy='10' r='3'/></svg>") center / contain no-repeat;
+}
+
+/* selo de status */
+main #matches-content .pending-info::after {
+    content: "Aguardando";
+    padding: 0.18rem 0.65rem 0.18rem 1.35rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffd98a;
+    background:
+        radial-gradient(circle at 0.7rem 50%, #ffc857 0 3px, rgba(255, 200, 87, 0.25) 4px 6px, transparent 7px) no-repeat,
+        rgba(255, 200, 87, 0.1);
+    border: 1px solid rgba(255, 200, 87, 0.28);
+    border-radius: 999px;
+}
+
+/* botão Cancelar curtida */
+main #matches-content .pending-item .btn-unmatch-x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 2.6rem;
+    padding: 0 1.1rem 0 0.8rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: #ffb8d9;
+    background: rgba(255, 79, 163, 0.1);
+    border: 1px solid rgba(255, 79, 163, 0.38);
+    border-radius: 999px;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.15s;
+}
+
+/* o X vira uma bolinha */
+main #matches-content .pending-item .btn-unmatch-x::before {
+    content: "\2715";
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    font-size: 0.68rem;
+    line-height: 1;
+    color: #2a0f20;
+    background: #ff8fc4;
+    border-radius: 50%;
+    -webkit-mask: none;
+    mask: none;
+    transition: transform 0.25s, background-color 0.25s;
+}
+
+main #matches-content .pending-item .btn-unmatch-x:hover {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(255, 79, 163, 0.38), rgba(139, 92, 246, 0.3));
+    border-color: rgba(255, 79, 163, 0.75);
+    box-shadow: 0 10px 22px -10px rgba(255, 79, 163, 0.85);
+}
+
+main #matches-content .pending-item .btn-unmatch-x:hover::before { transform: rotate(90deg); background-color: #fff; }
+main #matches-content .pending-item .btn-unmatch-x:active { transform: scale(0.97); }
+main #matches-content .pending-item .btn-unmatch-x:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+/* celular: botão desce para a própria linha */
+@media (max-width: 860px) {
+    main #matches-content .pending-list { grid-template-columns: minmax(0, 1fr); }
+
+    main #matches-content .pending-item {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: 1rem;
+    }
+
+    main #matches-content .pending-item .btn-unmatch-x {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 2.9rem;
+        margin-top: 0.3rem;
+        padding: 0 1rem;
+        font-size: 0.88rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main #matches-content .pending-item,
+    main #matches-content .pending-item img,
+    main #matches-content .pending-item .btn-unmatch-x { transition: none; }
+    main #matches-content .pending-item:hover { transform: none; }
+}
