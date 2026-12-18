@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=20261218a">
-  <link rel="stylesheet" href="auth.css?v=20261116d">
+  <link rel="stylesheet" href="auth.css?v=20261218a">
   <link rel="stylesheet" href="logo.css?v=20261218a">
 </head>
 <body class="auth-page">
@@ -91,6 +91,15 @@
           </div>
 
           <div class="af-field">
+            <label for="country">País</label>
+            <div class="af-control af-country">
+              <img class="af-flag" id="country-flag" alt="" width="24" height="18" hidden/>
+              <select id="country" name="country" autocomplete="country" required></select>
+            </div>
+            <p class="af-error" id="country-error" hidden></p>
+          </div>
+
+          <div class="af-field">
             <label for="city">Cidade</label>
             <div class="af-control has-action">
               <svg class="af-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -158,6 +167,6 @@
 
   </div>
 
-  <script type="module" src="auth.js?v=20261116d"></script>
+  <script type="module" src="auth.js?v=20261218a"></script>
 </body>
 </html>
