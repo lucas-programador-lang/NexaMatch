@@ -1160,26 +1160,22 @@ function renderProfiles() {
         const isLiked = likedProfiles.has(profile.id);
 
         const card = document.createElement('div');
-        card.className = 'card';
+        card.className = 'card dc';
+        const hasBio = profile.bio && profile.bio !== 'Ainda sem bio.';
 
+        // O swipe.js lê o id pelo botão .btn-view e a curtida pelo .btn-like.liked: mantenha os dois.
         card.innerHTML = `
-            <div class="card-image-wrapper" onclick="viewProfile('${profile.id}')">
-                <img src="${profile.photo}" alt="Foto de ${profile.name}">
-                ${isMatch(profile.id) ? '<div class="match-badge">Match</div>' : ''}
-                <div class="card-head">
-                    <h2>${profile.name} <span>${profile.age}</span></h2>
-                    <div class="location-tag">${placeHtml(profile)}</div>
+            <div class="dc-photo" onclick="viewProfile('${profile.id}')">
+                <img src="${profile.photo}" alt="Foto de ${profile.name}" draggable="false">
+                <div class="dc-over">
+                    <h2 class="dc-name">${profile.name}${profile.age ? `<span class="dc-age">, ${profile.age}</span>` : ''}</h2>
+                    <div class="dc-place">${placeHtml(profile)}</div>
+                    ${hasBio ? `<p class="dc-bio">${profile.bio}</p>` : ''}
                 </div>
             </div>
-            <div class="card-info">
-                <p>${profile.bio}</p>
-                <div class="actions">
-                    <button class="btn-view" onclick="viewProfile('${profile.id}')">Ver perfil</button>
-                    <button class="btn-like ${isLiked ? 'liked' : ''}" onclick="handleLike('${profile.id}')" aria-label="Curtir ${profile.name}">
-                        ${isLiked ? '✔' : '❤'}
-                    </button>
-                </div>
-            </div>
+            ${isMatch(profile.id) ? '<div class="dc-match">Match</div>' : ''}
+            <button type="button" class="btn-view dc-more" onclick="viewProfile('${profile.id}')">Ver perfil</button>
+            <button type="button" class="btn-like ${isLiked ? 'liked' : ''}" onclick="handleLike('${profile.id}')" aria-label="Curtir ${profile.name}" hidden>${isLiked ? '✔' : '❤'}</button>
         `;
 
         grid.appendChild(card);
