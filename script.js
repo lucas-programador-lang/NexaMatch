@@ -2764,6 +2764,32 @@ function meIcon(name) {
 
 const INTEREST_SUGGESTIONS = ['Música', 'Viagens', 'Filmes', 'Games', 'Academia', 'Pets', 'Culinária', 'Livros', 'Séries', 'Fotografia', 'Dança', 'Café', 'Esportes', 'Tecnologia', 'Natureza', 'Arte'];
 
+const INTEREST_EMOJI = {
+    'música': '🎵', 'viagens': '✈️', 'filmes': '🎬', 'games': '🎮', 'academia': '💪', 'pets': '🐾',
+    'culinária': '🍳', 'livros': '📚', 'séries': '📺', 'fotografia': '📷', 'dança': '💃', 'café': '☕',
+    'esportes': '⚽', 'tecnologia': '💻', 'natureza': '🌿', 'arte': '🎨'
+};
+function interestEmoji(name) {
+    return INTEREST_EMOJI[String(name).toLowerCase()] || '#';
+}
+
+const BIO_IDEAS = [
+    'Curto café, música e conversa boa.',
+    'Procuro alguém para rir junto e sair sem pressa.',
+    'Fim de semana perfeito: ',
+    'Sou de poucas palavras e muitos planos.'
+];
+function useBioIdea(index) {
+    const area = document.getElementById('me-bio-input');
+    const idea = BIO_IDEAS[index];
+    if (!area || !idea) return;
+    const base = area.value.trim();
+    area.value = (base ? base + ' ' + idea : idea).slice(0, 200);
+    area.dispatchEvent(new Event('input', { bubbles: true }));
+    area.focus();
+    area.setSelectionRange(area.value.length, area.value.length);
+}
+
 function quickInterest(text) {
     const input = document.getElementById('me-interest-input');
     if (!input) return;
@@ -2969,34 +2995,37 @@ function renderMyProfile() {
                             <p class="section-hint" id="me-location-status" aria-live="polite"></p>
                         </section>
 
-                        <section class="me-step" id="me-step-2">
+                        <section class="me-step me-step-v2" id="me-step-2">
                             <div class="me-step-head">
                                 <i>${meIcon('edit')}</i>
                                 <div><h3>Sobre você</h3><p>Uma frase boa vale mais que um texto longo.</p></div>
                                 <span class="me-step-state" aria-hidden="true">${meIcon('check')}</span>
                             </div>
 
-                            <label class="field">
-                                <span>Bio <small id="me-bio-count">${myProfile.bio.length}/200</small></span>
+                            <div class="bio-card">
+                                <label class="bio-label" for="me-bio-input">Sua bio</label>
                                 <textarea id="me-bio-input" rows="4" maxlength="200"
                                           placeholder="Conte um pouco sobre você"
                                           oninput="updateBioCount(this)">${escapeHtml(myProfile.bio)}</textarea>
-                            </label>
-                            <div class="bio-meter" aria-hidden="true"><i id="me-bio-bar" style="width:${Math.min(100, myProfile.bio.length / 2)}%"></i></div>
-                            <p class="field-hint">Dica: fale do que você curte fazer e o que procura. Duas frases bastam.</p>
+                                <div class="bio-foot">
+                                    <div class="bio-ideas" role="group" aria-label="Frases para começar">
+                                        ${BIO_IDEAS.slice(0, 3).map((idea, i) => `<button type="button" onclick="useBioIdea(${i})">${escapeHtml(idea.trim().replace(/[:.]$/, ''))}</button>`).join('')}
+                                    </div>
+                                    <div class="bio-counter" id="me-bio-meter" style="--p:${Math.min(100, myProfile.bio.length / 2)}">
+                                        <span class="bio-ring" aria-hidden="true"></span>
+                                        <small id="me-bio-count">${myProfile.bio.length}/200</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="bio-tip">${meIcon('sparkle')}<span>Fale do que você curte fazer e do que procura. Duas frases bastam.</span></p>
                         </section>
 
-                        <section class="me-step" id="me-step-3">
+                        <section class="me-step me-step-v2" id="me-step-3">
                             <div class="me-step-head">
                                 <i>${meIcon('sparkle')}</i>
                                 <div><h3>Interesses</h3><p>Escolha até 8 para combinar com quem pensa parecido.</p></div>
                                 <small class="me-count" id="me-int-count">${draftInterests.length}/8</small>
                                 <span class="me-step-state" aria-hidden="true">${meIcon('check')}</span>
-                            </div>
-
-                            <div class="int-progress">
-                                <div class="int-meter" id="me-int-meter" aria-hidden="true"></div>
-                                <p class="int-meter-text" id="me-int-meter-text" aria-live="polite"></p>
                             </div>
 
                             <div class="int-field">
@@ -3006,18 +3035,27 @@ function renderMyProfile() {
                                 <button type="button" class="btn-add" onclick="addInterest()" aria-label="Adicionar interesse">${meIcon('plus')}<span>Adicionar</span></button>
                             </div>
 
-                            <div class="chips" id="me-interests"></div>
+                            <div class="int-board">
+                                <div class="int-stage" id="me-interests"></div>
+                                <div class="int-progress">
+                                    <div class="int-meter" id="me-int-meter" aria-hidden="true"></div>
+                                    <p class="int-meter-text" id="me-int-meter-text" aria-live="polite"></p>
+                                </div>
+                            </div>
 
-                            <div class="me-suggest" id="me-suggest"></div>
+                            <div class="sg-block">
+                                <p class="sg-title">Ideias rápidas</p>
+                                <div class="sg-grid" id="me-suggest"></div>
+                            </div>
                         </section>
 
-                        <section class="me-step me-step-photos" id="me-step-4">
+                        <section class="me-step me-step-v2 me-step-photos" id="me-step-4">
                             <div class="me-step-head">
                                 <i>${meIcon('camera')}</i>
                                 <div><h3>Mais fotos</h3><p>Opcional. Mostre seu jeito: até ${MAX_EXTRA_PHOTOS} fotos além da principal.</p></div>
                                 <small class="me-count" id="me-photos-count">${draftPhotos.length}/${MAX_EXTRA_PHOTOS}</small>
                             </div>
-                            <div class="me-photos" id="me-photos"></div>
+                            <div class="ph-gallery" id="me-photos"></div>
                             <p class="me-photos-hint">As fotos só aparecem para as outras pessoas depois que você tocar em <strong>Salvar perfil</strong>.</p>
                         </section>
 
@@ -3040,33 +3078,32 @@ function renderMyProfile() {
 
                     <section class="me-account me-acct" id="me-account" aria-label="Conta">
                         <h3 class="me-group-title">Conta</h3>
-                        <article class="acct-card">
-                            <div class="acct-main">
-                                <span class="acct-icon">${meIcon('mail')}</span>
-                                <div class="acct-text">
-                                    <span class="acct-eyebrow"><i class="acct-dot"></i>Conta conectada</span>
-                                    <strong class="acct-email">${escapeHtml(currentUser ? currentUser.email : '')}</strong>
-                                </div>
+
+                        <article class="ac-hero">
+                            <span class="ac-avatar" aria-hidden="true">${escapeHtml(((myProfile.name || (currentUser && currentUser.email) || '?').trim()[0] || '?').toUpperCase())}</span>
+                            <div class="ac-who">
+                                <span class="ac-badge"><i></i>Conta conectada</span>
+                                <strong class="ac-email">${escapeHtml(currentUser ? currentUser.email : '')}</strong>
+                                <small>É com este e-mail que você entra no NexaMatch.</small>
                             </div>
-                            <button type="button" class="acct-btn" onclick="logoutUser()">${meIcon('logout')}<span>Sair da conta</span></button>
+                            <button type="button" class="ac-row-btn" onclick="logoutUser()">${meIcon('logout')}<span>Sair da conta</span></button>
                         </article>
 
-                        <article class="acct-card danger">
-                            <div class="acct-main">
-                                <span class="acct-icon">${meIcon('alert')}</span>
-                                <div class="acct-text">
-                                    <span class="acct-eyebrow">Zona de perigo</span>
+                        <article class="ac-danger">
+                            <div class="ac-danger-top">
+                                <span class="ac-danger-ico">${meIcon('alert')}</span>
+                                <div>
                                     <strong>Apagar minha conta</strong>
-                                    <p>Some tudo de uma vez e não dá para desfazer:</p>
-                                    <ul class="acct-loses">
-                                        <li>Perfil e fotos</li>
-                                        <li>Curtidas</li>
-                                        <li>Matches</li>
-                                        <li>Mensagens</li>
-                                    </ul>
+                                    <p>Some tudo de uma vez e não dá para desfazer.</p>
                                 </div>
                             </div>
-                            <button type="button" class="acct-btn acct-btn-danger" onclick="deleteMyAccount()">${meIcon('trash')}<span>Apagar minha conta</span></button>
+                            <ul class="ac-loses">
+                                <li>${meIcon('image')}<span>Perfil e fotos</span></li>
+                                <li>${meIcon('heart')}<span>Curtidas</span></li>
+                                <li>${meIcon('sparkle')}<span>Matches</span></li>
+                                <li>${meIcon('chat')}<span>Mensagens</span></li>
+                            </ul>
+                            <button type="button" class="ac-danger-btn" onclick="deleteMyAccount()">${meIcon('trash')}<span>Apagar minha conta</span></button>
                         </article>
                     </section>
                 </div>
@@ -3203,6 +3240,12 @@ function updateBioCount(textarea) {
     if (bar) {
         bar.style.width = Math.min(100, size / 2) + '%';
         bar.className = size >= 200 ? 'full' : size >= 170 ? 'warn' : '';
+    }
+    const meter = document.getElementById('me-bio-meter');
+    if (meter) {
+        meter.style.setProperty('--p', Math.min(100, size / 2));
+        meter.classList.toggle('warn', size >= 170 && size < 200);
+        meter.classList.toggle('full', size >= 200);
     }
 }
 
@@ -3354,7 +3397,7 @@ function renderInterestChips() {
 
     box.innerHTML = draftInterests.length
         ? draftInterests.map((item, index) => `
-            <span class="chip chip-edit">${escapeHtml(item)}
+            <span class="int-pill"><b class="int-pill-e" aria-hidden="true">${interestEmoji(item)}</b>${escapeHtml(item)}
                 <button type="button" onclick="removeInterest(${index})" aria-label="Remover ${escapeHtml(item)}">×</button>
             </span>`).join('')
         : `<div class="int-empty">${meIcon('sparkle')}<span><strong>Seus interesses aparecem aqui</strong><small>Adicione pelo menos 3 para completar o perfil.</small></span></div>`;
@@ -3379,8 +3422,8 @@ function renderInterestChips() {
         const taken = draftInterests.map(item => item.toLowerCase());
         suggest.innerHTML = draftInterests.length >= 8 ? '' : INTEREST_SUGGESTIONS
             .filter(item => !taken.includes(item.toLowerCase()))
-            .slice(0, 10)
-            .map(item => `<button type="button" onclick="quickInterest('${item}')">+ ${item}</button>`)
+            .slice(0, 12)
+            .map(item => `<button type="button" class="sg-tile" onclick="quickInterest('${item}')"><b aria-hidden="true">${interestEmoji(item)}</b><span>${item}</span><i aria-hidden="true">+</i></button>`)
             .join('');
     }
 
@@ -3465,43 +3508,39 @@ function renderMyPhotos() {
     if (!box) return;
 
     const fileInput = '<input type="file" accept="image/*" multiple hidden onchange="handleExtraPhotos(event)">';
+    box.className = 'ph-gallery';
 
-    if (!draftPhotos.length) {
-        // nada ainda: uma área grande para arrastar ou tocar
-        box.className = 'me-photos is-empty';
-        box.innerHTML = `
-            <label class="me-drop" title="Adicionar fotos">
-                <span class="me-drop-ico">${meIcon('image')}</span>
-                <strong>Adicione suas melhores fotos</strong>
-                <small>Toque para escolher ou arraste para cá. Cabem até ${MAX_EXTRA_PHOTOS}.</small>
-                <span class="me-drop-btn">${meIcon('plus')}Escolher fotos</span>
-                ${fileInput}
-            </label>`;
-    } else {
-        box.className = 'me-photos';
-        const tiles = draftPhotos.map((src, i) => `
-            <div class="me-photo-tile">
+    // nada ainda: um convite no topo, e as vagas aparecem logo abaixo
+    const invite = draftPhotos.length ? '' : `
+        <label class="ph-drop me-drop" title="Adicionar fotos">
+            <span class="ph-drop-ico">${meIcon('image')}</span>
+            <span class="ph-drop-text"><strong>Adicione suas melhores fotos</strong><small>Toque para escolher ou arraste para cá. Cabem até ${MAX_EXTRA_PHOTOS}.</small></span>
+            <span class="ph-drop-btn">${meIcon('plus')}Escolher fotos</span>
+            ${fileInput}
+        </label>`;
+
+    const slots = Array.from({ length: MAX_EXTRA_PHOTOS }, (_, i) => {
+        const src = draftPhotos[i];
+        if (src) {
+            return `
+            <div class="ph-tile">
                 <img src="${escapeHtml(src)}" alt="Foto extra ${i + 1}">
-                <span class="me-photo-n" aria-hidden="true">${i + 1}</span>
-                <button type="button" class="me-photo-x" onclick="removeExtraPhoto(${i})" aria-label="Remover foto ${i + 1}">${meIcon('trash')}</button>
-            </div>`).join('');
-
-        const full = draftPhotos.length >= MAX_EXTRA_PHOTOS;
-        const add = full ? '' : `
-            <label class="me-photo-add" title="Adicionar fotos">
-                <span class="me-photo-add-ico">${meIcon('plus')}</span><span>Adicionar</span>
+                <span class="ph-n" aria-hidden="true">${i + 1}</span>
+                <button type="button" class="ph-x" onclick="removeExtraPhoto(${i})" aria-label="Remover foto ${i + 1}">${meIcon('trash')}</button>
+            </div>`;
+        }
+        return `
+            <label class="ph-add" title="Adicionar fotos">
+                <span class="ph-add-ico">${meIcon('plus')}</span>
+                <span class="ph-add-n">${i + 1}</span>
                 ${fileInput}
             </label>`;
+    }).join('');
 
-        // vagas que ainda restam (mostram quantas fotos cabem)
-        const ghosts = Array.from({ length: Math.max(0, MAX_EXTRA_PHOTOS - draftPhotos.length - (full ? 0 : 1)) },
-            (_, k) => `<div class="me-photo-slot" aria-hidden="true"><span>${draftPhotos.length + 2 + k}</span></div>`).join('');
-
-        box.innerHTML = tiles + add + ghosts;
-    }
+    box.innerHTML = invite + `<div class="ph-grid">${slots}</div>`;
 
     // arrastar e soltar imagens
-    box.querySelectorAll('.me-drop, .me-photo-add').forEach(zone => {
+    box.querySelectorAll('.me-drop, .ph-add').forEach(zone => {
         ['dragenter', 'dragover'].forEach(type => zone.addEventListener(type, event => {
             event.preventDefault();
             zone.classList.add('is-drag');
