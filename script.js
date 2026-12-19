@@ -17,7 +17,7 @@ import {
     auth, db,
     doc, collection, query, where, orderBy, limitToLast,
     getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot,
-    writeBatch, runTransaction, serverTimestamp, increment, deleteUser
+    writeBatch, runTransaction, serverTimestamp, increment, deleteUser, callFunction
 } from './firebase.js';
 import { DEFAULT_COUNTRY, cleanCountry, countryName, flagHtml, countryOptionsHtml } from './countries.js';
 import { createCityPicker, isBrazilianPlace } from './places.js';
@@ -107,7 +107,7 @@ const USERNAME_RE = /^[a-z0-9][a-z0-9._]{1,18}[a-z0-9]$/;      // 3 a 20: letras
 const RESERVED_USERNAMES = ['admin', 'nexamatch', 'suporte', 'support', 'ajuda', 'perfil', 'login', 'u'];
 
 let profileLoaded = false; // só deixa salvar se o perfil foi lido do Firebase (evita apagar dados por erro de rede/regras)
-let myProfile = { username: '', name: '', age: '', location: '', country: '', bio: '', interests: [], photo: '', photos: [], interestedIn: [...ALL_GENDER_IDS] };
+let myProfile = { username: '', name: '', age: '', location: '', country: '', locationVerified: false, bio: '', interests: [], photo: '', photos: [], interestedIn: [...ALL_GENDER_IDS] };
 
 async function loadMyProfile() {
   try {
@@ -125,6 +125,7 @@ async function loadMyProfile() {
         age: publicData.age ? Number(publicData.age) : '',
         location: String(publicData.location || ''),
         country: cleanCountry(publicData.country),
+        locationVerified: publicData.locationVerified === true,
         bio: String(publicData.bio || ''),
         interests: Array.isArray(publicData.interests) ? publicData.interests.map(String).slice(0, 8) : [],
         photo: String(publicData.photo || ''),
@@ -352,6 +353,7 @@ function normalizeProfile(id, data) {
         age: Number(data.age) || '',
         location: escapeHtml(String(data.location || '').slice(0, 60) || 'Local não informado'),
         country: inferCountry(data),
+        verified: data.locationVerified === true,
         bio: escapeHtml(String(data.bio || '').slice(0, 200) || 'Ainda sem bio.'),
         interests: Array.isArray(data.interests)
             ? data.interests.slice(0, 8).map(item => escapeHtml(String(item).slice(0, 20)))
@@ -363,11 +365,15 @@ function normalizeProfile(id, data) {
     };
 }
 
+// Selinho de "localização confirmada pelo servidor"
+const verifiedBadgeHtml = () => '<span class="loc-verified" title="Localização confirmada" aria-label="Localização confirmada">'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>';
+
 // Local com bandeira: [bandeira] Cidade, UF · País (location já vem escapado em normalizeProfile)
 function placeHtml(profile) {
     const country = profile && profile.country;
     const text = `<span class="place-text">${profile.location}${country ? `<span class="place-country"> · ${escapeHtml(countryName(country))}</span>` : ''}</span>`;
-    return flagHtml(country) + text;
+    return flagHtml(country) + text + (profile && profile.verified ? verifiedBadgeHtml() : '');
 }
 
 // Meu país para exibição: o salvo ou, se faltar, o inferido pelo estado
@@ -2905,7 +2911,14 @@ function renderMyProfile() {
                                     <select id="me-city-pickcity" aria-label="Cidade" disabled></select>
                                 </div>
                             </div>`}
-                            ${myProfile.location ? '' : `<button type="button" class="btn-ghost me-geo" id="me-location-btn" onclick="fillLocation()">${meIcon('pin')}Usar minha localização</button>`}
+                            <div class="loc-verify" id="me-loc-verify">
+                                <span class="loc-verify-icon" aria-hidden="true">${meIcon('shield')}</span>
+                                <div class="loc-verify-text">
+                                    <b id="me-loc-verify-title"></b>
+                                    <small id="me-loc-verify-sub"></small>
+                                </div>
+                                <button type="button" class="btn-ghost me-geo" id="me-verify-btn" onclick="verifyMyLocation()">${meIcon('pin')}<span id="me-verify-label">Confirmar minha localização</span></button>
+                            </div>
                             <p class="section-hint" id="me-location-status" aria-live="polite"></p>
                         </section>
 
@@ -3032,6 +3045,7 @@ function renderMyProfile() {
     updateProfileStats();
     watchMeSections();
     initMeCityPicker();
+    updateLocVerifyCard();
 }
 
 // Cidade em Meu Perfil: no Brasil vem da lista de municípios (IBGE); nos outros países, texto livre.
@@ -3077,7 +3091,7 @@ function updateMePreview() {
             <div class="pv-shade"></div>
             <div class="pv-title">
                 <h4>${escapeHtml(name)}${age >= 18 ? `<em>, ${age}</em>` : ''}</h4>
-                ${city ? `<p>${countryCode ? flagHtml(countryCode) : meIcon('pin')}${escapeHtml(city)}${countryCode ? ` · ${escapeHtml(countryName(countryCode))}` : ''}</p>` : ''}
+                ${city ? `<p>${countryCode ? flagHtml(countryCode) : meIcon('pin')}${escapeHtml(city)}${countryCode ? ` · ${escapeHtml(countryName(countryCode))}` : ''}${myProfile.locationVerified && city === myProfile.location ? verifiedBadgeHtml() : ''}</p>` : ''}
             </div>
         </div>
         <div class="pv-body">
@@ -3232,7 +3246,7 @@ function updateProfileSummary() {
     if (myProfile.age) bits.push(`<span class="me-chip">${escapeHtml(myProfile.age)} anos</span>`);
     if (myProfile.location) {
         const country = myCountry();
-        bits.push(`<span class="me-chip">${country ? flagHtml(country) : meIcon('pin')}${escapeHtml(myProfile.location)}${country ? ` · ${escapeHtml(countryName(country))}` : ''}</span>`);
+        bits.push(`<span class="me-chip">${country ? flagHtml(country) : meIcon('pin')}${escapeHtml(myProfile.location)}${country ? ` · ${escapeHtml(countryName(country))}` : ''}${myProfile.locationVerified ? verifiedBadgeHtml() : ''}</span>`);
     }
     document.getElementById('me-sub').innerHTML = bits.join('') || 'Complete seu perfil';
     document.getElementById('me-percent').textContent = percent + '%';
@@ -3592,7 +3606,7 @@ async function doSaveProfile(auto) {
         return;
     }
 
-    myProfile = { ...next, username: typedUser, interestedIn: [...myProfile.interestedIn] };
+    myProfile = { ...next, username: typedUser, locationVerified: myProfile.locationVerified, interestedIn: [...myProfile.interestedIn] };
     updateUsernameHint();
     if (!auto) { showToast('Perfil salvo!'); flashSaved(); }
     updateProfileSummary();
@@ -4112,6 +4126,96 @@ async function deleteMyAccount() {
 }
 
 
+// ---------- Confirmar localização (feita pelo servidor) ----------
+// O navegador só entrega as coordenadas. Quem descobre a cidade e o país, e grava o selo no perfil,
+// é a Cloud Function "verifyLocation": por isso não dá para falsificar editando a página.
+function updateLocVerifyCard() {
+    const card = document.getElementById('me-loc-verify');
+    if (!card) return;
+    const ok = myProfile.locationVerified === true;
+    card.classList.toggle('is-ok', ok);
+    const title = document.getElementById('me-loc-verify-title');
+    const sub = document.getElementById('me-loc-verify-sub');
+    const label = document.getElementById('me-verify-label');
+    const country = myCountry();
+    if (ok) {
+        title.textContent = 'Localização confirmada';
+        sub.textContent = [myProfile.location, country ? countryName(country) : ''].filter(Boolean).join(' · ');
+        label.textContent = 'Atualizar localização';
+    } else {
+        title.textContent = 'Localização não confirmada';
+        sub.textContent = 'Confirme para ganhar o selo e mostrar que você está mesmo aí.';
+        label.textContent = 'Confirmar minha localização';
+    }
+}
+
+async function verifyMyLocation() {
+    const btn = document.getElementById('me-verify-btn');
+    const status = document.getElementById('me-location-status');
+    if (!btn) return;
+    const say = text => { if (status) status.textContent = text; };
+
+    if (!('geolocation' in navigator)) {
+        say('Seu navegador não informa a localização. Tente pelo celular.');
+        return;
+    }
+
+    btn.disabled = true;
+    say('Procurando você...');
+    try {
+        const position = await new Promise((resolve, reject) =>
+            navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 })
+        );
+        say('Confirmando com o servidor...');
+        const { latitude, longitude, accuracy } = position.coords;
+        const result = await callFunction('verifyLocation', { latitude, longitude, accuracy });
+        const data = result.data || {};
+
+        myProfile.location = String(data.location || '').slice(0, 60);
+        myProfile.country = cleanCountry(data.country);
+        myProfile.locationVerified = data.verified === true;
+        applyVerifiedLocationToForm();
+        updateLocVerifyCard();
+        updateMePreview();
+        updateProfileSummary();
+        updateSaveState();
+        showToast('Localização confirmada!');
+        say('Pronto! Sua localização foi confirmada pelo servidor.');
+    } catch (error) {
+        const code = String(error && error.code || '');
+        if (error && error.code === 1) say('Permissão negada. Libere a localização no navegador e tente de novo.');
+        else if (error && error.code === 3) say('Demorou demais para achar você. Tente de novo, de preferência no celular.');
+        else if (error && error.code === 2) say('Não consegui descobrir onde você está agora.');
+        else if (code === 'functions/not-found' || code === 'functions/internal') say('A confirmação não está disponível agora. Tente mais tarde.');
+        else say(String(error && error.message || 'Não consegui confirmar agora. Tente de novo.'));
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+// Depois de confirmar: cidade e país passam a vir do servidor e ficam travados na tela
+function applyVerifiedLocationToForm() {
+    const countrySelect = document.getElementById('me-country-input');
+    if (countrySelect && myProfile.country) {
+        countrySelect.value = myProfile.country;
+        countrySelect.disabled = true;
+        countrySelect.closest('.input-wrap')?.classList.add('is-locked');
+        updateCountryFlag();
+    }
+    const input = document.getElementById('me-location-input');
+    if (input) {
+        input.value = myProfile.location;
+        input.readOnly = true;
+        input.tabIndex = -1;
+        input.closest('.input-wrap')?.classList.add('is-locked');
+    }
+    const pickerBox = document.getElementById('me-city-pick');
+    const textBox = document.getElementById('me-city-text');
+    if (pickerBox) pickerBox.hidden = true;
+    if (textBox) textBox.hidden = false;
+    meCityPicker = null;
+}
+
 // Troca a bandeira ao lado do país escolhido em Meu Perfil
 function updateCountryFlag() {
     const select = document.getElementById('me-country-input');
@@ -4194,7 +4298,7 @@ async function fillLocation() {
 // precisam ser publicadas no window.
 Object.assign(window, {
     addInterest, meJump, backToDiscover, changePage, closeChat, deleteMyAccount, goBack, goToMessages, openPhoto, openTopUp, sendChatPhoto,
-    fillLocation, updateCountryFlag, setStateFilter, setCityFilter, clearLocationFilter, handleLike, handlePhotoUpload, handleExtraPhotos, removeExtraPhoto, openGallery, interestKey, logoutUser, openChat, quickInterest, removeInterest,
+    fillLocation, verifyMyLocation, updateCountryFlag, setStateFilter, setCityFilter, clearLocationFilter, handleLike, handlePhotoUpload, handleExtraPhotos, removeExtraPhoto, openGallery, interestKey, logoutUser, openChat, quickInterest, removeInterest,
     removeLike, removeMyPhoto, renderMyAvatar, saveProfileForm, selectAllGenders, sendMessage,
     showToast, toggleDiscoverGender, toggleSound, updateMePreview, updateBioCount, viewProfile,
     blockPerson, unblockPerson, profileKeyOf, resolveProfileKey, copyMyLink, updateUsernameHint
