@@ -12186,3 +12186,35 @@ img.flag,
 
 .me-page .country-wrap select option { background: #12163a; color: #f0f2ff; }
 .me-page .country-wrap select:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; background-image: none; }
+
+/* ----- Cidade em listas (Meu Perfil, Brasil) ----- */
+.me-page [hidden] { display: none !important; }
+
+.me-citypick {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: 0.6rem;
+}
+
+.me-citypick select {
+    min-height: 3rem;
+    padding: 0 2.3rem 0 0.9rem;
+    color: var(--text-main, #f0f2ff);
+    background: rgba(255, 255, 255, 0.05) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0b8d8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") right 0.8rem center / 1.1rem no-repeat;
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: 0.95rem;
+    font: inherit;
+    font-size: 0.95rem;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.me-citypick select:focus { outline: none; border-color: var(--pink, #ff4fa3); box-shadow: 0 0 0 4px rgba(255, 79, 163, 0.18); }
+.me-citypick select:disabled { opacity: 0.6; cursor: wait; }
+.me-citypick select option { background: #12163a; color: #f0f2ff; }
+
+@media (max-width: 560px) {
+    .me-citypick { grid-template-columns: minmax(0, 1fr); }
+}
