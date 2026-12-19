@@ -2835,54 +2835,56 @@ function renderMyProfile() {
 
     root.innerHTML = `
         <div class="me-page">
+            <div class="me-layout">
 
-            <!-- ===== Topo (capa + avatar + progresso + números) ===== -->
-            <section class="me-hero">
-                <div class="me-banner" aria-hidden="true"></div>
-
-                <div class="me-hero-body">
-                    <div class="me-avatar-wrap">
-                        <div class="me-avatar" id="me-avatar"></div>
-                        <label class="me-avatar-edit" title="Trocar foto">
+            <!-- ===== Lateral: resumo do perfil + menu das seções ===== -->
+            <aside class="me-side">
+                <section class="mp-card">
+                    <div class="mp-avatar-wrap">
+                        <div class="mp-avatar" id="me-avatar"></div>
+                        <label class="mp-avatar-edit" title="Trocar foto">
                             ${meIcon('camera')}
                             <input type="file" accept="image/*" hidden onchange="handlePhotoUpload(event)">
                         </label>
                     </div>
 
-                    <div class="me-hero-info">
-                        <h2 class="me-name" id="me-name">Seu nome</h2>
-                        <div class="me-sub" id="me-sub">Complete seu perfil</div>
-                        <button type="button" class="me-remove" id="me-remove" onclick="removeMyPhoto()" hidden>${meIcon('trash')}Remover foto</button>
+                    <div class="mp-id">
+                        <h2 class="mp-name" id="me-name">Seu nome</h2>
+                        <div class="mp-sub" id="me-sub">Complete seu perfil</div>
+                        <button type="button" class="mp-remove" id="me-remove" onclick="removeMyPhoto()" hidden>${meIcon('trash')}Remover foto</button>
                     </div>
 
-                    <div class="me-ring" title="Quanto do seu perfil está preenchido">
-                        <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <div class="mp-progress" title="Quanto do seu perfil está preenchido">
+                        <div class="mp-progress-top"><b id="mp-percent-text">0% completo</b></div>
+                        <div class="mp-bar"><i id="mp-bar-fill"></i></div>
+                    </div>
+
+                    <!-- o anel antigo continua aqui (escondido) porque o código ainda atualiza ele -->
+                    <div class="me-ring" aria-hidden="true">
+                        <svg viewBox="0 0 100 100">
                             <defs>
                                 <linearGradient id="me-ring-grad" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0" stop-color="#2de2f5"/>
-                                    <stop offset="0.55" stop-color="#8b5cf6"/>
-                                    <stop offset="1" stop-color="#ff4fa3"/>
+                                    <stop offset="0" stop-color="#ff5fa8"/>
+                                    <stop offset="1" stop-color="#8b5cf6"/>
                                 </linearGradient>
                             </defs>
                             <circle class="ring-bg" cx="50" cy="50" r="44"/>
                             <circle class="ring-fg" id="me-ring-fg" cx="50" cy="50" r="44" transform="rotate(-90 50 50)"/>
                         </svg>
                         <b id="me-percent">0%</b>
-                        <small>completo</small>
                     </div>
-                </div>
 
-                <div class="me-stats" id="me-stats"></div>
-            </section>
+                    <div class="mp-stats" id="me-stats"></div>
+                </section>
 
-            <!-- ===== Atalhos das seções ===== -->
-            <div class="me-tabs" role="navigation" aria-label="Seções do perfil">
-                <button type="button" class="me-tab" data-target="me-step-1" onclick="meJump('me-step-1')"><i>${meIcon('user')}</i><span>Básico</span><b class="dot"></b></button>
-                <button type="button" class="me-tab" data-target="me-step-2" onclick="meJump('me-step-2')"><i>${meIcon('edit')}</i><span>Sobre você</span><b class="dot"></b></button>
-                <button type="button" class="me-tab" data-target="me-step-3" onclick="meJump('me-step-3')"><i>${meIcon('sparkle')}</i><span>Interesses</span><b class="dot"></b></button>
-                <button type="button" class="me-tab" data-target="me-step-4" onclick="meJump('me-step-4')"><i>${meIcon('camera')}</i><span>Fotos</span></button>
-                <button type="button" class="me-tab" data-target="me-account" onclick="meJump('me-account')"><i>${meIcon('mail')}</i><span>Conta</span></button>
-            </div>
+                <nav class="me-tabs" role="navigation" aria-label="Seções do perfil">
+                    <button type="button" class="me-tab" data-target="me-step-1" onclick="meJump('me-step-1')"><i>${meIcon('user')}</i><span>Básico</span><b class="dot"></b></button>
+                    <button type="button" class="me-tab" data-target="me-step-2" onclick="meJump('me-step-2')"><i>${meIcon('edit')}</i><span>Sobre você</span><b class="dot"></b></button>
+                    <button type="button" class="me-tab" data-target="me-step-3" onclick="meJump('me-step-3')"><i>${meIcon('sparkle')}</i><span>Interesses</span><b class="dot"></b></button>
+                    <button type="button" class="me-tab" data-target="me-step-4" onclick="meJump('me-step-4')"><i>${meIcon('camera')}</i><span>Fotos</span></button>
+                    <button type="button" class="me-tab" data-target="me-account" onclick="meJump('me-account')"><i>${meIcon('mail')}</i><span>Conta</span></button>
+                </nav>
+            </aside>
 
             <!-- ===== Corpo: formulário + prévia ===== -->
             <div class="me-grid">
@@ -3076,6 +3078,7 @@ function renderMyProfile() {
                         <ul id="me-tips"></ul>
                     </section>
                 </aside>
+            </div>
             </div>
         </div>
     `;
@@ -3293,6 +3296,10 @@ function updateProfileSummary() {
     }
     document.getElementById('me-sub').innerHTML = bits.join('') || 'Complete seu perfil';
     document.getElementById('me-percent').textContent = percent + '%';
+    const percentText = document.getElementById('mp-percent-text');
+    if (percentText) percentText.textContent = percent + '% completo';
+    const barFill = document.getElementById('mp-bar-fill');
+    if (barFill) barFill.style.width = percent + '%';
 
     const ring = document.getElementById('me-ring-fg');
     ring.style.strokeDasharray = circumference;
