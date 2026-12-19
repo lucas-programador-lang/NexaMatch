@@ -20,6 +20,7 @@ import {
     writeBatch, runTransaction, serverTimestamp, increment, deleteUser
 } from './firebase.js';
 import { DEFAULT_COUNTRY, cleanCountry, countryName, flagHtml, countryOptionsHtml } from './countries.js';
+import { createCityPicker, isBrazilianPlace } from './places.js';
 
 // País: se o perfil ainda não tem país salvo mas o local é "Cidade, UF" (estado brasileiro), conta como Brasil
 const BR_UFS = new Set(['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']);
@@ -2889,7 +2890,7 @@ function renderMyProfile() {
                                 </div>
                             </label>
 
-                            <label class="field">
+                            <label class="field" id="me-city-text">
                                 <span>Cidade</span>
                                 <div class="input-wrap${lockClass(myProfile.location)}">
                                     ${meIcon('pin')}
@@ -2897,6 +2898,13 @@ function renderMyProfile() {
                                            placeholder="Ex.: Porto Velho, RO" value="${escapeHtml(myProfile.location)}">
                                 </div>
                             </label>
+                            ${myProfile.location ? '' : `<div class="field" id="me-city-pick" hidden>
+                                <span>Cidade</span>
+                                <div class="me-citypick">
+                                    <select id="me-state-pick" aria-label="Estado"></select>
+                                    <select id="me-city-pickcity" aria-label="Cidade" disabled></select>
+                                </div>
+                            </div>`}
                             ${myProfile.location ? '' : `<button type="button" class="btn-ghost me-geo" id="me-location-btn" onclick="fillLocation()">${meIcon('pin')}Usar minha localização</button>`}
                             <p class="section-hint" id="me-location-status" aria-live="polite"></p>
                         </section>
@@ -3023,6 +3031,29 @@ function renderMyProfile() {
     updateProfileSummary();
     updateProfileStats();
     watchMeSections();
+    initMeCityPicker();
+}
+
+// Cidade em Meu Perfil: no Brasil vem da lista de municípios (IBGE); nos outros países, texto livre.
+// Só aparece enquanto a cidade ainda não foi definida (depois de salva ela fica travada).
+let meCityPicker = null;
+function initMeCityPicker() {
+    meCityPicker = null;
+    const pickerBox = document.getElementById('me-city-pick');
+    const countrySelect = document.getElementById('me-country-input');
+    if (!pickerBox || !countrySelect) return;
+    meCityPicker = createCityPicker({
+        countrySelect,
+        cityInput: document.getElementById('me-location-input'),
+        textBox: document.getElementById('me-city-text'),
+        pickerBox,
+        stateSelect: document.getElementById('me-state-pick'),
+        citySelect: document.getElementById('me-city-pickcity'),
+        onFallback: () => {
+            const status = document.getElementById('me-location-status');
+            if (status) status.textContent = 'Não consegui carregar a lista de cidades. Digite no formato Cidade, UF.';
+        }
+    });
 }
 
 // Prévia: mostra como seu perfil aparece para os outros (atualiza enquanto você digita)
@@ -3508,6 +3539,11 @@ async function doSaveProfile(auto) {
         return;
     }
 
+    if (country === 'BR' && location && location !== myProfile.location && !isBrazilianPlace(location)) {
+        say('Escolha o estado e a cidade (ou use o formato Cidade, UF).');
+        return;
+    }
+
     if (draftPhoto.length > 700000) {
         say('A foto ficou grande demais. Escolha outra imagem.');
         return;
@@ -3716,6 +3752,10 @@ function restoreDraft(draft) {
     if (!myProfile.country && cleanCountry(draft.country)) {
         put('me-country-input', cleanCountry(draft.country));
         updateCountryFlag();
+    }
+    if (meCityPicker) {
+        meCityPicker.sync(false);
+        if (typeof draft.location === 'string') meCityPicker.setFromValue(draft.location);
     }
     put('me-bio-input', draft.bio);
     if (Array.isArray(draft.interests)) draftInterests = draft.interests.filter(item => typeof item === 'string').slice(0, 8);
@@ -4121,14 +4161,24 @@ async function fillLocation() {
         const uf = String(data.principalSubdivisionCode || '').split('-')[1]
             || String(data.principalSubdivision || '').trim();
 
-        input.value = [city, uf].filter(Boolean).join(', ').slice(0, 60);
+        const place = [city, uf].filter(Boolean).join(', ').slice(0, 60);
         const geoCountry = cleanCountry(data.countryCode);
         const countrySelect = document.getElementById('me-country-input');
-        if (geoCountry && countrySelect && !countrySelect.disabled) {
+        if (geoCountry && countrySelect && !countrySelect.disabled && geoCountry !== countrySelect.value) {
             countrySelect.value = geoCountry;
             updateCountryFlag();
+            if (meCityPicker) meCityPicker.sync(true);
         }
-        input.dispatchEvent(new Event('input', { bubbles: true }));
+        if (meCityPicker && meCityPicker.isActive()) {
+            const found = await meCityPicker.setFromValue(place);
+            if (!found) {
+                say('Não achei sua cidade na lista. Escolha o estado e a cidade.');
+                return;
+            }
+        } else {
+            input.value = place;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
         say('Cidade preenchida. Confira e salve o perfil.');
     } catch (error) {
         if (error && error.code === 1) say('Permissão negada. Libere a localização no navegador ou digite a cidade.');
