@@ -1208,14 +1208,12 @@ function renderMatches() {
         user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
         broken: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path d="m12 5.7-2 4 3 2-2 4"/></svg>'
     };
-    let html = '';
-
     // Matches
-    html += `<section class="mt-section">
+    let main = `<section class="mt-section">
         <h2 class="mt-title">Seus matches <span class="mt-count">${matches.length}</span></h2>`;
 
     if (matches.length) {
-        html += '<div class="mt-grid">' + matches.map(profile => `
+        main += '<div class="mt-grid">' + matches.map(profile => `
             <article class="mt-card">
                 <div class="mt-photo" onclick="viewProfile('${profile.id}')">
                     <img src="${profile.photo}" alt="Foto de ${profile.name}" loading="lazy" draggable="false">
@@ -1233,13 +1231,19 @@ function renderMatches() {
             </article>
         `).join('') + '</div>';
     } else {
-        html += `<div class="mt-empty">${mi.heart}<p>Ainda sem matches. Quando alguém que você curtiu curtir você de volta, aparece aqui.</p></div>`;
+        main += `<div class="mt-empty">
+            <span class="mt-empty-ico">${mi.heart}</span>
+            <h3>Nenhum match ainda</h3>
+            <p>Quando alguém que você curtiu curtir você de volta, o match aparece aqui.</p>
+            <button type="button" class="mt-cta" onclick="backToDiscover()">Descobrir pessoas</button>
+        </div>`;
     }
-    html += '</section>';
+    main += '</section>';
 
-    // Curtidas aguardando resposta
+    // Curtidas aguardando resposta (coluna ao lado no computador, embaixo no celular)
+    let side = '';
     if (pending.length) {
-        html += `<section class="mt-section">
+        side = `<aside class="mt-section mt-side">
             <h2 class="mt-title">Aguardando resposta <span class="mt-count">${pending.length}</span></h2>
             <div class="mt-list">` + pending.map(profile => `
                 <article class="mt-row">
@@ -1247,14 +1251,17 @@ function renderMatches() {
                     <div class="mt-info">
                         <strong class="mt-rname">${profile.name}${profile.age ? `, ${profile.age}` : ''}</strong>
                         <div class="mt-rplace">${placeHtml(profile)}</div>
-                        <span class="mt-wait"><i></i>Aguardando resposta</span>
                     </div>
-                    <button type="button" class="mt-cancel" onclick="removeLike('${profile.id}')">Cancelar curtida</button>
+                    <div class="mt-rfoot">
+                        <span class="mt-wait"><i></i>Aguardando resposta</span>
+                        <button type="button" class="mt-cancel" onclick="removeLike('${profile.id}')">Cancelar</button>
+                    </div>
                 </article>
             `).join('') + `</div>
-        </section>`;
+        </aside>`;
     }
 
+    const html = `<div class="mt-layout ${side ? '' : 'mt-solo'}"><div class="mt-main">${main}</div>${side}</div>`;
     matchesContent.innerHTML = html;
 }
 
