@@ -1462,42 +1462,71 @@ function renderProfileDetail(id) {
     const photoCount = profile.photos && profile.photos.length ? profile.photos.length + 1 : 0;
     const interestChips = profile.interests.map(item => `<span class="pf-chip">${item}</span>`).join('');
     const msgPrice = priceFor(id) ? ` · ${formatMoney(priceFor(id))}` : (chatPair(id) && !isMatch(id) ? ' · grátis' : '');
+    const blocked = blockedByMe.has(id);
 
     detail.innerHTML = `
         <div class="pf">
-            <button type="button" class="pf-back" onclick="goBack()">${ico.back}<span>Voltar</span></button>
-
             <div class="pf-grid">
-                <div class="pf-photo">
-                    <img src="${profile.photo}" alt="Foto de ${profile.name}" onclick="openGallery('${profile.id}', 0)">
-                    ${photoCount ? `<button type="button" class="pf-count" onclick="openGallery('${profile.id}', 0)">${ico.photos}<span>${photoCount} fotos</span></button>` : ''}
-                </div>
-
-                <div class="pf-card">
-                    <div class="pf-head">
-                        <div class="pf-title">
-                            <h2 class="pf-name">${profile.name}</h2>
-                            ${profile.age ? `<span class="pf-age">${profile.age} anos</span>` : ''}
+                <div class="pf-side">
+                    <div class="pf-photo">
+                        <img src="${profile.photo}" alt="Foto de ${profile.name}" onclick="openGallery('${profile.id}', 0)">
+                        <div class="pf-top">
+                            <button type="button" class="pf-tool pf-back" onclick="goBack()" aria-label="Voltar">${ico.back}</button>
+                            <div class="pf-tools">
+                                ${photoCount ? `<button type="button" class="pf-tool pf-count" onclick="openGallery('${profile.id}', 0)" aria-label="Ver as ${photoCount} fotos">${ico.photos}<span>${photoCount}</span></button>` : ''}
+                            </div>
                         </div>
-                        <div class="pf-meta">
-                            <span class="pf-place">${placeHtml(profile)}</span>
-                            ${isMatch(id) ? `<span class="pf-match">${ico.heart}Vocês deram match</span>` : ''}
+                        <div class="pf-over">
+                            <h2 class="pf-name">${profile.name}${profile.age ? `<span class="pf-age">, ${profile.age}</span>` : ''}</h2>
+                            <div class="pf-meta">
+                                <span class="pf-place">${placeHtml(profile)}</span>
+                                ${isMatch(id) ? `<span class="pf-match">${ico.heart}Match</span>` : ''}
+                            </div>
                         </div>
                     </div>
 
-                    <div class="pf-section">
+                    <div class="pf-actions">
+                        ${blocked ? `
+                        <div class="pf-act">
+                            <button type="button" class="pf-round pf-like" onclick="unblockPerson('${profile.id}')" aria-label="Desbloquear ${profile.name}">${meIcon('shield')}</button>
+                            <small>Desbloquear</small>
+                        </div>` : `
+                        <div class="pf-act pf-small">
+                            <button type="button" class="pf-round pf-danger" onclick="blockPerson('${profile.id}')" aria-label="Bloquear ${profile.name}">${meIcon('ban')}</button>
+                            <small>Bloquear</small>
+                        </div>
+                        <div class="pf-act">
+                            <button type="button" class="pf-round pf-like ${isLiked ? 'liked' : ''}" onclick="handleLike('${profile.id}')" aria-label="${isLiked ? 'Perfil curtido' : 'Curtir perfil'}">${isLiked ? ico.check : ico.heart}</button>
+                            <small>${isLiked ? 'Curtido' : 'Curtir'}</small>
+                        </div>
+                        <div class="pf-act pf-small">
+                            ${canChat(id)
+                                ? `<button type="button" class="pf-round" onclick="goToMessages('${profile.id}')" aria-label="Enviar mensagem">${ico.chat}</button><small>Mensagem${msgPrice}</small>`
+                                : `<button type="button" class="pf-round pf-locked" onclick="showToast('Você só pode enviar mensagem depois do match.')" aria-label="Mensagem bloqueada">${ico.lock}</button><small>Mensagem bloqueada</small>`}
+                        </div>`}
+                    </div>
+                </div>
+
+                <div class="pf-main">
+                    ${blocked ? `
+                    <div class="blocked-banner">
+                        <i>${meIcon('ban')}</i>
+                        <p><strong>Você bloqueou ${profile.name}</strong><span>Vocês não se veem nem trocam mensagens. Desbloqueie para voltar ao normal.</span></p>
+                    </div>` : ''}
+
+                    <div class="pf-box">
                         <h3 class="pf-label">Sobre ${profile.name}</h3>
                         <p class="pf-bio">${profile.bio}</p>
                     </div>
 
                     ${interestChips ? `
-                    <div class="pf-section">
+                    <div class="pf-box">
                         <h3 class="pf-label">Interesses</h3>
                         <div class="pf-chips">${interestChips}</div>
                     </div>` : ''}
 
                     ${photoCount ? `
-                    <div class="pf-section">
+                    <div class="pf-box">
                         <h3 class="pf-label">Fotos <small>${photoCount}</small></h3>
                         <div class="pf-gallery">
                             ${[profile.photo, ...profile.photos].map((src, i) => `
@@ -1507,28 +1536,7 @@ function renderProfileDetail(id) {
                         </div>
                     </div>` : ''}
 
-                    ${blockedByMe.has(id) ? `
-                    <div class="blocked-banner">
-                        <i>${meIcon('ban')}</i>
-                        <p><strong>Você bloqueou ${profile.name}</strong><span>Vocês não se veem nem trocam mensagens. Desbloqueie para voltar ao normal.</span></p>
-                    </div>
-                    <div class="pf-actions">
-                        <button type="button" class="pf-btn pf-primary pf-wide" onclick="unblockPerson('${profile.id}')">${meIcon('shield')}Desbloquear</button>
-                        <button type="button" class="pf-btn pf-ghost" onclick="goBack()">${backLabel()}</button>
-                    </div>` : `
-                    <div class="pf-actions">
-                        <button type="button" class="pf-btn pf-primary pf-wide ${isLiked ? 'liked' : ''}" onclick="handleLike('${profile.id}')">
-                            ${isLiked ? ico.check : ico.heart}<span>${isLiked ? 'Perfil curtido' : 'Curtir perfil'}</span>
-                        </button>
-                        ${canChat(id)
-                            ? `<button type="button" class="pf-btn pf-secondary pf-wide" onclick="goToMessages('${profile.id}')">${ico.chat}<span>Enviar mensagem${msgPrice}</span></button>`
-                            : `<button type="button" class="pf-btn pf-locked pf-wide" onclick="showToast('Você só pode enviar mensagem depois do match.')">${ico.lock}<span>Mensagem bloqueada</span></button>`}
-                        <button type="button" class="pf-btn pf-ghost" onclick="goBack()">${backLabel()}</button>
-                    </div>
-
-                    <button type="button" class="pf-block" onclick="blockPerson('${profile.id}')">
-                        ${meIcon('ban')}<span>Bloquear ${profile.name}</span>
-                    </button>`}
+                    <button type="button" class="pf-more" onclick="goBack()">${backLabel()}</button>
                 </div>
             </div>
         </div>
