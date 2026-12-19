@@ -3,8 +3,12 @@
    Cards de foto com nome em cima + lista limpa de quem está aguardando.
    Carregado por último de propósito: vale sobre as regras antigas.
    ========================================================== */
-#matches-content .mt-section { margin-top: 2rem; }
-#matches-content .mt-section:first-child { margin-top: 1.4rem; }
+#matches-content .mt-layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 2.2rem; align-items: start; margin-top: 1.4rem;
+}
+#matches-content .mt-layout.mt-solo { grid-template-columns: minmax(0, 1fr); }
+#matches-content .mt-main, #matches-content .mt-side { min-width: 0; }
+#matches-content .mt-section { margin: 0; }
 #matches-content svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 #matches-content .mt-title {
@@ -19,11 +23,24 @@
 
 /* ----- estado vazio ----- */
 #matches-content .mt-empty {
-    display: flex; align-items: center; gap: 1rem; max-width: 36rem; padding: 1.2rem 1.4rem;
-    background: rgba(21, 17, 43, 0.82); border: 1px dashed rgba(255, 255, 255, 0.18); border-radius: 1.4rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.55rem; text-align: center;
+    padding: 2.8rem 1.5rem; background: rgba(21, 17, 43, 0.6);
+    border: 1px dashed rgba(255, 255, 255, 0.18); border-radius: 1.75rem;
 }
-#matches-content .mt-empty > svg { flex: none; width: 2.4rem; height: 2.4rem; padding: 0.6rem; color: #ff9fcb; background: rgba(255, 79, 163, 0.14); border-radius: 50%; }
-#matches-content .mt-empty p { margin: 0; color: #b6b1d6; font-size: 0.95rem; line-height: 1.55; }
+#matches-content .mt-empty-ico {
+    display: grid; place-items: center; width: 3.8rem; height: 3.8rem; margin-bottom: 0.3rem;
+    color: #ff9fcb; background: rgba(255, 79, 163, 0.14); border: 1px solid rgba(255, 79, 163, 0.3); border-radius: 50%;
+}
+#matches-content .mt-empty-ico svg { width: 1.7rem; height: 1.7rem; }
+#matches-content .mt-empty h3 { margin: 0; color: #fff; font-family: var(--font-display, inherit); font-size: 1.25rem; font-weight: 700; }
+#matches-content .mt-empty p { margin: 0; max-width: 26rem; color: #b6b1d6; font-size: 0.95rem; line-height: 1.55; }
+#matches-content .mt-cta {
+    height: 2.9rem; padding: 0 1.5rem; margin: 0.9rem 0 0;
+    color: #fff; font: inherit; font-size: 0.92rem; font-weight: 600;
+    background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%); border: 0; border-radius: 1rem; cursor: pointer;
+    box-shadow: 0 14px 28px -16px rgba(255, 79, 163, 0.9); transition: filter 0.18s, transform 0.18s;
+}
+#matches-content .mt-cta:hover { filter: brightness(1.1); transform: translateY(-2px); }
 
 /* ----- cards dos matches ----- */
 #matches-content .mt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1.1rem; }
@@ -95,35 +112,45 @@
 #matches-content .mt-danger { color: #ff9db8; }
 #matches-content .mt-danger:hover { color: #fff; background: rgba(255, 79, 120, 0.22); border-color: rgba(255, 79, 120, 0.6); }
 
-/* ----- lista: aguardando resposta ----- */
-#matches-content .mt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: 0.8rem; }
+/* ----- aguardando resposta (coluna lateral) ----- */
+#matches-content .mt-list { display: flex; flex-direction: column; gap: 0.8rem; }
 #matches-content .mt-row {
-    display: flex; align-items: center; gap: 0.95rem; min-width: 0; padding: 0.85rem 1rem 0.85rem 0.85rem;
-    background: rgba(21, 17, 43, 0.82); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1.4rem;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.85rem 0.9rem; align-items: center; min-width: 0;
+    padding: 1rem; background: rgba(21, 17, 43, 0.82); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1.4rem;
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 #matches-content .mt-avatar {
-    flex: none; width: 3.9rem; height: 3.9rem; object-fit: cover; cursor: pointer;
+    width: 3.6rem; height: 3.6rem; object-fit: cover; cursor: pointer;
     border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 50%; box-shadow: none;
 }
-#matches-content .mt-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
-#matches-content .mt-rname { max-width: 100%; color: #fff; font-size: 1rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#matches-content .mt-info { min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+#matches-content .mt-rname {
+    color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
 #matches-content .mt-rplace { max-width: 100%; color: #b6b1d6; }
+#matches-content .mt-rfoot {
+    grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding-top: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
 #matches-content .mt-wait {
-    display: inline-flex; align-items: center; gap: 0.4rem; height: 1.6rem; margin-top: 0.25rem; padding: 0 0.7rem;
-    color: #ffd9a0; font-size: 0.76rem; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 0.4rem; height: 1.7rem; padding: 0 0.75rem; white-space: nowrap;
+    color: #ffd9a0; font-size: 0.78rem; font-weight: 600;
     background: rgba(255, 179, 71, 0.12); border: 1px solid rgba(255, 179, 71, 0.35); border-radius: 999px;
 }
-#matches-content .mt-wait i { width: 0.4rem; height: 0.4rem; background: #ffb347; border-radius: 50%; }
+#matches-content .mt-wait i { flex: none; width: 0.4rem; height: 0.4rem; background: #ffb347; border-radius: 50%; }
 #matches-content .mt-cancel {
-    flex: none; height: 2.6rem; padding: 0 1rem; margin: 0;
-    color: #ff9db8; font: inherit; font-size: 0.85rem; font-weight: 600;
-    background: transparent; border: 1px solid rgba(255, 79, 120, 0.3); border-radius: 0.9rem; cursor: pointer;
+    flex: none; height: 2.3rem; padding: 0 1rem; margin: 0;
+    color: #ff9db8; font: inherit; font-size: 0.82rem; font-weight: 600;
+    background: transparent; border: 1px solid rgba(255, 79, 120, 0.3); border-radius: 0.8rem; cursor: pointer;
     transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 #matches-content .mt-cancel:hover { color: #fff; background: rgba(255, 79, 120, 0.2); border-color: rgba(255, 79, 120, 0.6); }
 
-/* ----- celular ----- */
+/* ----- tablet e celular ----- */
+@media (max-width: 900px) {
+    #matches-content .mt-layout { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+}
 @media (max-width: 640px) {
     #matches-content .mt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
     #matches-content .mt-card { border-radius: 1.3rem; }
@@ -135,9 +162,6 @@
     #matches-content .mt-msg span { display: none; }
     #matches-content .mt-msg, #matches-content .mt-ico { height: 2.7rem; }
     #matches-content .mt-ico { width: 2.7rem; }
-    #matches-content .mt-list { grid-template-columns: minmax(0, 1fr); }
-    #matches-content .mt-row { flex-wrap: wrap; }
-    #matches-content .mt-cancel { flex: 1 1 100%; }
 }
 @media (max-width: 380px) {
     #matches-content .mt-grid { grid-template-columns: minmax(0, 1fr); }
