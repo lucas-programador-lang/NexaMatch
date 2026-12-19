@@ -1,0 +1,264 @@
+/* ==========================================================
+   Meu Perfil: mesmo estilo de Descobrir, Matches, Avisos e Mensagens
+   Cartões escuros e limpos; rosa e violeta só no que é ação ou destaque.
+   Só mexe no visual: as abas (Básico, Sobre você, Interesses, Fotos, Conta),
+   o salvar e a prévia continuam funcionando como antes.
+   Carregado por último de propósito: vale sobre as regras antigas.
+   ========================================================== */
+
+/* ----- topo: capa, foto, nome e números ----- */
+#my-profile .me-page .me-hero {
+    background: rgba(21, 17, 43, 0.88); border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 60px -38px rgba(0, 0, 0, 0.9);
+}
+@media (min-width: 861px) { #my-profile .me-page .me-hero { border-radius: 1.75rem; } }
+#my-profile .me-page .me-banner {
+    background:
+        radial-gradient(18rem 9rem at 12% 0%, rgba(255, 95, 168, 0.28), transparent 70%),
+        radial-gradient(22rem 10rem at 95% 10%, rgba(139, 92, 246, 0.4), transparent 70%),
+        #1d1745;
+}
+#my-profile .me-page .me-banner::before,
+#my-profile .me-page .me-banner::after { display: none; }
+
+#my-profile .me-page .me-avatar { box-shadow: 0 0 0 4px #15112b, 0 0 0 6px rgba(255, 255, 255, 0.22); }
+#my-profile .me-page .me-avatar-edit {
+    color: #fff; background: #241d45; border: 2px solid #15112b; box-shadow: none;
+}
+#my-profile .me-page .me-name {
+    color: #fff; font-family: var(--font-display, inherit); font-weight: 700; letter-spacing: -0.02em; text-shadow: none;
+}
+#my-profile .me-page .me-chip {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; padding: 0 0.85rem;
+    color: #ece9ff; font-size: 0.82rem; font-weight: 500;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; box-shadow: none;
+}
+#my-profile .me-page .me-chip.handle { color: #ffc2de; background: rgba(255, 79, 163, 0.14); border-color: rgba(255, 79, 163, 0.4); }
+#my-profile .me-page .me-chip svg { stroke: currentColor; }
+#my-profile .me-page .me-chip .loc-verified { margin-left: 0.2rem; }
+#my-profile .me-page .me-chip .loc-verified .seal,
+#my-profile .me-page .pv-title .loc-verified .seal { fill: rgba(45, 212, 191, 0.16); }
+#my-profile .me-page .me-remove {
+    color: #ff9db8; background: transparent; border: 1px solid rgba(255, 79, 120, 0.3); box-shadow: none;
+}
+
+/* anel de progresso: rosa e violeta */
+#my-profile .me-page #me-ring-grad stop:nth-child(1) { stop-color: #ff5fa8; }
+#my-profile .me-page #me-ring-grad stop:nth-child(2) { stop-color: #b567f0; }
+#my-profile .me-page #me-ring-grad stop:nth-child(3) { stop-color: #8b5cf6; }
+#my-profile .me-page .me-ring .ring-bg { stroke: rgba(255, 255, 255, 0.1); }
+#my-profile .me-page .me-ring b { color: #fff; font-family: var(--font-display, inherit); }
+#my-profile .me-page .me-ring small { color: #a39fc9; }
+
+/* números */
+#my-profile .me-page .me-stat {
+    background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1.2rem; box-shadow: none;
+}
+#my-profile .me-page .me-stat > i { border-radius: 50%; border: 1px solid transparent; box-shadow: none; }
+#my-profile .me-page .me-stat.pink > i   { color: #ff9fcb; background: rgba(255, 79, 163, 0.14); border-color: rgba(255, 79, 163, 0.3); }
+#my-profile .me-page .me-stat.violet > i { color: #c7b6ff; background: rgba(139, 92, 246, 0.18); border-color: rgba(167, 139, 250, 0.35); }
+#my-profile .me-page .me-stat.gold > i   { color: #ffd59a; background: rgba(255, 179, 71, 0.14); border-color: rgba(255, 179, 71, 0.32); }
+#my-profile .me-page .me-stat.cyan > i   { color: #7fe9d6; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
+#my-profile .me-page .me-stat strong { color: #fff; font-family: var(--font-display, inherit); }
+#my-profile .me-page .me-stat.is-zero strong { opacity: 0.55; }
+#my-profile .me-page .me-stat span { color: #a39fc9; }
+
+/* ----- abas ----- */
+#my-profile .me-page .me-tabs {
+    background: rgba(21, 17, 43, 0.92); border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 16px 30px -22px rgba(0, 0, 0, 0.9);
+}
+#my-profile .me-page .me-tab { color: #a39fc9; font-weight: 600; background: transparent; border: 1px solid transparent; box-shadow: none; }
+#my-profile .me-page .me-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+#my-profile .me-page .me-tab.active {
+    color: #fff; background: rgba(255, 95, 168, 0.14); border-color: rgba(255, 95, 168, 0.4); box-shadow: none;
+}
+
+/* ----- cartões das seções ----- */
+#my-profile .me-page .me-step,
+#my-profile .me-page .me-account,
+#my-profile .me-page .me-blocked,
+#my-profile .me-page .me-tips {
+    background: rgba(21, 17, 43, 0.88); border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+#my-profile .me-page .me-account,
+#my-profile .me-page .me-blocked { background: none; border: 0; box-shadow: none; }
+@media (min-width: 861px) {
+    #my-profile .me-page .me-step,
+    #my-profile .me-page .me-tips { border-radius: 1.6rem; }
+}
+#my-profile .me-page .me-step-head { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+#my-profile .me-page .me-step-head > i {
+    color: #ff9fcb; background: rgba(255, 79, 163, 0.14); border: 1px solid rgba(255, 79, 163, 0.3); box-shadow: none;
+}
+#my-profile .me-page .me-step.done .me-step-head > i {
+    color: #5be6a8; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35);
+}
+#my-profile .me-page .me-step-head h3,
+#my-profile .me-page .me-group-title { color: #fff; font-family: var(--font-display, inherit); font-weight: 700; letter-spacing: -0.01em; }
+#my-profile .me-page .me-step-head p { color: #a39fc9; }
+#my-profile .me-page .me-count {
+    color: #e2def8; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: none;
+}
+#my-profile .me-page .me-locked-note {
+    color: #a39fc9; font-size: 0.82rem; background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(255, 255, 255, 0.16); border-radius: 1rem;
+}
+
+/* ----- campos ----- */
+#my-profile .me-page .field > span { color: #cfc9ee; font-size: 0.85rem; font-weight: 600; }
+#my-profile .me-page .field > span small { color: #8f8ab5; font-weight: 500; }
+#my-profile .me-page .input-wrap,
+#my-profile .me-page textarea {
+    color: #fff; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1rem; box-shadow: none;
+}
+#my-profile .me-page .input-wrap:focus-within,
+#my-profile .me-page textarea:focus {
+    border-color: rgba(255, 95, 168, 0.55); box-shadow: 0 0 0 3px rgba(255, 95, 168, 0.14); outline: none;
+}
+#my-profile .me-page .input-wrap.is-locked { background: rgba(255, 255, 255, 0.03); border-style: dashed; }
+#my-profile .me-page .input-wrap.invalid { border-color: rgba(255, 79, 120, 0.6); }
+#my-profile .me-page .input-wrap input,
+#my-profile .me-page .input-wrap select { color: #fff; background: transparent; border: 0; box-shadow: none; }
+#my-profile .me-page .input-wrap.is-locked input { color: #b6b1d6; }
+#my-profile .me-page .input-wrap svg { color: #8f8ab5; }
+#my-profile .me-page .input-wrap input::placeholder,
+#my-profile .me-page textarea::placeholder { color: #8f8ab5; }
+#my-profile .me-page .me-citypick select {
+    color: #fff; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 1rem;
+}
+#my-profile .me-page .field-hint,
+#my-profile .me-page .me-username-hint,
+#my-profile .me-page .section-hint { color: #8f8ab5; }
+#my-profile .me-page .bio-meter,
+#my-profile .me-page .int-meter { background: rgba(255, 255, 255, 0.08); }
+#my-profile .me-page .bio-meter i { background: linear-gradient(90deg, #ff5fa8, #8b5cf6); }
+#my-profile .me-page .bio-meter i.warn { background: #ffb347; }
+#my-profile .me-page .bio-meter i.full { background: #ff4f78; }
+
+/* confirmar localização */
+#my-profile .me-page .loc-verify {
+    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 1.2rem; box-shadow: none;
+}
+#my-profile .me-page .loc-verify .loc-verify-icon { color: #ffb3d8; background: rgba(255, 79, 163, 0.12); border: 1px solid rgba(255, 79, 163, 0.3); }
+#my-profile .me-page .loc-verify.is-ok { background: rgba(45, 212, 191, 0.06); border-color: rgba(45, 212, 191, 0.4); }
+#my-profile .me-page .loc-verify.is-ok .loc-verify-icon { color: #5eead4; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.4); }
+#my-profile .me-page .me-geo {
+    color: #f4f2ff; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.95rem; box-shadow: none;
+}
+#my-profile .me-page .me-geo:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* ----- interesses ----- */
+#my-profile .me-page .int-field {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 1rem; box-shadow: none;
+}
+#my-profile .me-page .int-field:focus-within { border-color: rgba(255, 95, 168, 0.55); box-shadow: 0 0 0 3px rgba(255, 95, 168, 0.14); }
+#my-profile .me-page .btn-add {
+    color: #fff; background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%); border: 0; border-radius: 0.9rem;
+    box-shadow: 0 12px 24px -16px rgba(255, 79, 163, 0.9);
+}
+#my-profile .me-page .chips .chip {
+    color: #efeaff; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.13); box-shadow: none;
+}
+#my-profile .me-page #me-interests .chip {
+    color: #ffd0e6; background: rgba(255, 79, 163, 0.12); border-color: rgba(255, 79, 163, 0.35);
+}
+
+/* ----- fotos ----- */
+#my-profile .me-page .me-drop {
+    background: rgba(255, 255, 255, 0.03); border: 1.5px dashed rgba(255, 95, 168, 0.4); border-radius: 1.4rem; box-shadow: none;
+}
+#my-profile .me-page .me-drop.is-drag { background: rgba(255, 95, 168, 0.08); border-color: rgba(255, 95, 168, 0.8); }
+#my-profile .me-page .me-drop-ico {
+    color: #ff9fcb; background: rgba(255, 79, 163, 0.14); border: 1px solid rgba(255, 79, 163, 0.3); border-radius: 50%; box-shadow: none;
+}
+#my-profile .me-page .me-drop strong { color: #fff; font-family: var(--font-display, inherit); }
+#my-profile .me-page .me-drop small { color: #a39fc9; }
+#my-profile .me-page .me-drop-btn {
+    color: #fff; background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%); border-radius: 0.95rem;
+    box-shadow: 0 12px 24px -16px rgba(255, 79, 163, 0.9);
+}
+#my-profile .me-page .me-photo-tile { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 1.1rem; box-shadow: none; }
+#my-profile .me-page .me-photo-add,
+#my-profile .me-page .me-photo-slot {
+    color: #a39fc9; background: rgba(255, 255, 255, 0.03); border: 1.5px dashed rgba(255, 255, 255, 0.2); border-radius: 1.1rem; box-shadow: none;
+}
+#my-profile .me-page .me-photos-hint { color: #8f8ab5; }
+#my-profile .me-page .me-photos-hint strong { color: #fff; }
+
+/* ----- Voltar / Próximo ----- */
+#my-profile .me-page .me-step-nav { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+#my-profile .me-page .me-nav-btn {
+    height: 2.6rem; padding: 0 1.1rem; color: #f4f2ff; font-size: 0.88rem; font-weight: 600;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.95rem; box-shadow: none;
+}
+#my-profile .me-page .me-nav-btn:hover { background: rgba(255, 255, 255, 0.12); }
+#my-profile .me-page .me-nav-next { background: rgba(255, 95, 168, 0.14); border-color: rgba(255, 95, 168, 0.4); }
+#my-profile .me-page .me-nav-next:hover { background: rgba(255, 95, 168, 0.24); }
+
+/* ----- barra de salvar ----- */
+#my-profile .me-page .me-save-bar {
+    background: rgba(21, 17, 43, 0.95); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.95);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+#my-profile .me-page .me-save-status { color: #fff; font-weight: 700; }
+#my-profile .me-page .me-save-sub { color: #a39fc9; }
+#my-profile .me-page .btn-save {
+    color: #fff; background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%); border: 0; border-radius: 1rem;
+    box-shadow: 0 14px 28px -16px rgba(255, 79, 163, 0.9);
+}
+
+/* ----- prévia ao vivo (mesmo estilo do perfil e do Descobrir) ----- */
+#my-profile .me-page .me-preview-label { color: #fff; font-weight: 700; }
+#my-profile .me-page .me-preview-label small { color: #a39fc9; font-weight: 500; }
+#my-profile .me-page .me-preview {
+    overflow: hidden; background: rgba(21, 17, 43, 0.88); border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.9);
+}
+@media (min-width: 861px) { #my-profile .me-page .me-preview { border-radius: 1.75rem; } }
+#my-profile .me-page .pv-shade {
+    background: linear-gradient(to top, rgba(10, 8, 26, 0.92) 0%, rgba(10, 8, 26, 0.5) 30%, rgba(10, 8, 26, 0) 60%);
+}
+#my-profile .me-page .pv-title h4 {
+    color: #fff; font-family: var(--font-display, inherit); font-weight: 700; letter-spacing: -0.02em; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+#my-profile .me-page .pv-title h4 em { font-weight: 500; font-style: normal; opacity: 0.92; }
+#my-profile .me-page .pv-title p { display: flex; align-items: center; gap: 0.4rem; color: #f0edff; font-size: 0.9rem; font-weight: 500; }
+#my-profile .me-page .pv-title svg { stroke: currentColor; }
+#my-profile .me-page .pv-body { background: transparent; border: 0; }
+#my-profile .me-page .pv-label { color: #a39fc9; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+#my-profile .me-page .pv-bio { color: rgba(240, 238, 255, 0.92); }
+#my-profile .me-page .pv-bio.empty,
+#my-profile .me-page .pv-empty { color: #8f8ab5; font-style: italic; }
+
+/* ----- checklist ----- */
+#my-profile .me-page .me-tips h4 { color: #fff; font-family: var(--font-display, inherit); font-weight: 700; }
+#my-profile .me-page .me-tips li { display: flex; align-items: center; gap: 0.65rem; color: #cfc9ee; font-size: 0.9rem; }
+#my-profile .me-page .me-tips li > i {
+    display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem;
+    color: transparent; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 50%; box-shadow: none;
+}
+#my-profile .me-page .me-tips li > i svg { width: 0.8rem; height: 0.8rem; }
+#my-profile .me-page .me-tips li.ok { color: #8f8ab5; }
+#my-profile .me-page .me-tips li.ok > i { color: #5be6a8; background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.45); }
+
+/* ----- conta e bloqueados ----- */
+#my-profile .me-page .acct-card {
+    background: rgba(21, 17, 43, 0.88); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1.4rem; box-shadow: none;
+}
+#my-profile .me-page .acct-card.danger { background: rgba(255, 79, 120, 0.05); border-color: rgba(255, 79, 120, 0.3); }
+#my-profile .me-page .acct-icon { color: #ff9fcb; background: rgba(255, 79, 163, 0.14); border: 1px solid rgba(255, 79, 163, 0.3); box-shadow: none; }
+#my-profile .me-page .acct-card.danger .acct-icon { color: #ff9db8; background: rgba(255, 79, 120, 0.14); border-color: rgba(255, 79, 120, 0.35); }
+#my-profile .me-page .acct-eyebrow { color: #a39fc9; }
+#my-profile .me-page .acct-email,
+#my-profile .me-page .acct-text strong { color: #fff; }
+#my-profile .me-page .acct-dot { background: #34d399; box-shadow: none; }
+#my-profile .me-page .acct-btn {
+    color: #f4f2ff; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.95rem; box-shadow: none;
+}
+#my-profile .me-page .acct-btn:hover { background: rgba(255, 255, 255, 0.14); }
+#my-profile .me-page .acct-btn-danger { color: #ff9db8; background: transparent; border-color: rgba(255, 79, 120, 0.35); }
+#my-profile .me-page .acct-btn-danger:hover { color: #fff; background: rgba(255, 79, 120, 0.22); border-color: rgba(255, 79, 120, 0.6); }
