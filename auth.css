@@ -999,3 +999,31 @@ body.auth-page {
 .af-country select:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25); }
 .af-country select option { background: #12163a; color: var(--text-main); }
 .af-field.is-invalid .af-country select { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 79, 163, 0.16); }
+
+/* ==========================================================
+   Cidade: estado + cidade em listas (Brasil) e link de localização
+   ========================================================== */
+.af-citypick,
+#register-form .af-citypick { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 0.5rem; }
+.af-citypick select:disabled { opacity: 0.6; cursor: wait; }
+
+.af-geo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.55rem;
+    padding: 0.2rem 0;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--cyan);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+.af-geo-link svg { width: 1rem; height: 1rem; }
+.af-geo-link:hover { color: #fff; }
+.af-geo-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+.af-geo-link:disabled { opacity: 0.55; cursor: wait; }
