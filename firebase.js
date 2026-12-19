@@ -13,16 +13,22 @@ export const isConfigured = !Object.values(firebaseConfig).some(
     value => !value || String(value).startsWith("COLE_AQUI")
 );
 
-// carrega os três pedaços do SDK ao mesmo tempo
-const [{ initializeApp }, authSdk, store] = await Promise.all([
+// carrega os pedaços do SDK ao mesmo tempo
+const [{ initializeApp }, authSdk, store, fnSdk] = await Promise.all([
     import(`${CDN}/firebase-app.js`),
     import(`${CDN}/firebase-auth.js`),
-    import(`${CDN}/firebase-firestore.js`)
+    import(`${CDN}/firebase-firestore.js`),
+    import(`${CDN}/firebase-functions.js`)
 ]);
 
 export const app = isConfigured ? initializeApp(firebaseConfig) : null;
 export const auth = app ? authSdk.getAuth(app) : null;
 export const db = app ? store.getFirestore(app) : null;
+
+// ----- Functions (confirmação de localização feita pelo servidor) -----
+// A região precisa ser a mesma da função em functions/index.js
+export const functions = app ? fnSdk.getFunctions(app, "southamerica-east1") : null;
+export const callFunction = (name, data) => fnSdk.httpsCallable(functions, name)(data);
 
 // ----- Auth -----
 export const {
