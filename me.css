@@ -452,3 +452,21 @@
 #my-profile .me-page .btn-unblock {
     color: #f4f2ff; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.95rem; box-shadow: none;
 }
+
+/* ==========================================================
+   CORREÇÃO: os blocos de cada seção ocupam a largura toda
+   (uma regra antiga alinhava tudo à direita e encolhia os campos)
+   ========================================================== */
+#my-profile .me-page .me-step {
+    align-items: stretch; align-content: flex-start; justify-content: flex-start;
+    justify-items: stretch; text-align: left;
+}
+#my-profile .me-page .me-step > * {
+    align-self: stretch; justify-self: stretch; width: auto; max-width: none; margin-left: 0; margin-right: 0;
+}
+#my-profile .me-page .me-step .field,
+#my-profile .me-page .me-step .field-row,
+#my-profile .me-page .me-step .fx-row,
+#my-profile .me-page .me-step .loc-verify,
+#my-profile .me-page .me-step .me-step-head,
+#my-profile .me-page .me-step .me-step-nav { width: 100%; }
