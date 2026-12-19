@@ -26,6 +26,7 @@ import {
   serverTimestamp,
 } from "./firebase.js";
 import { DEFAULT_COUNTRY, cleanCountry, isCountry, flagSrc, countryName, countryOptionsHtml } from "./countries.js";
+import { createCityPicker, isBrazilianPlace } from "./places.js";
 
 const MIN_AGE = 18;
 const GENDERS = ["mulher", "homem", "outro"];
@@ -154,6 +155,7 @@ async function register({ name, email, password, confirmPassword, gender, birthD
   if (userProblem) throw new Error(userProblem);
   if (!country) throw new Error("Escolha seu país.");
   if (city.length < 2) throw new Error("Informe sua cidade.");
+  if (country === "BR" && !isBrazilianPlace(city)) throw new Error("Use o formato Cidade, UF (ex.: Porto Velho, RO).");
 
   if (!password || password.length < 6)
     throw new Error("A senha deve ter pelo menos 6 caracteres.");
@@ -325,6 +327,10 @@ window.Auth = Auth;
 function controlOf(form, name) {
   if (name === "birth") return form.birthDay;
   if (name === "gender") return form.querySelector("input[name=gender]");
+  if (name === "city") {
+    const pick = document.getElementById("city-pick");
+    if (pick && !pick.hidden) return document.getElementById("state-pick");
+  }
   return form[name];
 }
 
@@ -353,8 +359,14 @@ function fieldMessage(form, name) {
       return usernameProblem(form.username.value);
     case "country":
       return isCountry(form.country.value) ? "" : "Escolha seu país.";
-    case "city":
-      return form.city.value.trim().length < 2 ? "Informe sua cidade." : "";
+    case "city": {
+      const value = form.city.value.trim();
+      const pick = document.getElementById("city-pick");
+      if (pick && !pick.hidden) return value ? "" : "Escolha seu estado e sua cidade.";
+      if (value.length < 2) return "Informe sua cidade.";
+      if (form.country.value === "BR" && !isBrazilianPlace(value)) return "Use o formato Cidade, UF (ex.: Porto Velho, RO).";
+      return "";
+    }
     case "password": {
       const v = form.password.value;
       if (!v) return "Informe a senha.";
@@ -601,10 +613,23 @@ async function wirePage() {
     countrySelect.innerHTML = countryOptionsHtml(DEFAULT_COUNTRY);
     countrySelect.addEventListener("change", function () {
       showCountryFlag();
-      const placeholder = cleanCountry(countrySelect.value) === DEFAULT_COUNTRY ? "Ex.: Porto Velho, RO" : "Ex.: Lisboa";
-      registerForm.city.placeholder = placeholder;
+      setFieldError(registerForm, "city", "");
     });
     showCountryFlag();
+
+    // cidade: no Brasil vem da lista de municípios (IBGE); nos outros países, texto livre
+    const picker = createCityPicker({
+      countrySelect: countrySelect,
+      cityInput: registerForm.city,
+      textBox: document.getElementById("city-text"),
+      pickerBox: document.getElementById("city-pick"),
+      stateSelect: document.getElementById("state-pick"),
+      citySelect: document.getElementById("city-pick-city"),
+      onFallback: function () {
+        const status = document.getElementById("city-status");
+        if (status) status.textContent = "Não consegui carregar a lista de cidades. Digite no formato Cidade, UF.";
+      },
+    });
 
     liveValidate(registerForm, names);
 
@@ -636,12 +661,22 @@ async function wirePage() {
         const cityName = String(data.city || data.locality || "").trim();
         if (!cityName) throw new Error("geocode");
         const uf = String(data.principalSubdivisionCode || "").split("-")[1] || String(data.principalSubdivision || "").trim();
-        registerForm.city.value = [cityName, uf].filter(Boolean).join(", ").slice(0, 60);
+        const place = [cityName, uf].filter(Boolean).join(", ").slice(0, 60);
         const geoCountry = cleanCountry(data.countryCode);
-        if (geoCountry) {
+        if (geoCountry && geoCountry !== countrySelect.value) {
           countrySelect.value = geoCountry;
           showCountryFlag();
+          picker.sync(true);
           setFieldError(registerForm, "country", "");
+        }
+        if (picker.isActive()) {
+          const found = await picker.setFromValue(place);
+          if (!found) {
+            say("Não achei sua cidade na lista. Escolha o estado e a cidade.");
+            return;
+          }
+        } else {
+          registerForm.city.value = place;
         }
         setFieldError(registerForm, "city", "");
         say("Cidade preenchida. Confira se está certo.");
