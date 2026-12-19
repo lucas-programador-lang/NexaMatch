@@ -64,11 +64,11 @@
     }
 
     function addShare() {
-        const box = document.querySelector('#profile-detail .profile-actions');
-        if (!box || box.querySelector('.btn-share')) return;
+        const box = document.querySelector('#profile-detail .pf-actions');
+        if (!box || box.querySelector('.pf-share')) return;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-share';
+        btn.className = 'pf-btn pf-ghost pf-share';
         btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Copiar link';
         btn.onclick = async () => {
             const id = currentId();
@@ -78,7 +78,7 @@
                 return;
             }
             const url = urlFor(u);
-            const name = (document.querySelector('#profile-detail .profile-name') || {}).firstChild;
+            const name = (document.querySelector('#profile-detail .pf-name') || {}).firstChild;
             try {
                 if (navigator.share && matchMedia('(hover: none)').matches) {
                     await navigator.share({ title: 'NexaMatch', text: 'Veja o perfil de ' + ((name && name.textContent.trim()) || 'alguém') + ' no NexaMatch', url });
