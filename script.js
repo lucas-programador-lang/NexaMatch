@@ -4180,6 +4180,7 @@ async function verifyMyLocation() {
         updateProfileSummary();
         updateSaveState();
         showToast('Localização confirmada!');
+        closeLocationPrompt();
         say('Pronto! Sua localização foi confirmada pelo servidor.');
     } catch (error) {
         const code = String(error && error.code || '');
@@ -4191,6 +4192,66 @@ async function verifyMyLocation() {
     } finally {
         btn.disabled = false;
     }
+}
+
+// ---------- Convite para confirmar a localização (aparece depois do login) ----------
+// Mostra um cartão no canto da tela para quem ainda não tem o selo. "Agora não" some por 7 dias.
+// Para desligar o convite (por exemplo, enquanto a função ainda não foi publicada), troque para false.
+const LOCATION_PROMPT_ENABLED = true;
+const LOC_PROMPT_KEY = 'nx_loc_prompt_until';
+
+function snoozeLocationPrompt(days) {
+    try { localStorage.setItem(LOC_PROMPT_KEY, String(Date.now() + days * 86400000)); } catch (error) { /* ok */ }
+}
+
+function closeLocationPrompt() {
+    const box = document.getElementById('loc-prompt');
+    if (!box) return;
+    box.classList.remove('show');
+    setTimeout(() => box.remove(), 300);
+}
+
+function maybeShowLocationPrompt() {
+    if (!LOCATION_PROMPT_ENABLED || !profileLoaded || myProfile.locationVerified) return;
+    if (document.getElementById('loc-prompt')) return;
+    try { if (Date.now() < Number(localStorage.getItem(LOC_PROMPT_KEY) || 0)) return; } catch (error) { /* ok */ }
+
+    const box = document.createElement('div');
+    box.id = 'loc-prompt';
+    box.className = 'loc-prompt';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Confirmar localização');
+    box.innerHTML = `
+        <span class="loc-prompt-icon" aria-hidden="true">${meIcon('shield')}</span>
+        <div class="loc-prompt-text">
+            <b>Confirme sua localização</b>
+            <small>Ganhe o selo de localização confirmada e mostre que você está mesmo aí.</small>
+        </div>
+        <div class="loc-prompt-actions">
+            <button type="button" class="loc-prompt-yes">Confirmar</button>
+            <button type="button" class="loc-prompt-no">Agora não</button>
+        </div>`;
+
+    box.querySelector('.loc-prompt-no').addEventListener('click', () => {
+        snoozeLocationPrompt(7);
+        closeLocationPrompt();
+    });
+
+    box.querySelector('.loc-prompt-yes').addEventListener('click', () => {
+        snoozeLocationPrompt(1);
+        closeLocationPrompt();
+        // vai para Meu Perfil, mostra o cartão e já pede a localização
+        const link = document.querySelector('nav a[onclick*="\'perfil\'"]');
+        if (link) goToPage('perfil', link);
+        setTimeout(() => {
+            const card = document.getElementById('me-loc-verify');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            verifyMyLocation();
+        }, 300);
+    });
+
+    document.body.appendChild(box);
+    requestAnimationFrame(() => box.classList.add('show'));
 }
 
 // Depois de confirmar: cidade e país passam a vir do servidor e ficam travados na tela
@@ -4312,4 +4373,5 @@ refreshAll();
 startRealtime(); // a partir daqui tudo se atualiza sozinho
 startPresence();
 document.body.classList.remove('auth-pending');
+setTimeout(maybeShowLocationPrompt, 3000);
 startRouting();
