@@ -64,12 +64,14 @@
     }
 
     function addShare() {
-        const box = document.querySelector('#profile-detail .pf-actions');
+        const box = document.querySelector('#profile-detail .pf-tools');
         if (!box || box.querySelector('.pf-share')) return;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'pf-btn pf-ghost pf-share';
-        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Copiar link';
+        btn.className = 'pf-tool pf-share';
+        btn.setAttribute('aria-label', 'Copiar link do perfil');
+        btn.title = 'Copiar link';
+        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>';
         btn.onclick = async () => {
             const id = currentId();
             const u = id ? usernameOf(id) : '';
