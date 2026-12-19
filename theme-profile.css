@@ -1208,65 +1208,27 @@
 }
 
 /* ==========================================================
-   Selo de localização confirmada (redesenhado)
-   Selo esmeralda com brilho + etiqueta de cidade com borda suave
+   Selo de localização confirmada: estilo "verificado" (rosette)
    ========================================================== */
 .loc-verified {
-    position: relative;
     display: inline-grid;
     place-items: center;
     flex: none;
     width: 1.3rem;
     height: 1.3rem;
-    margin-left: 0.45rem;
-    vertical-align: -0.22em;
-    color: #ffffff;
-    background: radial-gradient(circle at 30% 22%, #8ff7d2 0%, #1fd8a4 42%, #0b9fb5 100%);
-    border-radius: 50%;
-    overflow: hidden;
-    box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.6),
-        inset 0 -2px 3px rgba(0, 70, 80, 0.35),
-        0 0 0 2px rgba(31, 216, 164, 0.22),
-        0 4px 12px -3px rgba(31, 216, 164, 0.6);
+    margin-left: 0.4rem;
+    vertical-align: -0.28em;
+    color: #5eead4;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
 }
 
 .loc-verified svg {
-    position: relative;
-    z-index: 1;
-    width: 0.78rem;
-    height: 0.78rem;
-    stroke-width: 3.2;
-    filter: drop-shadow(0 1px 0 rgba(0, 70, 60, 0.45));
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 1px 4px rgba(45, 212, 191, 0.45));
 }
 
-/* brilho que passa de tempos em tempos */
-.loc-verified::after {
-    content: "";
-    position: absolute;
-    inset: -20% auto -20% 0;
-    width: 45%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
-    transform: translateX(-160%) skewX(-20deg);
-    animation: loc-shine 4.5s ease-in-out infinite;
-}
-
-@keyframes loc-shine {
-    0%, 68% { transform: translateX(-160%) skewX(-20deg); }
-    100%    { transform: translateX(300%) skewX(-20deg); }
-}
-
-/* etiqueta "Cidade, UF · País" quando está confirmada */
-.me-chip:has(.loc-verified) {
-    padding-right: 0.3rem;
-    color: #eafff8;
-    background: linear-gradient(135deg, rgba(31, 216, 164, 0.18), rgba(139, 92, 246, 0.16));
-    border-color: rgba(31, 216, 164, 0.5);
-    box-shadow: 0 8px 20px -12px rgba(31, 216, 164, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.me-chip:has(.loc-verified) .loc-verified { margin-left: 0.35rem; }
-
-@media (prefers-reduced-motion: reduce) {
-    .loc-verified::after { animation: none; display: none; }
-}
+.loc-verified .seal { fill: rgba(45, 212, 191, 0.16); }
