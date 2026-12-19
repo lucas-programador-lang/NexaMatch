@@ -1754,9 +1754,9 @@ function renderNotifications() {
     const plural = (total, one, many) => `${total} ${total === 1 ? one : many}`;
 
     const chips = [
-        newCount ? `<span class="notification-chip chip-new">${plural(newCount, 'novo', 'novos')}</span>` : '',
-        matchCount ? `<span class="notification-chip">${plural(matchCount, 'match', 'matches')}</span>` : '',
-        likeCount ? `<span class="notification-chip">${plural(likeCount, 'curtida', 'curtidas')}</span>` : ''
+        newCount ? `<span class="nt-chip is-new">${plural(newCount, 'novo', 'novos')}</span>` : '',
+        matchCount ? `<span class="nt-chip">${plural(matchCount, 'match', 'matches')}</span>` : '',
+        likeCount ? `<span class="nt-chip">${plural(likeCount, 'curtida', 'curtidas')}</span>` : ''
     ].join('');
 
     // agrupa por dia (a lista já está do mais novo para o mais antigo)
@@ -1768,6 +1768,8 @@ function renderNotifications() {
         else groups.push({ label, entries: [entry] });
     });
 
+    const heartIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+
     const renderItem = ({ n, profile }) => {
         const isMatchNote = n.type === 'match';
         const kind = isMatchNote ? 'Novo match' : 'Nova curtida';
@@ -1775,26 +1777,28 @@ function renderNotifications() {
             ? `Você e <strong>${profile.name}</strong> combinaram`
             : `<strong>${profile.name}</strong> curtiu você`;
         const action = isMatchNote
-            ? `<button class="btn-msg" onclick="goToMessages('${profile.id}')">Mensagem</button>`
-            : `<button class="btn-msg btn-msg-like" onclick="handleLike('${profile.id}')">Curtir de volta</button>`;
+            ? `<button type="button" class="nt-btn nt-primary" onclick="goToMessages('${profile.id}')">Mensagem</button>`
+            : `<button type="button" class="nt-btn nt-primary" onclick="handleLike('${profile.id}')">Curtir de volta</button>`;
 
         return `
-            <article class="notification-item ${isMatchNote ? 'is-match' : 'is-like'} ${n.read ? '' : 'unread'}">
-                <div class="notification-avatar" onclick="viewProfile('${profile.id}')">
-                    <img src="${profile.photo}" alt="Foto de ${profile.name}">
-                    <span class="notification-type-icon" aria-hidden="true"></span>
+            <article class="nt-item ${isMatchNote ? 'is-match' : 'is-like'} ${n.read ? '' : 'is-unread'}">
+                <button type="button" class="nt-avatar" onclick="viewProfile('${profile.id}')" aria-label="Ver perfil de ${profile.name}">
+                    <img src="${profile.photo}" alt="Foto de ${profile.name}" draggable="false">
+                    <span class="nt-type">${heartIcon}</span>
+                </button>
+                <div class="nt-body">
+                    <div class="nt-top">
+                        <span class="nt-kind">${kind}</span>
+                        <span class="nt-time">${formatNotificationTime(n.time)}</span>
+                    </div>
+                    <p class="nt-title">${text}</p>
+                    <div class="nt-meta">
+                        ${profile.age ? `<span class="nt-age">${profile.age} anos</span>` : ''}
+                        <span class="nt-place">${placeHtml(profile)}</span>
+                    </div>
                 </div>
-                <div class="notification-info">
-                    <p class="notification-kind">${kind}</p>
-                    <p class="notification-title">${text}</p>
-                    <p class="notification-meta">
-                        <span>${profile.age} anos</span>
-                        <span>${placeHtml(profile)}</span>
-                        <span class="notification-time">${formatNotificationTime(n.time)}</span>
-                    </p>
-                </div>
-                <div class="notification-actions">
-                    <button class="btn-view" onclick="viewProfile('${profile.id}')">Ver perfil</button>
+                <div class="nt-actions">
+                    <button type="button" class="nt-btn nt-ghost" onclick="viewProfile('${profile.id}')">Ver perfil</button>
                     ${action}
                 </div>
             </article>
@@ -1802,11 +1806,11 @@ function renderNotifications() {
     };
 
     notificationsContent.innerHTML = `
-        <div class="notification-summary">${chips}</div>
+        <div class="nt-summary">${chips}</div>
         ${groups.map(group => `
-            <section class="notification-group">
-                <h3 class="notification-day">${group.label}</h3>
-                <div class="notification-list">${group.entries.map(renderItem).join('')}</div>
+            <section class="nt-group">
+                <h3 class="nt-day">${group.label}</h3>
+                <div class="nt-list">${group.entries.map(renderItem).join('')}</div>
             </section>
         `).join('')}
     `;
