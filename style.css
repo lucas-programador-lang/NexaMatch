@@ -12276,3 +12276,76 @@ img.flag,
     .loc-verify { flex-wrap: wrap; }
     .loc-verify .me-geo { width: 100%; justify-content: center; }
 }
+
+/* ----- Convite para confirmar a localização ----- */
+.loc-prompt {
+    position: fixed;
+    left: 50%;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 280;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: min(30rem, calc(100% - 2rem));
+    padding: 0.9rem 1rem;
+    background: rgba(18, 21, 46, 0.96);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 1.2rem;
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: translate(-50%, 1.2rem);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.loc-prompt.show { opacity: 1; transform: translate(-50%, 0); }
+
+.loc-prompt-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    border-radius: 50%;
+}
+
+.loc-prompt-icon .ico { width: 1.2rem; height: 1.2rem; }
+
+.loc-prompt-text { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.loc-prompt-text b { font-size: 0.92rem; color: #fff; }
+.loc-prompt-text small { font-size: 0.78rem; line-height: 1.35; color: var(--text-muted, #aab1d6); }
+
+.loc-prompt-actions { display: flex; flex: none; flex-direction: column; gap: 0.35rem; }
+
+.loc-prompt-yes,
+.loc-prompt-no {
+    min-height: 2.2rem;
+    padding: 0 0.95rem;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.loc-prompt-yes { color: #06231a; background: linear-gradient(135deg, #4ade80, #22d3ee); border: 0; }
+.loc-prompt-yes:hover { filter: brightness(1.08); }
+.loc-prompt-no { color: var(--text-muted, #aab1d6); background: transparent; border: 1px solid rgba(255, 255, 255, 0.14); }
+.loc-prompt-no:hover { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+
+@media (max-width: 560px) {
+    .loc-prompt { flex-wrap: wrap; }
+    .loc-prompt-text { flex-basis: calc(100% - 3.6rem); }
+    .loc-prompt-actions { flex-direction: row; width: 100%; }
+    .loc-prompt-actions button { flex: 1 1 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loc-prompt { transition: opacity 0.2s; transform: translate(-50%, 0); }
+}
