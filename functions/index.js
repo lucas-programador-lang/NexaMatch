@@ -19,7 +19,7 @@ const db = getFirestore();
 
 // >>> TROQUE pelo e-mail de contato do seu projeto: o serviço de mapas (OpenStreetMap/Nominatim)
 // exige identificar quem faz as consultas. <<<
-const CONTACT = 'contato@seudominio.com';
+const CONTACT = 'administrativocavalonegro@gmail.com';
 
 const REGION = 'southamerica-east1';   // São Paulo (perto dos usuários do Brasil)
 const DAILY_LIMIT = 5;
