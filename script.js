@@ -1202,51 +1202,55 @@ function renderMatches() {
         return;
     }
 
+    const mi = {
+        heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+        chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+        user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+        broken: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path d="m12 5.7-2 4 3 2-2 4"/></svg>'
+    };
     let html = '';
 
     // Matches
-    html += `<section class="matches-section">
-        <h2 class="section-title">Seus matches <span class="count">${matches.length}</span></h2>`;
+    html += `<section class="mt-section">
+        <h2 class="mt-title">Seus matches <span class="mt-count">${matches.length}</span></h2>`;
 
     if (matches.length) {
-        html += '<div class="grid">' + matches.map(profile => `
-            <div class="card">
-                <div class="card-image-wrapper" onclick="viewProfile('${profile.id}')">
-                    <img src="${profile.photo}" alt="Foto de ${profile.name}">
-                    <div class="match-badge">Match</div>
-                    <div class="card-head">
-                        <h2>${profile.name} <span>${profile.age}</span></h2>
-                        <div class="location-tag">${placeHtml(profile)}</div>
+        html += '<div class="mt-grid">' + matches.map(profile => `
+            <article class="mt-card">
+                <div class="mt-photo" onclick="viewProfile('${profile.id}')">
+                    <img src="${profile.photo}" alt="Foto de ${profile.name}" loading="lazy" draggable="false">
+                    <span class="mt-tag">${mi.heart}Match</span>
+                    <div class="mt-over">
+                        <h3 class="mt-name">${profile.name}${profile.age ? `<span class="mt-age">, ${profile.age}</span>` : ''}</h3>
+                        <div class="mt-place">${placeHtml(profile)}</div>
                     </div>
                 </div>
-                <div class="card-info">
-                    <p>${profile.bio}</p>
-                    <div class="actions actions-wrap">
-                        <button class="btn-view" onclick="viewProfile('${profile.id}')">Ver perfil</button>
-                        <button class="btn-msg" onclick="goToMessages('${profile.id}')">Mensagem</button>
-                        <button class="btn-unmatch" onclick="removeLike('${profile.id}')">Desfazer match</button>
-                    </div>
+                <div class="mt-foot">
+                    <button type="button" class="mt-msg" onclick="goToMessages('${profile.id}')">${mi.chat}<span>Mensagem</span></button>
+                    <button type="button" class="mt-ico" onclick="viewProfile('${profile.id}')" aria-label="Ver perfil de ${profile.name}" title="Ver perfil">${mi.user}</button>
+                    <button type="button" class="mt-ico mt-danger" onclick="removeLike('${profile.id}')" aria-label="Desfazer match com ${profile.name}" title="Desfazer match">${mi.broken}</button>
                 </div>
-            </div>
+            </article>
         `).join('') + '</div>';
     } else {
-        html += '<p class="section-hint">Ainda sem matches. Quando alguém que você curtiu curtir você de volta, aparece aqui.</p>';
+        html += `<div class="mt-empty">${mi.heart}<p>Ainda sem matches. Quando alguém que você curtiu curtir você de volta, aparece aqui.</p></div>`;
     }
     html += '</section>';
 
     // Curtidas aguardando resposta
     if (pending.length) {
-        html += `<section class="matches-section">
-            <h2 class="section-title">Aguardando resposta <span class="count">${pending.length}</span></h2>
-            <div class="pending-list">` + pending.map(profile => `
-                <div class="pending-item">
-                    <img src="${profile.photo}" alt="Foto de ${profile.name}" onclick="viewProfile('${profile.id}')">
-                    <div class="pending-info">
-                        <strong>${profile.name}, ${profile.age}</strong>
-                        <span>${placeHtml(profile)}</span>
+        html += `<section class="mt-section">
+            <h2 class="mt-title">Aguardando resposta <span class="mt-count">${pending.length}</span></h2>
+            <div class="mt-list">` + pending.map(profile => `
+                <article class="mt-row">
+                    <img class="mt-avatar" src="${profile.photo}" alt="Foto de ${profile.name}" onclick="viewProfile('${profile.id}')" draggable="false">
+                    <div class="mt-info">
+                        <strong class="mt-rname">${profile.name}${profile.age ? `, ${profile.age}` : ''}</strong>
+                        <div class="mt-rplace">${placeHtml(profile)}</div>
+                        <span class="mt-wait"><i></i>Aguardando resposta</span>
                     </div>
-                    <button class="btn-unmatch btn-unmatch-x" onclick="removeLike('${profile.id}')">Cancelar curtida</button>
-                </div>
+                    <button type="button" class="mt-cancel" onclick="removeLike('${profile.id}')">Cancelar curtida</button>
+                </article>
             `).join('') + `</div>
         </section>`;
     }
