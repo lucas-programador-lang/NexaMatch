@@ -2932,30 +2932,32 @@ function renderMyProfile() {
                                 <p class="me-username-hint" id="me-username-hint" aria-live="polite"></p>
                             </label>
 
-                            <label class="field">
-                                <span>País</span>
-                                <div class="input-wrap country-wrap${lockClass(myProfile.country)}">
-                                    <span class="me-flag" id="me-country-flag">${flagHtml(myCountry() || DEFAULT_COUNTRY)}</span>
-                                    <select id="me-country-input" ${myProfile.country ? 'disabled aria-readonly="true"' : ''} autocomplete="country"
-                                            onchange="updateCountryFlag()">${countryOptionsHtml(myCountry() || DEFAULT_COUNTRY)}</select>
-                                </div>
-                            </label>
+                            <div class="fx-row">
+                                <label class="field">
+                                    <span>País</span>
+                                    <div class="input-wrap country-wrap${lockClass(myProfile.country)}">
+                                        <span class="me-flag" id="me-country-flag">${flagHtml(myCountry() || DEFAULT_COUNTRY)}</span>
+                                        <select id="me-country-input" ${myProfile.country ? 'disabled aria-readonly="true"' : ''} autocomplete="country"
+                                                onchange="updateCountryFlag()">${countryOptionsHtml(myCountry() || DEFAULT_COUNTRY)}</select>
+                                    </div>
+                                </label>
 
-                            <label class="field" id="me-city-text">
-                                <span>Cidade</span>
-                                <div class="input-wrap${lockClass(myProfile.location)}">
-                                    ${meIcon('pin')}
-                                    <input id="me-location-input" ${lockOf(myProfile.location)} type="text" maxlength="60" autocomplete="address-level2"
-                                           placeholder="Ex.: Porto Velho, RO" value="${escapeHtml(myProfile.location)}">
-                                </div>
-                            </label>
-                            ${myProfile.location ? '' : `<div class="field" id="me-city-pick" hidden>
-                                <span>Cidade</span>
-                                <div class="me-citypick">
-                                    <select id="me-state-pick" aria-label="Estado"></select>
-                                    <select id="me-city-pickcity" aria-label="Cidade" disabled></select>
-                                </div>
-                            </div>`}
+                                <label class="field" id="me-city-text">
+                                    <span>Cidade</span>
+                                    <div class="input-wrap${lockClass(myProfile.location)}">
+                                        ${meIcon('pin')}
+                                        <input id="me-location-input" ${lockOf(myProfile.location)} type="text" maxlength="60" autocomplete="address-level2"
+                                               placeholder="Ex.: Porto Velho, RO" value="${escapeHtml(myProfile.location)}">
+                                    </div>
+                                </label>
+                                ${myProfile.location ? '' : `<div class="field" id="me-city-pick" hidden>
+                                    <span>Cidade</span>
+                                    <div class="me-citypick">
+                                        <select id="me-state-pick" aria-label="Estado"></select>
+                                        <select id="me-city-pickcity" aria-label="Cidade" disabled></select>
+                                    </div>
+                                </div>`}
+                            </div>
                             <div class="loc-verify" id="me-loc-verify">
                                 <span class="loc-verify-icon" aria-hidden="true">${meIcon('shield')}</span>
                                 <div class="loc-verify-text">
