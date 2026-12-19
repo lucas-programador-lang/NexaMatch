@@ -2,10 +2,10 @@
   "name": "nexamatch-functions",
   "private": true,
   "description": "Funções do NexaMatch (confirmação de localização feita pelo servidor)",
-  "engines": { "node": "20" },
+  "engines": { "node": "22" },
   "main": "index.js",
   "dependencies": {
-    "firebase-admin": "^12.7.0",
+    "firebase-admin": "^13.0.0",
     "firebase-functions": "^6.1.0"
   }
 }
