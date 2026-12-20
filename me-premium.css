@@ -297,9 +297,16 @@
 
     /* barra de salvar: faixa simples no rodapé */
     #my-profile .me-page .me-save-bar {
-        max-width: 46rem; margin-top: 1.5rem; padding: 1.1rem 0 0; background: none; border: 0; border-top: 1px solid #1a1a26;
-        border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+        position: sticky; bottom: 0; z-index: 30;
+        max-width: 46rem; margin-top: 1.5rem; padding: 0.9rem 0 1rem;
+        background: #08080e; border: 0; border-top: 1px solid #1a1a26;
+        border-radius: 0; box-shadow: 0 -18px 18px -6px #08080e; -webkit-backdrop-filter: none; backdrop-filter: none;
     }
+    /* sem brilho/borda colorida da barra antiga: só o selo e o botão */
+    #my-profile .me-page .me-save-bar:has(.dirty) { background: #08080e; border-top-color: rgba(255, 200, 87, 0.45); box-shadow: 0 -18px 18px -6px #08080e; }
+    /* o formulário ganha folga embaixo para o último campo nunca ficar escondido */
+    #my-profile .me-page .me-col { padding-bottom: 0; }
+    #my-profile .me-page .me-form { padding-bottom: 0; }
 
     /* coluna 3: prévia centralizada */
     #my-profile .me-page .me-preview-col {
