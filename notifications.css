@@ -1,102 +1,187 @@
 /* ==========================================================
-   Avisos (notificações): mesmo estilo de Descobrir, Matches e perfil
-   Linhas limpas: foto com ícone, tipo + horário, texto, cidade e botões.
+   Avisos (notificações) — LINHA DO TEMPO
+   Abas de filtro no topo; abaixo, uma linha vertical com o horário
+   à esquerda, a foto (com coração) em cima da linha e o cartão à direita.
    Carregado por último de propósito: vale sobre as regras antigas.
+   Desktop: horário | foto | cartão (texto + botões lado a lado)
+   Celular: foto | cartão (horário dentro do cartão, botões embaixo)
    ========================================================== */
-#notifications-content { max-width: 56rem; }
+#notifications-content {
+    --nt-time-w: 4.4rem;     /* coluna do horário (só desktop) */
+    --nt-rail: 3.6rem;       /* coluna da foto / linha */
+    --nt-gap: 1rem;
+    --nt-line-x: calc(var(--nt-time-w) + var(--nt-gap) + (var(--nt-rail) / 2));
+    max-width: 64rem;
+}
 #notifications-content svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* resumo no topo */
-#notifications-content .nt-summary { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0.2rem; }
-#notifications-content .nt-chip {
-    display: inline-flex; align-items: center; height: 2rem; padding: 0 0.95rem;
-    color: #cfc9ee; font-size: 0.82rem; font-weight: 600;
-    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 999px;
+/* ---------- abas: Todas · Novas · Matches · Curtidas ---------- */
+#notifications-content .nt-tabs {
+    display: flex; flex-wrap: nowrap; gap: 0.6rem; margin: 1.2rem 0 1.5rem; padding: 0.15rem 0.1rem 0.4rem;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
-#notifications-content .nt-chip.is-new {
-    color: #fff; background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%); border-color: transparent;
-    box-shadow: 0 10px 22px -14px rgba(255, 79, 163, 0.9);
+#notifications-content .nt-tabs::-webkit-scrollbar { display: none; }
+#notifications-content .nt-tab {
+    flex: none; display: inline-flex; align-items: center; gap: 0.55rem; height: 2.6rem; padding: 0 0.95rem; margin: 0;
+    color: #dcd8f5; font: inherit; font-size: 0.86rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px;
+    transition: background 0.18s, border-color 0.18s, color 0.18s;
 }
+#notifications-content .nt-tab:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.2); }
+#notifications-content .nt-tab-count {
+    display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.45rem; padding: 0 0.45rem;
+    color: #e9e5ff; font-size: 0.74rem; font-weight: 700; line-height: 1;
+    background: rgba(255, 255, 255, 0.1); border-radius: 999px;
+}
+#notifications-content .nt-tab.is-active { color: #15112b; font-weight: 700; background: #fff; border-color: #fff; }
+#notifications-content .nt-tab.is-active .nt-tab-count { color: #5b2fd1; background: rgba(139, 92, 246, 0.18); }
+#notifications-content .nt-tab:focus-visible { outline: 2px solid #b9a8ff; outline-offset: 2px; }
 
-/* grupos por dia */
-#notifications-content .nt-group { margin-top: 1.6rem; }
+/* ---------- linha do tempo ---------- */
+#notifications-content .nt-timeline { position: relative; }
+#notifications-content .nt-timeline::before {
+    content: ""; position: absolute; top: 0.6rem; bottom: 0.6rem; left: calc(var(--nt-line-x) - 1px); width: 2px;
+    background: linear-gradient(to bottom, rgba(139, 92, 246, 0) 0%, rgba(139, 92, 246, 0.38) 5%, rgba(139, 92, 246, 0.38) 95%, rgba(139, 92, 246, 0) 100%);
+    pointer-events: none;
+}
+#notifications-content .nt-group { position: relative; }
+#notifications-content .nt-group + .nt-group { margin-top: 0.4rem; }
+
+/* etiqueta do dia (HOJE / ONTEM / 10 de novembro) em cima da linha */
+#notifications-content .nt-day-row {
+    display: grid; grid-template-columns: var(--nt-time-w) var(--nt-rail) minmax(0, 1fr); column-gap: var(--nt-gap);
+    margin: 0.9rem 0 0.8rem;
+}
 #notifications-content .nt-day {
-    display: flex; align-items: center; gap: 0.8rem; margin: 0 0 0.85rem;
-    color: #a39fc9; font-family: inherit; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    position: relative; z-index: 1; grid-column: 2; justify-self: center; margin: 0; padding: 0.34rem 0.85rem;
+    color: #15112b; font-family: inherit; font-size: 0.66rem; font-weight: 800; line-height: 1.2; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+    background: #fff; border-radius: 999px; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.8);
 }
-#notifications-content .nt-day::before { content: none; display: none; }
-#notifications-content .nt-day::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.1); }
-#notifications-content .nt-list { display: flex; flex-direction: column; gap: 0.7rem; }
+#notifications-content .nt-day::before, #notifications-content .nt-day::after { content: none; display: none; }
 
-/* cada aviso */
+#notifications-content .nt-list { display: flex; flex-direction: column; gap: 0.8rem; }
+
+/* cada aviso: horário | foto | cartão */
 #notifications-content .nt-item {
-    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem;
-    padding: 1rem 1.15rem; min-width: 0;
-    background: rgba(21, 17, 43, 0.82); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1.5rem;
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    transition: border-color 0.2s, transform 0.2s;
+    position: relative; display: grid; grid-template-columns: var(--nt-time-w) var(--nt-rail) minmax(0, 1fr);
+    align-items: center; column-gap: var(--nt-gap); min-width: 0;
+    background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-#notifications-content .nt-item:hover { border-color: rgba(255, 255, 255, 0.22); }
-#notifications-content .nt-item.is-unread {
-    border-color: rgba(255, 79, 163, 0.45);
-    background: linear-gradient(90deg, rgba(255, 79, 163, 0.12) 0%, rgba(21, 17, 43, 0.82) 48%);
+#notifications-content .nt-when {
+    justify-self: end; max-width: 3rem; color: #a39fc9; font-size: 0.78rem; font-weight: 500; line-height: 1.3; text-align: right;
 }
 
-/* foto com ícone */
+/* foto com coração */
 #notifications-content .nt-avatar {
-    position: relative; flex: none; width: 3.7rem; height: 3.7rem; padding: 0; margin: 0;
+    position: relative; z-index: 1; width: 3.4rem; height: 3.4rem; justify-self: center; padding: 0; margin: 0;
     background: none; border: 0; border-radius: 50%; cursor: pointer;
 }
 #notifications-content .nt-avatar img {
     display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: none;
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.16); background: #241d45;
 }
-#notifications-content .nt-item.is-unread .nt-avatar img { border-color: #ff5fa8; }
+#notifications-content .nt-item.is-unread .nt-avatar img { border-color: rgba(255, 95, 168, 0.8); }
 #notifications-content .nt-type {
-    position: absolute; right: -0.2rem; bottom: -0.2rem; display: grid; place-items: center;
-    width: 1.5rem; height: 1.5rem; color: #fff; border: 2px solid #15112b; border-radius: 50%;
-    background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%);
+    position: absolute; right: -0.25rem; bottom: -0.2rem; display: grid; place-items: center;
+    width: 1.45rem; height: 1.45rem; color: #fff; border: 2px solid #0f0c24; border-radius: 50%;
+    background: linear-gradient(135deg, #ff5fa8 0%, #b43fd1 100%);
 }
-#notifications-content .nt-type svg { width: 0.72rem; height: 0.72rem; fill: currentColor; stroke: none; }
-#notifications-content .nt-item.is-like .nt-type { background: #6d5be6; }
+#notifications-content .nt-type svg { width: 0.7rem; height: 0.7rem; fill: currentColor; stroke: none; }
+#notifications-content .nt-item.is-like .nt-type { background: #7c5cf0; }
 
-/* texto */
-#notifications-content .nt-body { min-width: 0; display: flex; flex-direction: column; gap: 0.22rem; }
-#notifications-content .nt-top { display: flex; align-items: center; gap: 0.6rem; }
-#notifications-content .nt-kind { color: #ff9fcb; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
-#notifications-content .nt-item.is-like .nt-kind { color: #b9a8ff; }
-#notifications-content .nt-time { color: #8f8ab5; font-size: 0.78rem; }
-#notifications-content .nt-time::before { content: "•"; margin-right: 0.6rem; opacity: 0.6; }
-#notifications-content .nt-title { margin: 0; color: #f4f2ff; font-size: 1.02rem; line-height: 1.35; overflow-wrap: anywhere; }
+/* cartão */
+#notifications-content .nt-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-width: 0;
+    padding: 1rem 1.2rem;
+    background: rgba(21, 17, 43, 0.88); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 1.4rem;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    transition: border-color 0.2s, background 0.2s;
+}
+#notifications-content .nt-item:hover .nt-card { border-color: rgba(255, 255, 255, 0.2); }
+/* ainda não visto: contorno rosado */
+#notifications-content .nt-item.is-unread .nt-card {
+    border-color: rgba(255, 95, 168, 0.4);
+    background: linear-gradient(90deg, rgba(255, 79, 163, 0.1) 0%, rgba(21, 17, 43, 0.88) 55%);
+}
+
+/* texto do cartão */
+#notifications-content .nt-body { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+#notifications-content .nt-top { display: flex; align-items: center; gap: 0.6rem; width: 100%; }
+#notifications-content .nt-kind {
+    display: inline-flex; align-items: center; height: 1.55rem; padding: 0 0.6rem;
+    color: #ff9fcb; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+    background: rgba(255, 79, 163, 0.16); border: 1px solid rgba(255, 95, 168, 0.38); border-radius: 0.55rem;
+}
+#notifications-content .nt-item.is-like .nt-kind { color: #d2c6ff; background: rgba(139, 92, 246, 0.2); border-color: rgba(139, 92, 246, 0.5); }
+/* o horário dentro do cartão só aparece no celular */
+#notifications-content .nt-time { display: none; margin-left: auto; color: #8f8ab5; font-size: 0.76rem; white-space: nowrap; }
+#notifications-content .nt-title { margin: 0; color: #e4e0fa; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
 #notifications-content .nt-title strong { color: #fff; font-weight: 700; }
-#notifications-content .nt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.85rem; color: #a9a5cf; font-size: 0.82rem; }
+#notifications-content .nt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; color: #a9a5cf; font-size: 0.8rem; }
+#notifications-content .nt-age + .nt-place::before { content: "·"; margin-right: 0.5rem; opacity: 0.7; }
 #notifications-content .nt-place { --flag-w: 1rem; display: inline-flex; align-items: center; min-width: 0; }
 #notifications-content .nt-place .loc-verified { margin-left: 0.35rem; }
 #notifications-content .nt-place .loc-verified .seal { fill: rgba(45, 212, 191, 0.16); }
 #notifications-content .nt-place .loc-verified svg { stroke-width: 1.9; }
 
 /* botões */
-#notifications-content .nt-actions { display: flex; gap: 0.5rem; flex: none; }
+#notifications-content .nt-actions { display: flex; gap: 0.55rem; flex: none; }
 #notifications-content .nt-btn {
-    display: inline-flex; align-items: center; justify-content: center; height: 2.6rem; padding: 0 1.1rem; margin: 0;
-    font: inherit; font-size: 0.88rem; font-weight: 600; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; height: 2.7rem; padding: 0 1.15rem; margin: 0;
+    font: inherit; font-size: 0.86rem; font-weight: 700; white-space: nowrap;
     border: 1px solid transparent; border-radius: 0.95rem; cursor: pointer;
     transition: filter 0.18s, transform 0.18s, background 0.18s;
 }
 #notifications-content .nt-btn:hover { transform: translateY(-2px); }
-#notifications-content .nt-primary { color: #fff; background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%); box-shadow: 0 12px 24px -16px rgba(255, 79, 163, 0.9); }
+#notifications-content .nt-primary { color: #fff; background: linear-gradient(135deg, #e8389b 0%, #8b3fd9 100%); box-shadow: 0 12px 24px -16px rgba(255, 79, 163, 0.9); }
 #notifications-content .nt-primary:hover { filter: brightness(1.1); }
-#notifications-content .nt-ghost { color: #f4f2ff; background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+#notifications-content .nt-ghost { color: #f4f2ff; background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
 #notifications-content .nt-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+#notifications-content .nt-btn:focus-visible, #notifications-content .nt-avatar:focus-visible { outline: 2px solid #b9a8ff; outline-offset: 2px; }
 
-/* celular e tablet */
-@media (max-width: 720px) {
-    #notifications-content .nt-item { grid-template-columns: auto minmax(0, 1fr); gap: 0.8rem 0.9rem; padding: 0.95rem; border-radius: 1.3rem; }
-    #notifications-content .nt-avatar { width: 3.3rem; height: 3.3rem; }
-    #notifications-content .nt-title { font-size: 0.98rem; }
-    #notifications-content .nt-actions { grid-column: 1 / -1; }
-    #notifications-content .nt-btn { flex: 1; height: 2.8rem; }
+/* aba escolhida sem avisos */
+#notifications-content .nt-empty-tab {
+    margin: 0.5rem 0 0; padding: 2.2rem 1.2rem; color: #a9a5cf; font-size: 0.95rem; text-align: center;
+    background: rgba(21, 17, 43, 0.7); border: 1px dashed rgba(255, 255, 255, 0.14); border-radius: 1.4rem;
 }
+#notifications-content .nt-timeline:has(.nt-empty-tab)::before { display: none; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 960px) {
+    #notifications-content { --nt-time-w: 3.4rem; --nt-gap: 0.8rem; --nt-rail: 3.4rem; }
+    #notifications-content .nt-card { padding: 0.9rem 1rem; gap: 0.8rem; }
+    #notifications-content .nt-btn { padding: 0 0.95rem; }
+}
+
+/* ---------- celular: foto | cartão, botões embaixo ---------- */
+@media (max-width: 720px) {
+    #notifications-content { --nt-time-w: 0rem; --nt-gap: 0.75rem; --nt-rail: 2.9rem; --nt-line-x: calc(var(--nt-rail) / 2); }
+    #notifications-content .nt-tabs { margin: 1rem -1rem 1.2rem; padding-left: 1rem; padding-right: 1rem; }
+    #notifications-content .nt-tab { height: 2.5rem; padding: 0 0.85rem; }
+
+    #notifications-content .nt-day-row { grid-template-columns: minmax(0, 1fr); margin: 0.6rem 0 0.7rem; }
+    #notifications-content .nt-day { grid-column: 1; justify-self: start; }
+
+    #notifications-content .nt-list { gap: 0.7rem; }
+    #notifications-content .nt-item { grid-template-columns: var(--nt-rail) minmax(0, 1fr); align-items: start; }
+    #notifications-content .nt-when { display: none; }
+    #notifications-content .nt-time { display: inline; }
+    #notifications-content .nt-avatar { width: 2.9rem; height: 2.9rem; margin-top: 0.55rem; }
+    #notifications-content .nt-type { width: 1.3rem; height: 1.3rem; right: -0.3rem; }
+    #notifications-content .nt-type svg { width: 0.62rem; height: 0.62rem; }
+
+    #notifications-content .nt-card { flex-direction: column; align-items: stretch; gap: 0.85rem; padding: 0.9rem; border-radius: 1.2rem; }
+    #notifications-content .nt-title { font-size: 0.96rem; }
+    #notifications-content .nt-actions { width: 100%; }
+    #notifications-content .nt-btn { flex: 1; height: 2.75rem; padding: 0 0.6rem; }
+}
+
+@media (max-width: 380px) {
+    #notifications-content .nt-actions { flex-direction: column; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    #notifications-content .nt-item, #notifications-content .nt-btn { transition: none; }
+    #notifications-content .nt-card, #notifications-content .nt-btn, #notifications-content .nt-tab { transition: none; }
+    #notifications-content .nt-btn:hover { transform: none; }
 }
