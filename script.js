@@ -1464,7 +1464,8 @@ function renderProfileDetail(id) {
         chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
         lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
         photos: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>',
-        check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+        liked: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="pf-liked-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>'
     };
     const photoCount = profile.photos && profile.photos.length ? profile.photos.length + 1 : 0;
     const interestChips = profile.interests.map(item => `<span class="pf-chip">${item}</span>`).join('');
@@ -1503,7 +1504,7 @@ function renderProfileDetail(id) {
                             <small>Bloquear</small>
                         </div>
                         <div class="pf-act">
-                            <button type="button" class="pf-round pf-like ${isLiked ? 'liked' : ''}" onclick="handleLike('${profile.id}')" aria-label="${isLiked ? 'Perfil curtido' : 'Curtir perfil'}">${isLiked ? ico.check : ico.heart}</button>
+                            <button type="button" class="pf-round pf-like ${isLiked ? 'liked' : ''}" onclick="handleLike('${profile.id}')" aria-label="${isLiked ? 'Perfil curtido' : 'Curtir perfil'}">${isLiked ? ico.liked : ico.heart}</button>
                             <small>${isLiked ? 'Curtido' : 'Curtir'}</small>
                         </div>
                         <div class="pf-act pf-small">
