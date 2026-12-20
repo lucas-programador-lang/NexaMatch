@@ -683,3 +683,54 @@
     #messages-content #chat-window .chat-menu button.danger:hover { background: rgba(255, 79, 120, 0.18); }
     #messages-content #chat-window .chat-menu button + button { border-top: 1px solid rgba(255, 255, 255, 0.07); }
 }
+
+
+/* ==========================================================
+   MENU ⋮ — v2
+   1) CORREÇÃO: o menu abria por BAIXO da área de mensagens (que vem depois no HTML
+      e tem animação), por isso parecia apagado e os cliques não funcionavam.
+      Agora o cabeçalho fica numa camada acima de tudo.
+   2) Visual novo: cartão de vidro, setinha, ícone em chip e subtítulo.
+   ========================================================== */
+#messages-content #chat-window .chat-header { position: relative; z-index: 30; }
+#messages-content #chat-window .chat-menu-wrap { position: relative; z-index: 31; }
+
+#messages-content #chat-window .chat-menu {
+    min-width: 15.5rem; padding: 0.45rem; gap: 0.2rem;
+    background: linear-gradient(180deg, #2e2562 0%, #1f1949 100%);
+    border: 1px solid rgba(167, 139, 250, 0.38); border-radius: 1.3rem;
+    box-shadow: 0 28px 50px -18px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 0, 0, 0.3), 0 0 40px -12px rgba(139, 92, 246, 0.5);
+    opacity: 1;
+}
+/* setinha apontando para o botão ⋮ */
+#messages-content #chat-window .chat-menu::before {
+    content: ""; position: absolute; top: -0.43rem; right: 1.15rem; width: 0.8rem; height: 0.8rem;
+    background: #2e2562; border-top: 1px solid rgba(167, 139, 250, 0.38); border-left: 1px solid rgba(167, 139, 250, 0.38);
+    border-top-left-radius: 0.2rem; transform: rotate(45deg);
+}
+
+#messages-content #chat-window .chat-menu button {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.8rem;
+    width: 100%; margin: 0; padding: 0.6rem 0.7rem;
+    color: #fff; font: inherit; text-align: left;
+    background: none; border: 0; border-radius: 0.95rem; cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+#messages-content #chat-window .chat-menu button + button { border-top: 0; }
+#messages-content #chat-window .chat-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+#messages-content #chat-window .chat-menu button:active { background: rgba(255, 255, 255, 0.13); transform: scale(0.98); }
+#messages-content #chat-window .chat-menu button:focus-visible { outline: 2px solid #a78bfa; outline-offset: -2px; }
+
+#messages-content #chat-window .chat-menu .mi-ico {
+    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.85rem;
+    color: #d6c9ff; background: rgba(139, 92, 246, 0.24); border: 1px solid rgba(167, 139, 250, 0.3);
+}
+#messages-content #chat-window .chat-menu .mi-ico svg { width: 1.2rem; height: 1.2rem; }
+#messages-content #chat-window .chat-menu .mi-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+#messages-content #chat-window .chat-menu .mi-text b { color: #fff; font-size: 0.96rem; font-weight: 700; line-height: 1.2; }
+#messages-content #chat-window .chat-menu .mi-text small { color: #a9a4d0; font-size: 0.76rem; font-weight: 500; line-height: 1.25; }
+
+#messages-content #chat-window .chat-menu button.danger .mi-ico { color: #ff9db8; background: rgba(255, 79, 120, 0.16); border-color: rgba(255, 79, 120, 0.34); }
+#messages-content #chat-window .chat-menu button.danger .mi-text b { color: #ffb3c8; }
+#messages-content #chat-window .chat-menu button.danger:hover { background: rgba(255, 79, 120, 0.14); }
+#messages-content #chat-window .chat-menu button.danger:active { background: rgba(255, 79, 120, 0.22); }
