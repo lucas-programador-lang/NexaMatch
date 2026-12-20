@@ -109,6 +109,17 @@
 
         try { sessionStorage.setItem(STORE_KEY, id); } catch (e) { /* ok */ }
 
+        // barra de abas rolável (celular): deixa a aba ativa no meio, sem mexer na rolagem da página
+        if (tabsBar && tabsBar.scrollWidth > tabsBar.clientWidth) {
+            var activeTab = tabsBar.querySelector('.me-tab.active');
+            if (activeTab) {
+                tabsBar.scrollTo({
+                    left: activeTab.offsetLeft - (tabsBar.clientWidth - activeTab.offsetWidth) / 2,
+                    behavior: calmMotion() ? 'auto' : 'smooth'
+                });
+            }
+        }
+
         if (options && options.scroll) keepContentInView(root);
     }
 
