@@ -19,7 +19,7 @@ import {
     getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot,
     writeBatch, runTransaction, serverTimestamp, increment, deleteUser, callFunction
 } from './firebase.js';
-import { DEFAULT_COUNTRY, cleanCountry, countryName, flagHtml, countryOptionsHtml } from './countries.js';
+import { DEFAULT_COUNTRY, COUNTRIES, cleanCountry, countryName, flagHtml, countryOptionsHtml } from './countries.js';
 import { createCityPicker, isBrazilianPlace } from './places.js';
 
 // País: se o perfil ainda não tem país salvo mas o local é "Cidade, UF" (estado brasileiro), conta como Brasil
@@ -1000,6 +1000,10 @@ const UF_NAMES = {
     RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima',
     SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins'
 };
+let countryFilter = 'all';   // 'all' ou o código do país (ex.: BR)
+let countryCounts = new Map();   // código do país -> quantas pessoas
+let countryFilterReady = false;
+const GLOBE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
 let stateFilter = 'all';
 let cityFilter = 'all';
 
@@ -1023,6 +1027,7 @@ function parseLocation(raw) {
 }
 
 function matchesLocation(profile) {
+    if (countryFilter !== 'all' && inferCountry(profile) !== countryFilter) return false;
     if (stateFilter === 'all') return true;
     const place = parseLocation(profile.location);
     if (place.uf !== stateFilter) return false;
@@ -1038,15 +1043,28 @@ function updateLocationFilter() {
     const citySelect = document.getElementById('city-filter');
     if (!stateSelect || !citySelect) return;
 
-    const places = publicProfiles().map(profile => parseLocation(profile.location)).filter(place => place.uf);
+    // países com gente cadastrada (alimenta o seletor de países com bandeira)
+    countryCounts = new Map();
+    publicProfiles().forEach(profile => {
+        const code = inferCountry(profile);
+        if (code) countryCounts.set(code, (countryCounts.get(code) || 0) + 1);
+    });
+    renderCountryFilter();
+
+    // estados e cidades só existem para o Brasil
+    const brazilScope = countryFilter === 'all' || countryFilter === 'BR';
+    const places = publicProfiles()
+        .filter(profile => countryFilter === 'all' || inferCountry(profile) === countryFilter)
+        .map(profile => parseLocation(profile.location)).filter(place => place.uf);
 
     const states = [...new Set(places.map(place => place.uf))]
         .sort((a, b) => UF_NAMES[a].localeCompare(UF_NAMES[b], 'pt-BR'));
     if (stateFilter !== 'all' && !states.includes(stateFilter)) states.push(stateFilter);
 
-    stateSelect.innerHTML = '<option value="all">Todo o Brasil</option>' + states
+    stateSelect.innerHTML = '<option value="all">Todos os estados</option>' + states
         .map(uf => `<option value="${uf}">${UF_NAMES[uf]} (${uf})</option>`).join('');
     stateSelect.value = stateFilter;
+    stateSelect.disabled = !brazilScope;
 
     const cities = new Map(); // chave normalizada -> nome para exibir
     places.filter(place => place.uf === stateFilter).forEach(place => {
@@ -1059,7 +1077,103 @@ function updateLocationFilter() {
         .sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'))
         .map(([key, name]) => `<option value="${escapeHtml(key)}">${escapeHtml(name)}</option>`).join('');
     citySelect.value = cityFilter;
-    citySelect.disabled = stateFilter === 'all';
+    citySelect.disabled = !brazilScope || stateFilter === 'all';
+}
+
+// ----- Seletor de países (com bandeira) -----
+
+function renderCountryList() {
+    const list = document.querySelector('#country-filter .cf-list');
+    if (!list) return;
+    const searchEl = document.querySelector('#country-filter .cf-search');
+    const q = normalizeText(searchEl ? searchEl.value : '');
+    const byName = (a, b) => a[1].localeCompare(b[1], 'pt-BR');
+    const withPeople = COUNTRIES.filter(c => countryCounts.has(c[0]))
+        .sort((a, b) => countryCounts.get(b[0]) - countryCounts.get(a[0]) || byName(a, b))
+        .filter(c => !q || normalizeText(c[1]).includes(q));
+    const others = COUNTRIES.filter(c => !countryCounts.has(c[0]))
+        .sort(byName)
+        .filter(c => !q || normalizeText(c[1]).includes(q));
+
+    const item = ([code, name]) => {
+        const n = countryCounts.get(code) || 0;
+        const on = countryFilter === code;
+        return `<li role="presentation"><button type="button" class="cf-opt${on ? ' is-on' : ''}${n ? '' : ' is-empty'}" role="option" aria-selected="${on}" data-country="${code}">`
+            + `${flagHtml(code)}<span class="cf-name">${escapeHtml(name)}</span>${n ? `<small class="cf-count">${n}</small>` : ''}</button></li>`;
+    };
+
+    const parts = [];
+    if (!q || normalizeText('Todos os países').includes(q)) {
+        const on = countryFilter === 'all';
+        parts.push(`<li role="presentation"><button type="button" class="cf-opt cf-all${on ? ' is-on' : ''}" role="option" aria-selected="${on}" data-country="all">${GLOBE_ICON}<span class="cf-name">Todos os países</span></button></li>`);
+    }
+    if (withPeople.length) parts.push('<li class="cf-group" role="presentation">Com pessoas</li>', ...withPeople.map(item));
+    if (others.length) parts.push('<li class="cf-group" role="presentation">Outros países</li>', ...others.map(item));
+    if (!withPeople.length && !others.length && parts.length === 0) parts.push('<li class="cf-none" role="presentation">Nenhum país encontrado</li>');
+    list.innerHTML = parts.join('');
+}
+
+function renderCountryFilter() {
+    const root = document.getElementById('country-filter');
+    if (!root) return;
+    initCountryFilter();
+    const cur = root.querySelector('.cf-cur');
+    if (cur) {
+        cur.innerHTML = countryFilter === 'all'
+            ? `${GLOBE_ICON}<span class="cf-name">Todos os países</span>`
+            : `${flagHtml(countryFilter)}<span class="cf-name">${escapeHtml(countryName(countryFilter))}</span>`;
+    }
+    root.classList.toggle('is-active', countryFilter !== 'all');
+    const pop = root.querySelector('.cf-pop');
+    if (pop && !pop.hidden) renderCountryList();
+}
+
+function initCountryFilter() {
+    if (countryFilterReady) return;
+    const root = document.getElementById('country-filter');
+    if (!root) return;
+    countryFilterReady = true;
+    const btn = root.querySelector('.cf-btn');
+    const pop = root.querySelector('.cf-pop');
+    const search = root.querySelector('.cf-search');
+    const list = root.querySelector('.cf-list');
+
+    const closePop = focusButton => {
+        pop.hidden = true;
+        root.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        if (focusButton) btn.focus();
+    };
+    const openPop = () => {
+        pop.hidden = false;
+        root.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        search.value = '';
+        renderCountryList();
+        search.focus({ preventScroll: true });
+    };
+
+    btn.addEventListener('click', () => (pop.hidden ? openPop() : closePop(false)));
+    search.addEventListener('input', renderCountryList);
+    list.addEventListener('click', event => {
+        const option = event.target.closest('[data-country]');
+        if (!option) return;
+        setCountryFilter(option.getAttribute('data-country'));
+        closePop(true);
+    });
+    document.addEventListener('click', event => {
+        if (!pop.hidden && !root.contains(event.target)) closePop(false);
+    });
+    root.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !pop.hidden) { event.stopPropagation(); closePop(true); }
+    });
+}
+
+function setCountryFilter(code) {
+    countryFilter = code === 'all' ? 'all' : (cleanCountry(code) || 'all');
+    stateFilter = 'all';
+    cityFilter = 'all';
+    renderProfiles();
 }
 
 function setStateFilter(uf) {
@@ -1074,6 +1188,7 @@ function setCityFilter(cityKey) {
 }
 
 function clearLocationFilter() {
+    countryFilter = 'all';
     stateFilter = 'all';
     cityFilter = 'all';
     renderProfiles();
