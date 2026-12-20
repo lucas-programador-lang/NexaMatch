@@ -3078,13 +3078,13 @@ function renderMyProfile() {
 
                     <section class="me-account me-acct" id="me-account" aria-label="Conta">
                         <div class="ac-head">
-                            <span class="ac-emoji" aria-hidden="true">🔐</span>
+                            <span class="ac-emoji" aria-hidden="true">${meIcon('shield')}</span>
                             <h3 class="me-group-title">Conta</h3>
                             <p>Tudo sobre o seu acesso.</p>
                         </div>
                         <div class="ac-body">
                         <article class="ac-hero">
-                            <span class="ac-avatar" aria-hidden="true">✉️</span>
+                            <span class="ac-avatar" aria-hidden="true">${meIcon('mail')}</span>
                             <div class="ac-who">
                                 <span class="ac-badge"><i></i>Conta conectada</span>
                                 <strong class="ac-email">${escapeHtml(currentUser ? currentUser.email : '')}</strong>
