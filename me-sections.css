@@ -13,10 +13,10 @@
     --ms-line: rgba(255, 255, 255, 0.1);
     --ms-mute: #b9b4dc;
 }
-#my-profile .me-page #me-step-1 { --ac: #2b8cf7; --ac-ink: #fff;     --ac-emoji: "🪪"; }
-#my-profile .me-page #me-step-2 { --ac: #ff5fa8; --ac-ink: #fff;     --ac-emoji: "✍️"; }
-#my-profile .me-page #me-step-3 { --ac: #8b5cf6; --ac-ink: #fff;     --ac-emoji: "✨"; }
-#my-profile .me-page #me-step-4 { --ac: #ff9f43; --ac-ink: #2a1600;  --ac-emoji: "📸"; }
+#my-profile .me-page #me-step-1 { --ac: #2b8cf7; --ac-ink: #fff; }
+#my-profile .me-page #me-step-2 { --ac: #ff5fa8; --ac-ink: #fff; }
+#my-profile .me-page #me-step-3 { --ac: #8b5cf6; --ac-ink: #fff; }
+#my-profile .me-page #me-step-4 { --ac: #ff9f43; --ac-ink: #2a1600; }
 #my-profile .me-page #me-account { --ac: #22c58b; --ac-ink: #04281c; }
 
 /* ----- a folha de cada seção ----- */
@@ -49,11 +49,7 @@
     box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-#my-profile .me-page .me-step.me-step-v2 .me-step-head > i svg { display: none; }
-#my-profile .me-page .me-step.me-step-v2 .me-step-head > i::before {
-    content: var(--ac-emoji); display: block; font-size: 2.2rem; line-height: 1; font-style: normal;
-    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.25));
-}
+#my-profile .me-page .me-step.me-step-v2 .me-step-head > i svg { display: block; width: 2.1rem; height: 2.1rem; color: #fff; stroke-width: 1.9; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.25)); }
 #my-profile .me-page .me-step.me-step-v2 .me-step-head > div { grid-area: txt; min-width: 0; }
 #my-profile .me-page .me-step.me-step-v2 .me-step-head h3 {
     margin: 0; color: #fff; font-family: var(--font-display, inherit); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
@@ -255,6 +251,7 @@
 #my-profile .me-page .ac-head::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.7rem; background: var(--ms-sheet); border-radius: 1.7rem 1.7rem 0 0;
 }
+#my-profile .me-page .ac-emoji svg { width: 2.1rem; height: 2.1rem; color: #fff; stroke-width: 1.9; }
 #my-profile .me-page .ac-emoji {
     display: grid; place-items: center; width: 4rem; height: 4rem; margin-bottom: 0.95rem; font-size: 2.2rem; line-height: 1;
     background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.38); border-radius: 1.3rem;
@@ -271,9 +268,10 @@
     background: var(--ms-field); border: 0; border-radius: 1.3rem; box-shadow: none;
 }
 #my-profile .me-page .ac-avatar {
-    display: grid; place-items: center; width: 2.8rem; height: 2.8rem; font-size: 1.3rem;
+    display: grid; place-items: center; width: 2.8rem; height: 2.8rem; color: #04281c;
     background: var(--ac); border-radius: 1rem; box-shadow: none;
 }
+#my-profile .me-page .ac-avatar svg { width: 1.3rem; height: 1.3rem; }
 #my-profile .me-page .ac-who { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-width: 0; }
 #my-profile .me-page .ac-email { order: 1; max-width: 100%; color: #fff; font-family: var(--font-display, inherit); font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
 #my-profile .me-page .ac-badge {
@@ -333,7 +331,11 @@
     display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; color: var(--ms-mute); font-size: 0.84rem; line-height: 1.4;
     background: var(--ms-field); border: 0; border-radius: 1.1rem;
 }
-#my-profile .me-page #me-step-1 .me-locked-note::before { content: "🔒"; flex: none; font-size: 1rem; }
+#my-profile .me-page #me-step-1 .me-locked-note::before {
+    content: ""; flex: none; width: 1.1rem; height: 1.1rem; background: var(--ac);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='11' width='14' height='9' rx='2.5'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/></svg>") center / contain no-repeat;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='11' width='14' height='9' rx='2.5'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/></svg>") center / contain no-repeat;
+}
 #my-profile .me-page #me-step-1 .field { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
 #my-profile .me-page #me-step-1 .field > span { color: var(--ms-mute); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.01em; }
 #my-profile .me-page #me-step-1 .field > span small { color: rgba(185, 180, 220, 0.65); font-size: 0.76rem; font-weight: 500; }
@@ -428,7 +430,7 @@
         grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "ico txt cnt st"; column-gap: 1.1rem; padding: 1.7rem 2rem 3.6rem;
     }
     #my-profile .me-page .me-step.me-step-v2 .me-step-head > i { width: 4.6rem; height: 4.6rem; border-radius: 1.5rem; }
-    #my-profile .me-page .me-step.me-step-v2 .me-step-head > i::before { font-size: 2.5rem; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head > i svg { width: 2.4rem; height: 2.4rem; }
     #my-profile .me-page .me-step.me-step-v2 .me-step-head h3 { font-size: 2rem; }
     #my-profile .me-page .me-step.me-step-v2 .me-step-head p { font-size: 1rem; }
     #my-profile .me-page .bio-card { padding: 1.2rem 1.4rem 1.1rem; }
@@ -441,7 +443,8 @@
     #my-profile .me-page .ac-head {
         grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; align-items: center; padding: 1.7rem 2rem 3.6rem;
     }
-    #my-profile .me-page .ac-emoji { grid-row: 1 / span 2; width: 4.6rem; height: 4.6rem; margin: 0; font-size: 2.5rem; border-radius: 1.5rem; }
+    #my-profile .me-page .ac-emoji { grid-row: 1 / span 2; width: 4.6rem; height: 4.6rem; margin: 0; border-radius: 1.5rem; }
+    #my-profile .me-page .ac-emoji svg { width: 2.4rem; height: 2.4rem; }
     #my-profile .me-page .ac-head h3 { align-self: end; font-size: 2rem; }
     #my-profile .me-page .ac-head p { align-self: start; font-size: 1rem; }
     #my-profile .me-page .ac-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 1rem; margin: -0.4rem 2rem 0; }
@@ -465,8 +468,8 @@
     #my-profile .me-page .ac-head { padding: 1.15rem 1.1rem 3.6rem; }
     #my-profile .me-page .me-step.me-step-v2 .me-step-head > i,
     #my-profile .me-page .ac-emoji { width: 3.5rem; height: 3.5rem; border-radius: 1.15rem; }
-    #my-profile .me-page .me-step.me-step-v2 .me-step-head > i::before,
-    #my-profile .me-page .ac-emoji { font-size: 1.95rem; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head > i svg,
+    #my-profile .me-page .ac-emoji svg { width: 1.8rem; height: 1.8rem; }
     #my-profile .me-page .ac-body { margin-left: 1.1rem; margin-right: 1.1rem; }
     #my-profile .me-page .me-step.me-step-v2 .me-step-head h3,
     #my-profile .me-page .ac-head h3 { font-size: 1.55rem; }
