@@ -1,0 +1,42 @@
+/* ==========================================================
+   Fotos inteiras nas molduras
+   A foto completa fica por cima (object-fit: contain) e uma cópia
+   desfocada dela preenche o fundo. Nada é cortado, seja a foto
+   grande ou pequena, vertical ou horizontal.
+   Carregado por último de propósito.
+   ========================================================== */
+
+.ph-bg,
+.ph-main {
+    position: absolute; display: block; max-width: none; max-height: none;
+    border: 0; border-radius: 0; box-shadow: none; animation: none;
+}
+.ph-bg {
+    inset: -12% !important; width: 124% !important; height: 124% !important;
+    object-fit: cover !important; object-position: 50% 50% !important;
+    filter: blur(28px) saturate(1.15) brightness(0.7) !important; transform: none !important;
+    pointer-events: none; user-select: none;
+}
+.ph-main {
+    inset: 0 !important; width: 100% !important; height: 100% !important;
+    object-fit: contain !important; object-position: 50% 50% !important; filter: none !important;
+}
+
+/* molduras que recebem o par de imagens */
+.dc-photo, .mt-photo, .pf-photo, .pv-photo, .pf-thumb, .ph-tile { position: relative; overflow: hidden; }
+#profiles-grid .dc-photo { position: absolute; }                /* o cartão do Descobrir já usa a moldura inteira */
+#profile-detail .pf-thumb { background: #1b1638; }
+#profile-detail .pf-thumb .ph-main { transition: transform 0.35s; }
+#profile-detail .pf-thumb:hover .ph-main { transform: scale(1.04); }
+#matches-content .mt-card:hover .mt-photo > .ph-bg { transform: none !important; }
+
+/* prévia e "Mais fotos" (editor) */
+.me-page .pv-photo > .ph-main,
+.me-page .pv-photo > .ph-bg { z-index: auto; }
+#my-profile .me-page .ph-tile { background: #15112b; }
+#my-profile .me-page .ph-tile > .ph-bg,
+#my-profile .me-page .ph-tile > .ph-main { position: absolute; }
+
+@media (prefers-reduced-motion: reduce) {
+    #profile-detail .pf-thumb:hover .ph-main { transform: none; }
+}
