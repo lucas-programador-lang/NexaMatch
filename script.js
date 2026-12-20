@@ -775,7 +775,7 @@ function updateChatPresence() {
     pill.className = `cs-state ${state.typing ? 'typing' : state.online ? 'on' : 'off'}`;
     if (state.typing) pill.textContent = 'digitando…';
     else if (state.online) pill.textContent = 'online';
-    else if (state.lastSeen) pill.textContent = formatLastSeen(state.lastSeen).replace('visto ', 'visto por último ');
+    else if (state.lastSeen) pill.textContent = formatLastSeen(state.lastSeen);
     else pill.hidden = true;
     if (dot) dot.className = `presence-dot ${state.online ? 'on' : 'off'}`;
     if (sub && profile) {
