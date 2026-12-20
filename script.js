@@ -3011,7 +3011,7 @@ function renderMyProfile() {
                     <button type="button" class="me-tab" data-target="me-step-1" onclick="meJump('me-step-1')"><i>${meIcon('user')}</i><span>Básico</span><b class="dot"></b></button>
                     <button type="button" class="me-tab" data-target="me-step-2" onclick="meJump('me-step-2')"><i>${meIcon('edit')}</i><span>Sobre você</span><b class="dot"></b></button>
                     <button type="button" class="me-tab" data-target="me-step-3" onclick="meJump('me-step-3')"><i>${meIcon('sparkle')}</i><span>Interesses</span><b class="dot"></b></button>
-                    <button type="button" class="me-tab" data-target="me-step-4" onclick="meJump('me-step-4')"><i>${meIcon('camera')}</i><span>Fotos</span></button>
+                    <button type="button" class="me-tab" data-target="me-step-4" onclick="meJump('me-step-4')"><i>${meIcon('camera')}</i><span>Fotos</span><small class="me-tab-count" id="me-tab-photos-count">${draftPhotos.length}/${MAX_EXTRA_PHOTOS}</small></button>
                     <button type="button" class="me-tab" data-target="me-account" onclick="meJump('me-account')"><i>${meIcon('mail')}</i><span>Conta</span></button>
                 </nav>
             </aside>
@@ -3700,6 +3700,8 @@ function renderMyPhotos() {
         count.textContent = `${draftPhotos.length}/${MAX_EXTRA_PHOTOS}`;
         count.classList.toggle('full', draftPhotos.length >= MAX_EXTRA_PHOTOS);
     }
+    const tabCount = document.getElementById('me-tab-photos-count');
+    if (tabCount) tabCount.textContent = `${draftPhotos.length}/${MAX_EXTRA_PHOTOS}`;
     updateSaveState();
 }
 
