@@ -1,0 +1,138 @@
+/* ==========================================================
+   NexaMatch — matches-v2.css (Meus Matches · Opção G)
+   Vem POR ÚLTIMO (depois do chat-v2.css). Só muda o visual.
+   Para voltar ao visual antigo, tire as duas linhas deste arquivo
+   e do matches-v2.js do index.html.
+   ========================================================== */
+
+/* ---------- contadores ao lado do título ---------- */
+main .page-head .mt-stats { margin-left: auto; display: flex; gap: 0.7rem; }
+main .page-head .mt-stat {
+    min-width: 5.4rem; padding: 0.6rem 1.1rem; text-align: center;
+    background: #15112b; border: 1px solid #2f2554; border-radius: 1.1rem;
+}
+main .page-head .mt-stat b { display: block; color: #fff; font-family: var(--font-display, inherit); font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+main .page-head .mt-stat span { color: #b9aedd; font-size: 0.74rem; font-weight: 600; }
+main .page-head .mt-stat.wait b { color: #ffd58a; }
+@media (max-width: 640px) { main .page-head .mt-stats { display: none; } }
+
+/* ---------- títulos das colunas ---------- */
+#matches-content .mt-title { font-size: 1.2rem; font-weight: 800; }
+#matches-content .mt-count { background: #261f48; border-color: #3a2c63; color: #e9e3fa; }
+
+/* ---------- estado vazio ---------- */
+#matches-content .mt-empty {
+    padding: 3.2rem 1.5rem; background: #15112b; border: 1px solid #2f2554; border-radius: 1.75rem;
+}
+#matches-content .mt-empty-ico {
+    position: relative; isolation: isolate; width: 4.6rem; height: 4.6rem; margin-bottom: 0.8rem;
+    color: #fff; background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%); border: 0;
+    box-shadow: 0 16px 30px -14px rgba(255, 79, 163, 0.8);
+}
+#matches-content .mt-empty-ico::before,
+#matches-content .mt-empty-ico::after {
+    content: ""; position: absolute; z-index: -1; top: 0; width: 4.6rem; height: 4.6rem;
+    border-radius: 50%; border: 3px solid #15112b;
+}
+#matches-content .mt-empty-ico::before { left: -2.3rem; background: #2b2050; }
+#matches-content .mt-empty-ico::after  { right: -2.3rem; background: #3a2a63; }
+#matches-content .mt-empty h3 { font-size: 1.5rem; font-weight: 800; }
+#matches-content .mt-cta {
+    height: 3.2rem; padding: 0 1.9rem; border-radius: 1.1rem; font-weight: 800; font-size: 0.95rem;
+    box-shadow: 0 16px 30px -14px rgba(255, 79, 163, 0.8);
+}
+
+/* ---------- AGUARDANDO RESPOSTA: cartão novo ---------- */
+#matches-content .mt-row {
+    position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden;
+    background: #15112b; border: 1px solid #2f2554; border-radius: 1.75rem;
+    box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.9);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+/* faixa colorida no topo */
+#matches-content .mt-row::before {
+    content: ""; flex: none; height: 6rem;
+    background:
+        radial-gradient(9rem 9rem at 100% 0%, rgba(255, 255, 255, 0.12), transparent 70%),
+        linear-gradient(180deg, transparent 55%, rgba(21, 17, 43, 0.55)),
+        linear-gradient(120deg, rgba(255, 95, 168, 0.42), rgba(139, 92, 246, 0.5));
+}
+#matches-content .mt-avatar {
+    align-self: flex-start; width: 6.2rem; height: 6.2rem; margin: -3.1rem 0 0 1.6rem;
+    border: 5px solid #15112b; box-shadow: 0 0 0 2px #b05ce0, 0 16px 30px -12px rgba(139, 92, 246, 0.7);
+}
+#matches-content .mt-info { padding: 0.8rem 1.6rem 0; gap: 0.6rem; }
+#matches-content .mt-rname {
+    color: #fff; font-family: var(--font-display, inherit); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
+}
+#matches-content .mt-rplace {
+    display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content;
+    padding: 0.35rem 0.8rem; color: #d9d0f0; font-size: 0.82rem;
+    background: #1b1631; border: 1px solid #2f2554; border-radius: 999px;
+}
+
+/* etiqueta "Aguardando" sobre a faixa */
+#matches-content .mt-row .mt-rfoot { display: contents; }
+#matches-content .mt-row .mt-wait {
+    position: absolute; top: 1rem; right: 1rem; height: auto; padding: 0.42rem 0.8rem;
+    color: #ffe2a8; font-size: 0.8rem; font-weight: 700;
+    background: rgba(13, 11, 28, 0.74); border: 1px solid rgba(255, 213, 138, 0.45);
+}
+#matches-content .mt-row .mt-wait i { width: 0.5rem; height: 0.5rem; background: #ffd58a; }
+
+/* linha do tempo (criada pelo matches-v2.js) */
+#matches-content .mt-steps {
+    margin: 1.2rem 1.6rem 0; padding: 1.1rem 0.9rem 0.9rem;
+    background: #1b1631; border: 1px solid #2a2147; border-radius: 1.4rem;
+}
+#matches-content .mt-track { display: flex; align-items: flex-start; }
+#matches-content .mt-step { width: 5.8rem; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; text-align: center; }
+#matches-content .mt-dot {
+    display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; box-sizing: border-box;
+}
+#matches-content .mt-dot svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#matches-content .mt-step-label { font-size: 0.78rem; font-weight: 700; line-height: 1.3; }
+#matches-content .mt-step.done .mt-dot { color: #fff; background: linear-gradient(135deg, #ff5fa8, #8b5cf6); box-shadow: 0 8px 18px -8px rgba(139, 92, 246, 0.9); }
+#matches-content .mt-step.done .mt-step-label { color: #f4f2ff; }
+#matches-content .mt-step.now .mt-dot { background: rgba(255, 213, 138, 0.14); border: 2px solid #ffd58a; box-shadow: 0 0 0 5px rgba(255, 213, 138, 0.12); }
+#matches-content .mt-step.now .mt-dot i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #ffd58a; }
+#matches-content .mt-step.now .mt-step-label { color: #ffe2a8; }
+#matches-content .mt-step.next .mt-dot { color: #9d91bf; border: 2px dashed #4b3f7a; }
+#matches-content .mt-step.next .mt-step-label { color: #b3a8d1; }
+#matches-content .mt-line { flex: 1; height: 0; margin-top: 1.1rem; }
+#matches-content .mt-line-on { height: 3px; border-radius: 2px; background: linear-gradient(90deg, #b05ce0, #ffd58a); }
+#matches-content .mt-line-off { border-top: 3px dotted #3f3366; }
+#matches-content .mt-steps-note {
+    margin: 0.9rem 0 0; padding-top: 0.75rem; border-top: 1px solid #2a2147;
+    color: #b3a8d1; font-size: 0.8rem; line-height: 1.5; text-align: center;
+}
+
+/* botões */
+#matches-content .mt-actions { display: flex; align-items: center; gap: 0.7rem; padding: 1.1rem 1.6rem 1.5rem; }
+#matches-content .mt-view {
+    flex: 1; min-width: 0; height: 3.1rem; margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+    color: #fff; font: inherit; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+    background: linear-gradient(135deg, #ff5fa8, #8b5cf6); border: 0; border-radius: 1rem;
+    box-shadow: 0 14px 26px -14px rgba(255, 79, 163, 0.85); transition: filter 0.18s, transform 0.18s;
+}
+#matches-content .mt-view svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#matches-content .mt-view:hover { filter: brightness(1.08); transform: translateY(-1px); }
+#matches-content .mt-actions .mt-cancel {
+    height: 3.1rem; padding: 0 1.1rem; display: inline-flex; align-items: center; gap: 0.4rem;
+    color: #ffb3c8; font-size: 0.88rem; font-weight: 700; white-space: nowrap;
+    background: rgba(255, 79, 120, 0.07); border: 1px solid rgba(255, 79, 120, 0.4); border-radius: 1rem;
+}
+#matches-content .mt-actions .mt-cancel svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+#matches-content .mt-actions .mt-cancel:hover { color: #fff; background: rgba(255, 79, 120, 0.2); border-color: rgba(255, 79, 120, 0.6); }
+#matches-content .mt-view:focus-visible,
+#matches-content .mt-actions .mt-cancel:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 420px) {
+    #matches-content .mt-step { width: 4.8rem; }
+    #matches-content .mt-steps, #matches-content .mt-info, #matches-content .mt-actions { margin-left: 1.1rem; margin-right: 1.1rem; }
+    #matches-content .mt-info, #matches-content .mt-actions { padding-left: 0; padding-right: 0; }
+    #matches-content .mt-avatar { margin-left: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #matches-content .mt-view { transition: none; }
+}
