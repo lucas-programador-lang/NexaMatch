@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="matches-v2.css?v=20261220f">
     <link rel="stylesheet" href="nav-dock.css?v=20261220a">
     <link rel="stylesheet" href="menu-dw.css?v=20261220a">
+    <link rel="stylesheet" href="country-filter.css?v=20261220a">
     <link rel="icon" type="image/svg+xml" href="logo.svg?v=20261220a">
     <!-- Só entra quem estiver logado: o script.js confere o login no Firebase e, se
          não houver, manda para o login. Até lá a página fica escondida (se algo falhar,
@@ -121,6 +122,17 @@
                     <p>Deslize, curta e conheça gente nova.</p>
                 </div>
                 <div class="location-filters">
+                    <!-- Países com bandeira (o script.js monta a lista) -->
+                    <div class="cf" id="country-filter">
+                        <button type="button" class="cf-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Filtrar por país">
+                            <span class="cf-cur"></span>
+                            <svg class="cf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="cf-pop" hidden>
+                            <input type="search" class="cf-search" placeholder="Buscar país" aria-label="Buscar país" autocomplete="off">
+                            <ul class="cf-list" role="listbox" aria-label="Países"></ul>
+                        </div>
+                    </div>
                     <select id="state-filter" aria-label="Filtrar por estado" onchange="setStateFilter(this.value)">
                         <option value="all">Todo o Brasil</option>
                     </select>
@@ -197,5 +209,5 @@
     <script src="swipe.js?v=20261114a" defer></script>
     <script src="profile-link.js?v=20261219d" defer></script>
     <script src="profile-tabs.js?v=20261220b" defer></script>
-    <script type="module" src="script.js?v=20261220g"></script>
+    <script type="module" src="script.js?v=20261220h"></script>
 </html>
