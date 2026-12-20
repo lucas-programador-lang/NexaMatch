@@ -1710,11 +1710,13 @@ function updateNotificationsBadge() {
 }
 
 
+// Tempo do aviso: hoje fica relativo ("há 15 min", "há 2 h"); dias anteriores mostram a hora (ex.: 21:40)
 function formatNotificationTime(timestamp) {
-    const minutes = Math.floor((Date.now() - timestamp) / 60000);
+    if (!sameDay(timestamp, Date.now())) return formatTime(timestamp);
+    const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
     if (minutes < 1) return 'agora';
     if (minutes < 60) return `há ${minutes} min`;
-    return formatTime(timestamp);
+    return `há ${Math.floor(minutes / 60)} h`;
 }
 
 // Título do grupo: Hoje, Ontem ou a data (ex.: 10 de novembro)
@@ -1729,16 +1731,24 @@ function notificationDayLabel(timestamp) {
     return date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
 }
 
+// Aba escolhida na tela de avisos: all | new | match | like
+let notifFilter = 'all';
+
+function setNotificationFilter(filter) {
+    notifFilter = ['all', 'new', 'match', 'like'].includes(filter) ? filter : 'all';
+    renderNotifications();
+}
+
 function renderNotifications() {
     if (!notificationsContent) return;
 
     // some o aviso de "curtiu você" quando você já curtiu de volta
-    const items = currentNotifications()
+    const all = currentNotifications()
         .map(n => ({ n, profile: findProfile(n.profileId) }))
         .filter(({ n, profile }) => profile && !(n.type === 'like' && likedProfiles.has(n.profileId)))
         .sort((a, b) => b.n.time - a.n.time);
 
-    if (!items.length) {
+    if (!all.length) {
         notificationsContent.innerHTML = `
             <div class="empty-state">
                 <div class="empty-ico">${meIcon('bell')}</div>
@@ -1750,17 +1760,31 @@ function renderNotifications() {
         return;
     }
 
-    // resumo no topo
-    const matchCount = items.filter(({ n }) => n.type === 'match').length;
-    const likeCount = items.length - matchCount;
-    const newCount = items.filter(({ n }) => !n.read).length;
-    const plural = (total, one, many) => `${total} ${total === 1 ? one : many}`;
+    // contadores das abas
+    const counts = {
+        all: all.length,
+        new: all.filter(({ n }) => !n.read).length,
+        match: all.filter(({ n }) => n.type === 'match').length,
+        like: all.filter(({ n }) => n.type === 'like').length
+    };
 
-    const chips = [
-        newCount ? `<span class="nt-chip is-new">${plural(newCount, 'novo', 'novos')}</span>` : '',
-        matchCount ? `<span class="nt-chip">${plural(matchCount, 'match', 'matches')}</span>` : '',
-        likeCount ? `<span class="nt-chip">${plural(likeCount, 'curtida', 'curtidas')}</span>` : ''
-    ].join('');
+    const tabs = [
+        ['all', 'Todas'],
+        ['new', 'Novas'],
+        ['match', 'Matches'],
+        ['like', 'Curtidas']
+    ].map(([key, label]) => `
+        <button type="button" class="nt-tab ${notifFilter === key ? 'is-active' : ''}" role="tab"
+                aria-selected="${notifFilter === key}" onclick="setNotificationFilter('${key}')">
+            <span class="nt-tab-label">${label}</span><span class="nt-tab-count">${counts[key]}</span>
+        </button>
+    `).join('');
+
+    const items = all.filter(({ n }) => {
+        if (notifFilter === 'new') return !n.read;
+        if (notifFilter === 'match' || notifFilter === 'like') return n.type === notifFilter;
+        return true;
+    });
 
     // agrupa por dia (a lista já está do mais novo para o mais antigo)
     const groups = [];
@@ -1782,40 +1806,53 @@ function renderNotifications() {
         const action = isMatchNote
             ? `<button type="button" class="nt-btn nt-primary" onclick="goToMessages('${profile.id}')">Mensagem</button>`
             : `<button type="button" class="nt-btn nt-primary" onclick="handleLike('${profile.id}')">Curtir de volta</button>`;
+        const when = formatNotificationTime(n.time);
 
         return `
             <article class="nt-item ${isMatchNote ? 'is-match' : 'is-like'} ${n.read ? '' : 'is-unread'}">
+                <time class="nt-when">${when}</time>
                 <button type="button" class="nt-avatar" onclick="viewProfile('${profile.id}')" aria-label="Ver perfil de ${profile.name}">
                     <img src="${profile.photo}" alt="Foto de ${profile.name}" draggable="false">
                     <span class="nt-type">${heartIcon}</span>
                 </button>
-                <div class="nt-body">
-                    <div class="nt-top">
-                        <span class="nt-kind">${kind}</span>
-                        <span class="nt-time">${formatNotificationTime(n.time)}</span>
+                <div class="nt-card">
+                    <div class="nt-body">
+                        <div class="nt-top">
+                            <span class="nt-kind">${kind}</span>
+                            <span class="nt-time">${when}</span>
+                        </div>
+                        <p class="nt-title">${text}</p>
+                        <div class="nt-meta">
+                            ${profile.age ? `<span class="nt-age">${profile.age} anos</span>` : ''}
+                            <span class="nt-place">${placeHtml(profile)}</span>
+                        </div>
                     </div>
-                    <p class="nt-title">${text}</p>
-                    <div class="nt-meta">
-                        ${profile.age ? `<span class="nt-age">${profile.age} anos</span>` : ''}
-                        <span class="nt-place">${placeHtml(profile)}</span>
+                    <div class="nt-actions">
+                        <button type="button" class="nt-btn nt-ghost" onclick="viewProfile('${profile.id}')">Ver perfil</button>
+                        ${action}
                     </div>
-                </div>
-                <div class="nt-actions">
-                    <button type="button" class="nt-btn nt-ghost" onclick="viewProfile('${profile.id}')">Ver perfil</button>
-                    ${action}
                 </div>
             </article>
         `;
     };
 
+    const emptyTabText = {
+        new: 'Você está em dia: nenhum aviso novo.',
+        match: 'Nenhum match por aqui ainda.',
+        like: 'Nenhuma curtida pendente no momento.'
+    };
+
     notificationsContent.innerHTML = `
-        <div class="nt-summary">${chips}</div>
-        ${groups.map(group => `
-            <section class="nt-group">
-                <h3 class="nt-day">${group.label}</h3>
-                <div class="nt-list">${group.entries.map(renderItem).join('')}</div>
-            </section>
-        `).join('')}
+        <div class="nt-tabs" role="tablist" aria-label="Filtrar avisos">${tabs}</div>
+        <div class="nt-timeline">
+            ${!groups.length ? `<p class="nt-empty-tab">${emptyTabText[notifFilter] || 'Nenhum aviso.'}</p>` : ''}
+            ${groups.map(group => `
+                <section class="nt-group">
+                    <div class="nt-day-row"><h3 class="nt-day">${group.label}</h3></div>
+                    <div class="nt-list">${group.entries.map(renderItem).join('')}</div>
+                </section>
+            `).join('')}
+        </div>
     `;
 }
 
@@ -4553,7 +4590,7 @@ Object.assign(window, {
     fillLocation, verifyMyLocation, updateCountryFlag, setStateFilter, setCityFilter, clearLocationFilter, handleLike, handlePhotoUpload, handleExtraPhotos, removeExtraPhoto, openGallery, interestKey, logoutUser, openChat, quickInterest, removeInterest,
     removeLike, removeMyPhoto, renderMyAvatar, saveProfileForm, selectAllGenders, sendMessage,
     showToast, toggleDiscoverGender, toggleSound, updateMePreview, updateBioCount, viewProfile,
-    blockPerson, unblockPerson, profileKeyOf, resolveProfileKey, copyMyLink, updateUsernameHint
+    setNotificationFilter, blockPerson, unblockPerson, profileKeyOf, resolveProfileKey, copyMyLink, updateUsernameHint
 });
 
 const pendingDraft = readDraft();
