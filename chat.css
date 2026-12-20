@@ -329,3 +329,75 @@
     }
     #messages-content #chat-window .chat-header .chat-block-btn { width: 2.4rem; height: 2.4rem; }
 }
+
+
+/* ==========================================================
+   CABEÇALHO DA CONVERSA NO CELULAR — layout limpo em grade
+   [voltar] [foto] [nome / status / cidade] [bloquear]
+   Tudo alinhado à esquerda, uma linha por informação, sem cortes.
+   ========================================================== */
+@media (max-width: 600px) {
+    #messages-content #chat-window .chat-header {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 0.65rem;
+        padding: 0.75rem 0.8rem;
+        background: linear-gradient(100deg, rgba(139, 92, 246, 0.20) 0%, rgba(255, 95, 168, 0.07) 100%);
+    }
+
+    /* foto: um anel só, mais limpo */
+    #messages-content #chat-window .chat-header .chat-avatar { width: 2.9rem; height: 2.9rem; }
+    #messages-content #chat-window .chat-header .chat-avatar img {
+        box-shadow: 0 0 0 2px rgba(255, 95, 168, 0.7);
+    }
+    #messages-content #chat-window .chat-header .chat-avatar .presence-dot {
+        width: 0.8rem; height: 0.8rem; right: -2px; bottom: -2px; border: 2px solid #1a1440;
+    }
+
+    /* bloco de texto */
+    #messages-content #chat-window .chat-header-info {
+        display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+        gap: 0.12rem; min-width: 0; text-align: left;
+    }
+    #messages-content #chat-window .chat-name-row { display: block; text-align: left !important; }
+    #messages-content #chat-window .chat-name-row strong {
+        display: block; text-align: left !important;
+        font-size: 1.05rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset;
+    }
+
+    #messages-content #chat-window .chat-status {
+        display: flex; flex-direction: column; align-items: flex-start; flex-wrap: nowrap;
+        gap: 0.12rem; width: 100%; min-width: 0; overflow: hidden;
+    }
+
+    /* status: "online" em verde ou "visto hoje às 21:21" em cinza-lilás */
+    #messages-content #chat-window .cs-state {
+        display: block; flex: none; max-width: 100%; margin: 0;
+        font-size: 0.78rem; font-weight: 600; line-height: 1.25; letter-spacing: 0.005em;
+        color: #a9a4d0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #messages-content #chat-window .cs-state[hidden] { display: none !important; }
+    #messages-content #chat-window .cs-state::before { display: none !important; }
+    #messages-content #chat-window .cs-state.on,
+    #messages-content #chat-window .cs-state.typing { color: #5be6a8; }
+
+    /* cidade: bandeira + "Porto Velho, RO" + selo, sem "· Brasil" nem "·" solto */
+    #messages-content #chat-window #chat-sub { display: flex; align-items: center; max-width: 100%; min-width: 0; overflow: hidden; }
+    #messages-content #chat-window #chat-sub::before,
+    #messages-content #chat-window #chat-sub .cs-city::before,
+    #messages-content #chat-window .cs-state:not([hidden]) + #chat-sub::before,
+    #messages-content #chat-window .cs-state:not([hidden]) + #chat-sub .cs-city::before { content: none !important; display: none !important; }
+    #messages-content #chat-window .cs-city {
+        display: flex; align-items: center; gap: 0.35rem; max-width: 100%; min-width: 0;
+        font-size: 0.78rem; font-weight: 500; line-height: 1.25; color: #c4c0e6;
+    }
+    #messages-content #chat-window .cs-city .place-country { display: none; }
+    #messages-content #chat-window .cs-city .loc-verified { flex: none; margin: 0; }
+    #messages-content #chat-window .cs-city .loc-verified svg { width: 0.95rem; height: 0.95rem; }
+
+    /* botões laterais do mesmo tamanho */
+    #messages-content #chat-window .chat-header .chat-back,
+    #messages-content #chat-window .chat-header .chat-block-btn { width: 2.5rem; height: 2.5rem; }
+}
