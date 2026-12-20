@@ -1,0 +1,112 @@
+/* ==========================================================
+   Menu principal: "Dock com indicador" (opção B)
+   Barra escura sólida, aba ativa com fundo mais claro, linha de degradê
+   no topo e ícone lilás. Vale para computador (topo) e celular (embaixo).
+   Só visual: a troca de abas e o indicador que desliza (nav.js) continuam iguais.
+   Carregado por ÚLTIMO no index.html.
+   ========================================================== */
+
+/* ----- barra ----- */
+body header nav,
+body header nav.nx-ready {
+    --nx-pad: 0.35rem;
+    background: #0f0f18;
+    border: 1px solid #1f1f2e;
+    border-radius: 1.3rem;
+    box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* ----- abas ----- */
+body header nav a {
+    color: #a4a4bc;
+    font-weight: 600;
+    border-radius: 0.95rem;
+}
+body header nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.045); }
+body header nav a:focus-visible { outline: 2px solid #b7abff; outline-offset: 2px; }
+
+body header nav a.active,
+body header nav a.active:hover,
+body header nav.nx-ready a.active,
+body header nav.nx-ready a.active:hover {
+    color: #fff;
+    font-weight: 700;
+    background: transparent;
+}
+body header nav:not(.nx-ready) a.active { background: #171726; }
+
+/* ícone: cinza na aba comum, lilás na ativa */
+body header nav a.active::before,
+body header nav a.active:hover::before,
+body header nav a.active:nth-child(n)::before { background: #b7abff; }
+
+/* ----- indicador que desliza: fundo claro + linha de degradê no topo ----- */
+body header nav .nx-ind {
+    background: #171726;
+    border-radius: 0.95rem;
+    box-shadow: inset 0 0 0 1px #26263a;
+}
+body header nav .nx-ind::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 50%;
+    width: 1.8rem;
+    height: 3px;
+    margin-left: -0.9rem;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(135deg, #ff4d94, #7c5cff);
+    box-shadow: none;
+    animation: none !important;
+}
+body header nav .nx-ind::after { display: none; }
+
+/* ----- contador (Matches, Mensagens, Avisos) ----- */
+body header nav a .nav-badge,
+body header nav a.active .nav-badge {
+    background: #ff4d94;
+    color: #fff;
+    box-shadow: 0 0 0 2px #0f0f18;
+}
+
+/* ----- computador: abas em linha (ícone + nome) ----- */
+@media (min-width: 861px) {
+    body header nav a { border-radius: 0.95rem; }
+}
+
+/* ----- celular: dock embaixo, ícone em cima e nome embaixo ----- */
+@media (max-width: 860px) {
+    body header nav,
+    body header nav.nx-ready {
+        --nx-pad: 0.35rem;
+        width: min(calc(100% - 1.4rem), 30rem);
+        padding: var(--nx-pad);
+        border-radius: 1.5rem;
+        background: #0f0f18;
+    }
+
+    body header nav a {
+        min-height: 3.6rem;
+        gap: 0.3rem;
+        padding: 0.65rem 0.1rem 0.5rem;
+        font-size: 0.7rem;
+        line-height: 1.15;
+        border-radius: 1.05rem;
+    }
+    body header nav a::before { width: 1.45rem; height: 1.45rem; }
+
+    body header nav .nx-ind { border-radius: 1.05rem; }
+
+    /* contador no canto do ícone */
+    body header nav a .nav-badge,
+    body header nav a.active .nav-badge {
+        top: 0.45rem;
+        left: calc(50% + 0.45rem);
+    }
+}
+
+@media (max-width: 360px) {
+    body header nav a { font-size: 0.66rem; }
+}
