@@ -523,3 +523,34 @@
 @media (max-width: 380px) {
     #messages-content #chat-window .cs-city .place-country { display: none; }
 }
+
+
+/* ==========================================================
+   CABEÇALHO — v5 (conferido em renderização real a 412px)
+   • selo colado no texto da cidade (antes ficava lá na ponta direita)
+   • cidade na cor certa (uma regra antiga pintava todo <span> de cinza)
+   • sem "Br…" cortado: "· Brasil" só aparece quando cabe inteiro
+   ========================================================== */
+#messages-content #chat-window .cs-city { color: #e4e0fa; }
+#messages-content #chat-window .cs-city .place-text {
+    flex: 0 1 auto; color: inherit; font-size: inherit;
+}
+#messages-content #chat-window .cs-city .place-country { color: #a9a4d0; font-size: inherit; display: inline; }
+
+@media (max-width: 600px) {
+    #messages-content #chat-window .cs-city .place-text { flex: 0 1 auto; }
+}
+@media (max-width: 480px) {
+    #messages-content #chat-window .cs-city .place-country { display: none; }
+}
+
+
+/* v5b: nome sempre à esquerda (a caixa do nome encolhia e ficava centralizada)
+   e selo sem "quadrado" em volta (o brilho era cortado pela borda do SVG) */
+#messages-content #chat-window .chat-header-info { align-items: stretch !important; }
+#messages-content #chat-window .chat-name-row { align-self: stretch !important; width: 100%; text-align: left !important; }
+#messages-content #chat-window .chat-name-row strong { width: 100%; text-align: left !important; }
+#messages-content #chat-window .chat-header-info .cs-city .loc-verified,
+#messages-content #chat-window .chat-header-info .cs-city .loc-verified svg { overflow: visible; }
+#messages-content #chat-window .chat-header-info .cs-city .loc-verified svg { filter: none; }
+#messages-content #chat-window .chat-header-info .cs-city .loc-verified .seal { fill: rgba(45, 212, 191, 0.26); }
