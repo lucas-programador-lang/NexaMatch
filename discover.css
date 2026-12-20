@@ -1,20 +1,22 @@
 /* ==========================================================
-   Descobrir: um card por vez, no mesmo estilo da página de perfil
-   Foto grande com nome, cidade e bio em cima; botões redondos na borda do card.
+   Descobrir: um cartão por vez
+   Cartão grande com foto, nome, cidade e interesses sobre a foto.
+   Botões redondos (Passar · Curtir · Mensagem) logo abaixo do cartão.
    Carregado por último de propósito: vale sobre as regras antigas.
+   Desktop: cartão de ~26rem centralizado · Celular: cartão na largura toda
    ========================================================== */
 
-/* filtro de gênero centralizado em cima do card */
-main #discover-filter { margin: 0 auto 1.4rem; }
+/* filtro de gênero centralizado em cima do cartão */
+main #discover-filter { margin: 0 auto 1.6rem; }
 
-.swipe-wrap { max-width: 30rem; }
+.swipe-wrap { max-width: 26.5rem; }
 
-/* ----- o card ----- */
+/* ----- o cartão ----- */
 #profiles-grid > .card.dc {
-    padding: 0; overflow: hidden; border-radius: 1.75rem;
-    aspect-ratio: 4 / 5; min-height: 24rem; max-height: calc(100dvh - 18rem);
-    background: #1b1638; border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.9);
+    padding: 0; overflow: hidden; border-radius: 2rem;
+    aspect-ratio: 3 / 4; min-height: 24rem; max-height: calc(100dvh - 20rem);
+    background: #1b1638; border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 50px 80px -44px rgba(0, 0, 0, 0.95), 0 0 70px -26px rgba(139, 92, 246, 0.6);
     -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 #profiles-grid > .card.dc::before,
@@ -27,90 +29,128 @@ main #discover-filter { margin: 0 auto 1.4rem; }
     object-fit: cover; object-position: 50% 28%; display: block;
     border: 0; border-radius: 0; box-shadow: none; filter: none; transform: none; animation: none;
 }
+/* degradê escuro embaixo: segura o texto até em foto clara (logo, fundo branco) */
 #profiles-grid .dc-photo::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to top, rgba(10, 8, 26, 0.94) 0%, rgba(10, 8, 26, 0.6) 30%, rgba(10, 8, 26, 0) 58%);
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+        linear-gradient(to top, rgba(9, 7, 22, 0.97) 0%, rgba(9, 7, 22, 0.78) 26%, rgba(9, 7, 22, 0) 58%),
+        linear-gradient(to bottom, rgba(9, 7, 22, 0.4) 0%, rgba(9, 7, 22, 0) 16%);
 }
 
-/* nome, cidade e bio sobre a foto */
-#profiles-grid .dc-over { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.2rem 1.3rem 3.9rem; }
+/* nome, cidade e interesses sobre a foto */
+#profiles-grid .dc-over { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.2rem 1.4rem 1.4rem; }
 #profiles-grid .dc-name {
-    margin: 0; color: #fff; font-family: var(--font-display, inherit); font-weight: 700;
-    font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.1; letter-spacing: -0.02em;
+    margin: 0; color: #fff; font-family: var(--font-display, inherit); font-weight: 800;
+    font-size: clamp(1.7rem, 5vw, 2.15rem); line-height: 1.08; letter-spacing: -0.03em;
     overflow-wrap: anywhere; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
 }
 #profiles-grid .dc-age { font-weight: 500; opacity: 0.92; }
 #profiles-grid .dc-place {
-    --flag-w: 1.1rem; display: flex; align-items: center; min-width: 0; margin-top: 0.5rem;
-    color: #fff; font-size: 0.95rem; font-weight: 500; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    --flag-w: 1.1rem; display: flex; align-items: center; min-width: 0; margin-top: 0.55rem;
+    color: #ece9fb; font-size: 0.95rem; font-weight: 500; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
 #profiles-grid .dc-place .place-text { min-width: 0; }
-#profiles-grid .dc-bio {
-    margin: 0.55rem 0 0; color: rgba(240, 238, 255, 0.86); font-size: 0.92rem; line-height: 1.45;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
-}
 #profiles-grid .dc-place .loc-verified { margin-left: 0.4rem; }
 #profiles-grid .dc-place svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 #profiles-grid .dc-place .loc-verified .seal { fill: rgba(45, 212, 191, 0.16); }
 
-/* "Ver perfil" e "Match": etiquetas de vidro no topo */
-#profiles-grid .card.dc .btn-view {
-    position: absolute; top: 0.9rem; right: 0.9rem; z-index: 4;
-    display: inline-flex; align-items: center; justify-content: center;
-    width: auto; flex: none; height: 2.3rem; min-height: 0; padding: 0 0.95rem; margin: 0;
-    color: #fff; font: inherit; font-size: 0.82rem; font-weight: 600;
-    background: rgba(12, 10, 30, 0.5); border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px;
-    box-shadow: none; cursor: pointer; transform: none;
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+/* interesses (até 3 + "+N") */
+#profiles-grid .dc-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+#profiles-grid .dc-chip {
+    display: inline-flex; align-items: center; height: 1.95rem; padding: 0 0.85rem;
+    color: #fff; font-size: 0.78rem; font-weight: 600; white-space: nowrap; max-width: 100%;
+    overflow: hidden; text-overflow: ellipsis;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-#profiles-grid .card.dc .btn-view:hover { background: rgba(12, 10, 30, 0.75); transform: none; }
-#profiles-grid .dc-match {
-    position: absolute; top: 0.9rem; left: 0.9rem; z-index: 4;
-    display: inline-flex; align-items: center; height: 2.3rem; padding: 0 0.9rem;
-    color: #ffd0e6; font-size: 0.8rem; font-weight: 700;
-    background: rgba(255, 79, 163, 0.3); border: 1px solid rgba(255, 79, 163, 0.6); border-radius: 999px;
+#profiles-grid .dc-chip.more { color: #ffc2e0; background: rgba(255, 79, 163, 0.22); border-color: rgba(255, 120, 190, 0.5); }
+/* sem interesses: mostra a bio, em até 2 linhas */
+#profiles-grid .dc-bio {
+    margin: 0.7rem 0 0; color: rgba(240, 238, 255, 0.88); font-size: 0.92rem; line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
 
-/* ----- botões redondos na borda do card ----- */
+/* "Ver perfil" e "Match": etiquetas de vidro no topo */
+#profiles-grid .card.dc .btn-view {
+    position: absolute; top: 0.95rem; right: 0.95rem; z-index: 4;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: auto; flex: none; height: 2.3rem; min-height: 0; padding: 0 1rem; margin: 0;
+    color: #fff; font: inherit; font-size: 0.82rem; font-weight: 700;
+    background: rgba(14, 11, 34, 0.55); border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px;
+    box-shadow: none; cursor: pointer; transform: none;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+#profiles-grid .card.dc .btn-view:hover { background: rgba(14, 11, 34, 0.8); transform: none; }
+#profiles-grid .dc-match {
+    position: absolute; top: 0.95rem; left: 0.95rem; z-index: 4;
+    display: inline-flex; align-items: center; height: 2.3rem; padding: 0 1rem;
+    color: #ffd0e6; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em;
+    background: rgba(255, 79, 163, 0.3); border: 1px solid rgba(255, 79, 163, 0.6); border-radius: 999px;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+
+/* ----- botões redondos, logo abaixo do cartão (estilo A) ----- */
 .swipe-wrap .swipe-bar {
-    position: relative; z-index: 6; width: fit-content; gap: 1.4rem;
-    margin: -2.4rem auto 0; padding: 0;
+    position: relative; z-index: 6; width: fit-content; gap: 1.35rem;
+    margin: 1.5rem auto 0; padding: 0;
     background: none; border: 0; box-shadow: none;
     -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .swipe-wrap .swipe-bar .swipe-act {
-    display: grid; place-items: center; width: 3.5rem; height: 3.5rem; padding: 0;
-    background: #171236; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%;
-    box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.9); animation: none;
+    display: grid; place-items: center; width: 4rem; height: 4rem; padding: 0;
+    background: rgba(14, 11, 34, 0.55); border: 2px solid; border-radius: 50%;
+    box-shadow: none; animation: none; cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s, filter 0.18s;
 }
-.swipe-wrap .swipe-bar .swipe-act:hover:not(:disabled) { background: #211a48; transform: translateY(-3px); filter: none; box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.9); }
-.swipe-wrap .swipe-bar .swipe-act.pass svg { stroke: #ff9db8; width: 1.4rem; height: 1.4rem; }
-.swipe-wrap .swipe-bar .swipe-act.chat svg { fill: #d9d3ff; stroke: #d9d3ff; width: 1.5rem; height: 1.5rem; }
-.swipe-wrap .swipe-bar .swipe-act.chat svg circle { fill: #171236; stroke: none; }
-.swipe-wrap .swipe-bar .swipe-act.like {
-    width: 4.4rem; height: 4.4rem; border-color: transparent;
-    background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%);
-    box-shadow: 0 18px 34px -14px rgba(255, 79, 163, 0.9);
-}
-.swipe-wrap .swipe-bar .swipe-act.like:hover:not(:disabled) { filter: brightness(1.1); box-shadow: 0 18px 34px -14px rgba(255, 79, 163, 0.9); }
-.swipe-wrap .swipe-bar .swipe-act.like svg { fill: #fff; stroke: #fff; width: 1.9rem; height: 1.9rem; }
+.swipe-wrap .swipe-bar .swipe-act:hover:not(:disabled) { transform: translateY(-3px) scale(1.04); filter: none; }
+.swipe-wrap .swipe-bar .swipe-act:active:not(:disabled) { transform: scale(0.95); }
+.swipe-wrap .swipe-bar .swipe-act:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* contador e dica: discretos */
+/* ordem visual: Passar · Curtir · Mensagem (o coração fica no meio) */
+.swipe-wrap .swipe-bar .swipe-act.pass { order: 1; }
+.swipe-wrap .swipe-bar .swipe-act.like { order: 2; }
+.swipe-wrap .swipe-bar .swipe-act.chat { order: 3; }
+
+/* Passar: anel rosa-vermelho com X */
+.swipe-wrap .swipe-bar .swipe-act.pass { color: #ff5f86; border-color: #ff5f86; }
+.swipe-wrap .swipe-bar .swipe-act.pass:hover:not(:disabled) { background: rgba(255, 95, 134, 0.14); box-shadow: 0 14px 26px -14px rgba(255, 95, 134, 0.9); }
+.swipe-wrap .swipe-bar .swipe-act.pass svg { stroke: currentColor; fill: none; stroke-width: 2.4; width: 1.6rem; height: 1.6rem; }
+
+/* Mensagem: anel azul-claro com balão */
+.swipe-wrap .swipe-bar .swipe-act.chat { color: #46c6ff; border-color: #46c6ff; }
+.swipe-wrap .swipe-bar .swipe-act.chat:hover:not(:disabled) { background: rgba(70, 198, 255, 0.14); box-shadow: 0 14px 26px -14px rgba(70, 198, 255, 0.9); }
+.swipe-wrap .swipe-bar .swipe-act.chat svg { fill: none; stroke: currentColor; stroke-width: 2; width: 1.6rem; height: 1.6rem; }
+.swipe-wrap .swipe-bar .swipe-act.chat svg circle { fill: currentColor; stroke: none; }
+
+/* Curtir: maior, degradê quente com coração branco */
+.swipe-wrap .swipe-bar .swipe-act.like {
+    width: 5.25rem; height: 5.25rem; border-color: transparent; color: #fff;
+    background: linear-gradient(135deg, #ff4f8b 0%, #ff7a59 100%);
+    box-shadow: 0 20px 32px -12px rgba(255, 79, 139, 0.85);
+}
+.swipe-wrap .swipe-bar .swipe-act.like:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 24px 38px -12px rgba(255, 79, 139, 0.95); }
+.swipe-wrap .swipe-bar .swipe-act.like svg { fill: #fff; stroke: #fff; stroke-width: 1.4; width: 2.3rem; height: 2.3rem; }
+.swipe-wrap .swipe-bar .swipe-act:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* contador discreto; a dica de arrastar sai (os botões já dizem tudo) */
 .swipe-wrap .swipe-count {
-    margin: 1.1rem auto 0; padding: 0; background: none; border: 0;
+    margin: 1.2rem auto 0; padding: 0; background: none; border: 0;
     color: #8f8ab5; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; opacity: 1;
 }
-.swipe-wrap .swipe-hint { width: min(280px, 85%); margin-top: 0.6rem; font-size: 0.68rem; color: #8f8ab5; }
-.swipe-wrap .swipe-hint .h-pass,
-.swipe-wrap .swipe-hint .h-like { color: #8f8ab5; animation: none; }
-.swipe-wrap .swipe-hint i { background: rgba(255, 255, 255, 0.12); opacity: 1; }
+.swipe-wrap .swipe-hint { display: none; }
 
+/* ----- celular ----- */
 @media (max-width: 560px) {
     .swipe-wrap { max-width: none; }
-    #profiles-grid > .card.dc { border-radius: 1.5rem; max-height: calc(100dvh - 19rem); }
-    .swipe-wrap .swipe-bar { gap: 1.1rem; }
+    #profiles-grid > .card.dc { border-radius: 1.7rem; max-height: calc(100dvh - 21rem); }
+    #profiles-grid .dc-over { padding: 1rem 1.15rem 1.15rem; }
+    .swipe-wrap .swipe-bar { gap: 1.1rem; margin-top: 1.2rem; }
+    .swipe-wrap .swipe-bar .swipe-act { width: 3.6rem; height: 3.6rem; }
+    .swipe-wrap .swipe-bar .swipe-act.like { width: 4.9rem; height: 4.9rem; }
+    .swipe-wrap .swipe-bar .swipe-act.like svg { width: 2.1rem; height: 2.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .swipe-wrap .swipe-bar .swipe-act { transition: none; }
+    .swipe-wrap .swipe-bar .swipe-act:hover:not(:disabled) { transform: none; }
 }
