@@ -2163,8 +2163,8 @@ function renderChatWindow() {
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
                 </button>
                 <div class="chat-menu" role="menu" hidden>
-                    ${blockedMe.has(profile.id) ? '' : `<button type="button" role="menuitem" onclick="closeChatMenu(); viewProfile('${profile.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Ver perfil</button>`}
-                    ${isBlocked(profile.id) ? '' : `<button type="button" role="menuitem" class="danger" onclick="closeChatMenu(); blockPerson('${profile.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Bloquear</button>`}
+                    ${blockedMe.has(profile.id) ? '' : `<button type="button" role="menuitem" onclick="closeChatMenu(); viewProfile('${profile.id}')"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="mi-text"><b>Ver perfil</b><small>Fotos e informações</small></span></button>`}
+                    ${isBlocked(profile.id) ? '' : `<button type="button" role="menuitem" class="danger" onclick="closeChatMenu(); blockPerson('${profile.id}')"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><span class="mi-text"><b>Bloquear</b><small>Ninguém é avisado</small></span></button>`}
                 </div>
             </div>`}
         </div>
