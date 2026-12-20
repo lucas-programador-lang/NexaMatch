@@ -401,3 +401,73 @@
     #messages-content #chat-window .chat-header .chat-back,
     #messages-content #chat-window .chat-header .chat-block-btn { width: 2.5rem; height: 2.5rem; }
 }
+
+
+/* ==========================================================
+   CABEÇALHO — v3
+   • online = só a bolinha verde na foto (sem texto)
+   • nome grande ocupa até 2 linhas
+   • "Ver perfil" e "Bloquear" ficam num menu ⋮ no celular
+   ========================================================== */
+
+/* bolinha de presença maior, com brilho quando online */
+#messages-content #chat-window .chat-header .chat-avatar .presence-dot {
+    width: 0.95rem; height: 0.95rem; right: -2px; bottom: -2px;
+    border: 2.5px solid #1a1440; background: #7d86ad;
+}
+#messages-content #chat-window .chat-header .chat-avatar .presence-dot.on {
+    background: #2ee68c;
+    box-shadow: 0 0 0 3px rgba(46, 230, 140, 0.22), 0 0 12px rgba(46, 230, 140, 0.85);
+}
+
+/* menu ⋮: no computador continua o botão "Ver perfil" + bloquear */
+#messages-content #chat-window .chat-menu-wrap { display: none; position: relative; }
+
+@media (max-width: 600px) {
+    /* nome inteiro: até 2 linhas, letra um pouco menor se for comprido */
+    #messages-content #chat-window .chat-name-row strong {
+        display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+        white-space: normal; overflow: hidden; text-overflow: ellipsis;
+        font-size: 1.05rem; line-height: 1.2; overflow-wrap: anywhere;
+    }
+
+    /* sai o botão solto de bloquear e o "Ver perfil": vão para o menu ⋮ */
+    #messages-content #chat-window .chat-header .chat-block-btn,
+    #messages-content #chat-window .chat-header .btn-view { display: none !important; }
+    #messages-content #chat-window .chat-menu-wrap { display: block; }
+
+    #messages-content #chat-window .chat-menu-btn {
+        display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
+        color: #e8e3ff; cursor: pointer;
+        background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%;
+        transition: background 0.18s, transform 0.18s;
+    }
+    #messages-content #chat-window .chat-menu-btn svg { width: 1.2rem; height: 1.2rem; }
+    #messages-content #chat-window .chat-menu-btn:active,
+    #messages-content #chat-window .chat-menu-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.18); transform: scale(0.95); }
+
+    #messages-content #chat-window .chat-menu {
+        position: absolute; right: 0; top: calc(100% + 0.55rem); z-index: 40;
+        display: flex; flex-direction: column; gap: 0.15rem;
+        min-width: 11.5rem; padding: 0.35rem;
+        background: linear-gradient(180deg, #2a2158 0%, #1d1744 100%);
+        border: 1px solid rgba(167, 139, 250, 0.3); border-radius: 1.05rem;
+        box-shadow: 0 22px 40px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.25);
+        transform-origin: top right; animation: chatMenuIn 0.16s ease-out;
+    }
+    #messages-content #chat-window .chat-menu[hidden] { display: none !important; }
+    #messages-content #chat-window .chat-menu button {
+        display: flex; align-items: center; gap: 0.7rem; width: 100%; margin: 0; padding: 0.75rem 0.85rem;
+        color: #f1eeff; font: inherit; font-size: 0.93rem; font-weight: 600; text-align: left;
+        background: none; border: 0; border-radius: 0.75rem; cursor: pointer;
+    }
+    #messages-content #chat-window .chat-menu button svg { flex: none; width: 1.15rem; height: 1.15rem; }
+    #messages-content #chat-window .chat-menu button:active { background: rgba(255, 255, 255, 0.1); }
+    #messages-content #chat-window .chat-menu button.danger { color: #ff8fae; }
+    #messages-content #chat-window .chat-menu button.danger:active { background: rgba(255, 79, 120, 0.18); }
+    #messages-content #chat-window .chat-menu button + button { border-top: 1px solid rgba(255, 255, 255, 0.07); border-radius: 0.75rem; }
+}
+@keyframes chatMenuIn {
+    from { opacity: 0; transform: scale(0.92) translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+}
