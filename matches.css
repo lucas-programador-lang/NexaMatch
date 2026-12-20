@@ -64,12 +64,16 @@
 }
 #matches-content .mt-tag {
     position: absolute; top: 0.8rem; left: 0.8rem; z-index: 3;
-    display: inline-flex; align-items: center; gap: 0.35rem; height: 1.9rem; padding: 0 0.8rem;
-    color: #ffd0e6; font-size: 0.78rem; font-weight: 700;
-    background: rgba(255, 79, 163, 0.3); border: 1px solid rgba(255, 79, 163, 0.6); border-radius: 999px;
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    display: inline-flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 1rem 0 0.4rem;
+    color: #8f1355; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.03em;
+    background: #fff; border: 0; border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(8, 3, 24, 0.45);
 }
-#matches-content .mt-tag svg { width: 0.85rem; height: 0.85rem; fill: currentColor; stroke: none; }
+#matches-content .mt-tag-ico {
+    display: grid; place-items: center; width: 1.5rem; height: 1.5rem; flex: none;
+    color: #fff; background: linear-gradient(135deg, #ff5fa2 0%, #c81e6b 100%); border-radius: 50%;
+}
+#matches-content .mt-tag svg { width: 0.9rem; height: 0.9rem; fill: currentColor; stroke: none; }
 #matches-content .mt-over { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1rem 1.1rem; }
 #matches-content .mt-name {
     margin: 0; color: #fff; font-family: var(--font-display, inherit); font-weight: 700;
@@ -95,22 +99,26 @@
 #matches-content .mt-foot { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; }
 #matches-content .mt-msg {
     flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    min-width: 0; height: 2.9rem; padding: 0 1rem; margin: 0;
-    color: #fff; font: inherit; font-size: 0.92rem; font-weight: 600;
-    background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%); border: 0; border-radius: 1rem; cursor: pointer;
+    min-width: 0; height: 3rem; padding: 0 1rem; margin: 0;
+    color: #fff; font: inherit; font-size: 0.95rem; font-weight: 700;
+    background: linear-gradient(135deg, #d6246e 0%, #7c3aed 100%); border: 0; border-radius: 1rem; cursor: pointer;
     box-shadow: 0 14px 28px -16px rgba(255, 79, 163, 0.9); transition: filter 0.18s, transform 0.18s;
 }
-#matches-content .mt-msg svg { width: 1.1rem; height: 1.1rem; flex: none; }
+#matches-content .mt-msg svg { width: 1.15rem; height: 1.15rem; flex: none; fill: currentColor; stroke-width: 1; }
 #matches-content .mt-msg:hover { filter: brightness(1.1); transform: translateY(-2px); }
 #matches-content .mt-ico {
-    flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; margin: 0;
-    color: #f4f2ff; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 1rem; cursor: pointer; transition: background 0.18s, transform 0.18s, color 0.18s, border-color 0.18s;
+    flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; margin: 0;
+    color: #4c1d95; background: #f3ecff; border: 0;
+    border-radius: 1rem; cursor: pointer; transition: filter 0.18s, transform 0.18s, background 0.18s;
 }
-#matches-content .mt-ico svg { width: 1.2rem; height: 1.2rem; }
-#matches-content .mt-ico:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
-#matches-content .mt-danger { color: #ff9db8; }
-#matches-content .mt-danger:hover { color: #fff; background: rgba(255, 79, 120, 0.22); border-color: rgba(255, 79, 120, 0.6); }
+#matches-content .mt-ico svg { width: 1.3rem; height: 1.3rem; fill: currentColor; stroke: none; }
+#matches-content .mt-ico:hover { filter: brightness(1.06); transform: translateY(-2px); }
+/* Desfazer match: botão rosa; a rachadura usa a própria cor do botão, então "corta" o coração */
+#matches-content .mt-danger { --mt-dbg: #d62f5b; color: #fff; background: var(--mt-dbg); }
+#matches-content .mt-danger:hover { --mt-dbg: #e8416f; filter: none; }
+#matches-content .mt-danger .mt-crack { fill: none; stroke: var(--mt-dbg); stroke-width: 2.8; stroke-linecap: butt; stroke-linejoin: round; }
+#matches-content .mt-msg:focus-visible,
+#matches-content .mt-ico:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* ----- aguardando resposta (coluna lateral) ----- */
 #matches-content .mt-list { display: flex; flex-direction: column; gap: 0.8rem; }
@@ -160,8 +168,9 @@
     #matches-content .mt-place { font-size: 0.8rem; }
     #matches-content .mt-foot { padding: 0.6rem; gap: 0.4rem; }
     #matches-content .mt-msg span { display: none; }
-    #matches-content .mt-msg, #matches-content .mt-ico { height: 2.7rem; }
-    #matches-content .mt-ico { width: 2.7rem; }
+    #matches-content .mt-msg, #matches-content .mt-ico { height: 2.75rem; }
+    #matches-content .mt-ico { width: 2.75rem; }
+    #matches-content .mt-tag { top: 0.65rem; left: 0.65rem; }
 }
 @media (max-width: 380px) {
     #matches-content .mt-grid { grid-template-columns: minmax(0, 1fr); }
