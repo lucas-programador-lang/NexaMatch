@@ -1162,6 +1162,12 @@ function renderProfiles() {
         const card = document.createElement('div');
         card.className = 'card dc';
         const hasBio = profile.bio && profile.bio !== 'Ainda sem bio.';
+        // até 3 interesses em chips, e "+N" quando houver mais (os textos já vêm escapados)
+        const shownInterests = profile.interests.slice(0, 3);
+        const extraInterests = profile.interests.length - shownInterests.length;
+        const interestChips = shownInterests.length
+            ? `<div class="dc-chips">${shownInterests.map(item => `<span class="dc-chip">${item}</span>`).join('')}${extraInterests > 0 ? `<span class="dc-chip more">+${extraInterests}</span>` : ''}</div>`
+            : '';
 
         // O swipe.js lê o id pelo botão .btn-view e a curtida pelo .btn-like.liked: mantenha os dois.
         card.innerHTML = `
@@ -1170,7 +1176,7 @@ function renderProfiles() {
                 <div class="dc-over">
                     <h2 class="dc-name">${profile.name}${profile.age ? `<span class="dc-age">, ${profile.age}</span>` : ''}</h2>
                     <div class="dc-place">${placeHtml(profile)}</div>
-                    ${hasBio ? `<p class="dc-bio">${profile.bio}</p>` : ''}
+                    ${interestChips || (hasBio ? `<p class="dc-bio">${profile.bio}</p>` : '')}
                 </div>
             </div>
             ${isMatch(profile.id) ? '<div class="dc-match">Match</div>' : ''}
