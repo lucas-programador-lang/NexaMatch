@@ -1205,8 +1205,8 @@ function renderMatches() {
     const mi = {
         heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
         chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
-        user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
-        broken: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path d="m12 5.7-2 4 3 2-2 4"/></svg>'
+        user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5c0-4.2 3.7-7 8.2-7s8.2 2.8 8.2 7z"/></svg>',
+        broken: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path class="mt-crack" d="M12.6 2 10.4 8.5 13.8 12.2 11.2 16.8 12.4 23"/></svg>'
     };
     // Matches
     let main = `<section class="mt-section">
@@ -1217,7 +1217,7 @@ function renderMatches() {
             <article class="mt-card">
                 <div class="mt-photo" onclick="viewProfile('${profile.id}')">
                     ${fitImg(profile.photo, `Foto de ${profile.name}`, 'loading="lazy" draggable="false"')}
-                    <span class="mt-tag">${mi.heart}Match</span>
+                    <span class="mt-tag"><span class="mt-tag-ico">${mi.heart}</span>Match</span>
                     <div class="mt-over">
                         <h3 class="mt-name">${profile.name}${profile.age ? `<span class="mt-age">, ${profile.age}</span>` : ''}</h3>
                         <div class="mt-place">${placeHtml(profile)}</div>
