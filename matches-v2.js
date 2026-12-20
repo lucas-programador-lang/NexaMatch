@@ -15,6 +15,7 @@
     var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>';
     var USER  = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
     var SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg>';
+    var CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
     var CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
     function firstName(row) {
@@ -117,7 +118,7 @@
         var since = Number(card.getAttribute('data-since')) || 0;
         var foot = card.querySelector('.mt-foot');
         if (since && foot) {
-            var row = el('div', 'mt-since', HEART);
+            var row = el('div', 'mt-since', CLOCK);
             row.appendChild(el('span')).textContent = sinceText(since);
             card.insertBefore(row, foot);
         }
