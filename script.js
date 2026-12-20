@@ -2764,13 +2764,28 @@ function meIcon(name) {
 
 const INTEREST_SUGGESTIONS = ['Música', 'Viagens', 'Filmes', 'Games', 'Academia', 'Pets', 'Culinária', 'Livros', 'Séries', 'Fotografia', 'Dança', 'Café', 'Esportes', 'Tecnologia', 'Natureza', 'Arte'];
 
-const INTEREST_EMOJI = {
-    'música': '🎵', 'viagens': '✈️', 'filmes': '🎬', 'games': '🎮', 'academia': '💪', 'pets': '🐾',
-    'culinária': '🍳', 'livros': '📚', 'séries': '📺', 'fotografia': '📷', 'dança': '💃', 'café': '☕',
-    'esportes': '⚽', 'tecnologia': '💻', 'natureza': '🌿', 'arte': '🎨'
+const INTEREST_ICONS = {
+    'música': '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    'viagens': '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+    'filmes': '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 8l2.5-5M9 8l2.5-5M15 8l2.5-5M21 8V3"/>',
+    'games': '<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="14" r=".9"/>',
+    'academia': '<path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/>',
+    'pets': '<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c-3 0-5.5 3-5.5 5.5 0 1.6 1.4 2.5 3 2.5 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.6 0 3-.9 3-2.5C17.5 15 15 12 12 12z"/>',
+    'culinária': '<path d="M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 5-3.5 8H17"/>',
+    'livros': '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16v-4M8 7h8"/>',
+    'séries': '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    'fotografia': '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    'dança': '<circle cx="12" cy="5" r="2"/><path d="M12 8v6l-3 7M12 14l4 2 2 4M8 11l4-1 4 3"/>',
+    'café': '<path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3"/>',
+    'esportes': '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>',
+    'tecnologia': '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/>',
+    'natureza': '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-7.5 10-9"/>',
+    'arte': '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.5-1-1.7-1-3 0-1 .8-2 2-2h3a3 3 0 0 0 3-3c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>'
 };
+// ícone de cada interesse (SVG); os que a pessoa digita usam o ícone de hashtag
 function interestEmoji(name) {
-    return INTEREST_EMOJI[String(name).toLowerCase()] || '#';
+    const path = INTEREST_ICONS[String(name).toLowerCase()] || '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>';
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 }
 
 const BIO_IDEAS = [
