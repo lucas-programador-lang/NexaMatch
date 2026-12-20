@@ -35,7 +35,7 @@ header .logo::before {
     width: 1.55em;
     height: 1.55em;
     border-radius: 0.46em;
-    background: url("logo.svg?v=20261218a") center / 100% 100% no-repeat;
+    background: url("logo.svg?v=20261220a") center / 100% 100% no-repeat;
     box-shadow:
         0 0 0 1px rgba(255, 255, 255, 0.14),
         0 0 0.95em rgba(255, 106, 169, 0.5),
@@ -141,3 +141,8 @@ header .logo::after {
     .logo-word::after { display: none; }
     .logo::before { transition: none; }
 }
+
+/* ----- v5: ícone "coração com faísca recortada" ----- */
+/* a faísca agora faz parte do desenho do ícone, então a estrelinha que piscava no canto sai */
+.logo::after,
+header .logo::after { display: none; animation: none; }
