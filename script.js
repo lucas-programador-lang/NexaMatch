@@ -3044,7 +3044,7 @@ function renderMyProfile() {
                             </div>
 
                             <div class="sg-block">
-                                <p class="sg-title">Ideias rápidas</p>
+                                <p class="sg-title">Toque para adicionar</p>
                                 <div class="sg-grid" id="me-suggest"></div>
                             </div>
                         </section>
@@ -3077,10 +3077,14 @@ function renderMyProfile() {
                     </section>
 
                     <section class="me-account me-acct" id="me-account" aria-label="Conta">
-                        <h3 class="me-group-title">Conta</h3>
-
+                        <div class="ac-head">
+                            <span class="ac-emoji" aria-hidden="true">🔐</span>
+                            <h3 class="me-group-title">Conta</h3>
+                            <p>Tudo sobre o seu acesso.</p>
+                        </div>
+                        <div class="ac-body">
                         <article class="ac-hero">
-                            <span class="ac-avatar" aria-hidden="true">${escapeHtml(((myProfile.name || (currentUser && currentUser.email) || '?').trim()[0] || '?').toUpperCase())}</span>
+                            <span class="ac-avatar" aria-hidden="true">✉️</span>
                             <div class="ac-who">
                                 <span class="ac-badge"><i></i>Conta conectada</span>
                                 <strong class="ac-email">${escapeHtml(currentUser ? currentUser.email : '')}</strong>
@@ -3105,6 +3109,7 @@ function renderMyProfile() {
                             </ul>
                             <button type="button" class="ac-danger-btn" onclick="deleteMyAccount()">${meIcon('trash')}<span>Apagar minha conta</span></button>
                         </article>
+                        </div>
                     </section>
                 </div>
 
