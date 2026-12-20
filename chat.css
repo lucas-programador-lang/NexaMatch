@@ -226,3 +226,41 @@
 #messages-content #chat-window .chat-form #chat-input::placeholder { color: #8f8ab5; }
 #messages-content #chat-window .chat-attach:hover { background: rgba(255, 255, 255, 0.1); }
 #messages-content #chat-window .chat-send:disabled { color: #b6b1d6; background: rgba(255, 255, 255, 0.08); }
+
+
+/* ==========================================================
+   CELULAR: cabeçalho da conversa sem cortar a cidade
+   Antes: botões + avatar + "online" ocupavam a linha toda e a cidade
+   ficava cortada ("Porto V"). "visto por último ..." sumia com a cidade.
+   Agora: os itens quebram de linha em vez de serem cortados.
+   ========================================================== */
+@media (max-width: 600px) {
+    #messages-content #chat-window .chat-header { gap: 0.5rem; padding: 0.65rem 0.7rem; }
+
+    /* botões do cabeçalho: ícones menores e do mesmo tamanho */
+    #messages-content #chat-window .chat-header .chat-back,
+    #messages-content #chat-window .chat-header .btn-view,
+    #messages-content #chat-window .chat-header .chat-block-btn {
+        flex: none; width: 2.4rem; height: 2.4rem; min-height: 0; padding: 0;
+    }
+    #messages-content #chat-window .chat-header .chat-avatar { width: 2.7rem; height: 2.7rem; }
+
+    /* texto alinhado à esquerda (estava centralizado) */
+    #messages-content #chat-window .chat-header-info { text-align: left; align-items: flex-start; }
+    #messages-content #chat-window .chat-name-row { max-width: 100%; }
+
+    /* online + cidade: quebram de linha se não couberem, nada é cortado */
+    #messages-content #chat-window .chat-status {
+        flex-wrap: wrap; gap: 0.05rem 0.6rem; overflow: visible; max-width: 100%;
+    }
+    #messages-content #chat-window .cs-state {
+        flex: 0 1 auto; min-width: 0; max-width: 100%;
+        white-space: normal; font-size: 0.76rem; line-height: 1.25;
+    }
+    /* a bolinha da foto já mostra online/offline: tira a duplicada do texto */
+    #messages-content #chat-window .cs-state::before { display: none; }
+    /* o "•" separador não faz sentido quando a cidade vai para a linha de baixo */
+    #messages-content #chat-window .cs-state:not([hidden]) + #chat-sub::before { display: none; }
+    #messages-content #chat-window #chat-sub { max-width: 100%; }
+    #messages-content #chat-window .cs-city { font-size: 0.76rem; max-width: 100%; }
+}
