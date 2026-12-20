@@ -1208,13 +1208,15 @@ function renderMatches() {
         user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5c0-4.2 3.7-7 8.2-7s8.2 2.8 8.2 7z"/></svg>',
         broken: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path class="mt-crack" d="M12.6 2 10.4 8.5 13.8 12.2 11.2 16.8 12.4 23"/></svg>'
     };
+    // Matches que ainda não foram vistos (ganham a etiqueta "Novo")
+    const unseenIds = new Set(unseenMatches().map(profile => profile.id));
     // Matches
     let main = `<section class="mt-section">
         <h2 class="mt-title">Seus matches <span class="mt-count">${matches.length}</span></h2>`;
 
     if (matches.length) {
         main += '<div class="mt-grid">' + matches.map(profile => `
-            <article class="mt-card">
+            <article class="mt-card" data-since="${matchTime(profile)}"${unseenIds.has(profile.id) ? ' data-new' : ''}>
                 <div class="mt-photo" onclick="viewProfile('${profile.id}')">
                     ${fitImg(profile.photo, `Foto de ${profile.name}`, 'loading="lazy" draggable="false"')}
                     <span class="mt-tag"><span class="mt-tag-ico">${mi.heart}</span>Match</span>
