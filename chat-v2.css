@@ -155,3 +155,57 @@
 }
 #messages-content .emoji-item:hover,
 #messages-content .emoji-item:focus-visible { background: rgba(255, 255, 255, 0.1); outline: none; }
+
+/* ==========================================================
+   MENU ⋮ DO CABEÇALHO (Ver perfil / Bloquear)
+   ========================================================== */
+#messages-content #chat-window .chat-menu {
+    min-width: 17rem; padding: 0.5rem; gap: 0.15rem;
+    background: #1d1735;
+    border: 1px solid #3a2c63; border-radius: 1.3rem;
+    box-shadow: 0 30px 56px -20px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 0, 0, 0.25);
+    transform-origin: top right;
+    animation: chat-menu-pop 0.16s ease-out;
+}
+@keyframes chat-menu-pop {
+    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #messages-content #chat-window .chat-menu { animation: none; }
+}
+#messages-content #chat-window .chat-menu::before {
+    background: #1d1735; border-top-color: #3a2c63; border-left-color: #3a2c63;
+}
+
+/* itens: ícone + texto + setinha */
+#messages-content #chat-window .chat-menu button {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 0.65rem 0.75rem; border-radius: 1rem;
+}
+#messages-content #chat-window .chat-menu button::after {
+    content: "›"; color: #6f63a0; font-size: 1.5rem; line-height: 1; transition: transform 0.15s, color 0.15s;
+}
+#messages-content #chat-window .chat-menu button:hover::after { color: #cfc4ea; transform: translateX(2px); }
+#messages-content #chat-window .chat-menu button:hover { background: rgba(255, 255, 255, 0.06); }
+
+/* linha fina separando as duas opções */
+#messages-content #chat-window .chat-menu button + button { margin-top: 0.3rem; }
+#messages-content #chat-window .chat-menu button + button::before {
+    content: ""; position: absolute; left: 0.75rem; right: 0.75rem; top: -0.22rem; height: 1px; background: #2a2147;
+}
+
+/* ícones: "pedra" em degradê para Ver perfil, rosada para Bloquear */
+#messages-content #chat-window .chat-menu .mi-ico {
+    width: 2.6rem; height: 2.6rem; border-radius: 0.9rem; color: #fff;
+    background: linear-gradient(135deg, #c42e80 0%, #7c4deb 100%); border: 0;
+    box-shadow: 0 10px 18px -10px rgba(124, 77, 235, 0.9);
+}
+#messages-content #chat-window .chat-menu .mi-text b { font-size: 0.98rem; font-weight: 800; }
+#messages-content #chat-window .chat-menu .mi-text small { color: #b3a8d1; font-size: 0.78rem; }
+
+#messages-content #chat-window .chat-menu button.danger .mi-ico {
+    color: #ff9db8; background: rgba(255, 79, 120, 0.14); border: 1px solid rgba(255, 79, 120, 0.4); box-shadow: none;
+}
+#messages-content #chat-window .chat-menu button.danger .mi-text b { color: #ffb3c8; }
+#messages-content #chat-window .chat-menu button.danger:hover { background: rgba(255, 79, 120, 0.12); }
