@@ -117,3 +117,41 @@
 @media (prefers-reduced-motion: reduce) {
     #messages-content #chat-list .wallet-bar:not(.earn) button { transition: none; }
 }
+
+/* ==========================================================
+   BOTÃO DE EMOJI (carinha) — usado pelo chat-emoji.js
+   ========================================================== */
+#messages-content #chat-window .chat-form { position: relative; }
+
+#messages-content .chat-emoji-btn {
+    flex: none; width: 2.6rem; height: 2.6rem; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #cfcaf2; background: transparent; border: 0; border-radius: 50%; cursor: pointer;
+}
+#messages-content .chat-emoji-btn svg { width: 1.3rem; height: 1.3rem; }
+#messages-content .chat-emoji-btn:hover,
+#messages-content .chat-emoji-btn[aria-expanded="true"] { color: #fff; background: rgba(139, 92, 246, 0.28); }
+
+#messages-content .chat-emoji-panel {
+    position: absolute; left: 0.3rem; bottom: calc(100% + 0.6rem); z-index: 20;
+    width: min(21rem, calc(100vw - 2rem)); padding: 0.55rem;
+    background: #1d1735; border: 1px solid #3a2c63; border-radius: 1.2rem;
+    box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.9);
+}
+#messages-content .chat-emoji-panel[hidden] { display: none; }
+#messages-content .emoji-tabs { display: flex; gap: 0.25rem; padding-bottom: 0.45rem; margin-bottom: 0.4rem; border-bottom: 1px solid #2a2147; }
+#messages-content .emoji-tab {
+    flex: 1; min-height: 2.5rem; font-size: 1.15rem; line-height: 1; cursor: pointer;
+    background: transparent; border: 0; border-radius: 0.8rem;
+}
+#messages-content .emoji-tab:hover { background: rgba(255, 255, 255, 0.07); }
+#messages-content .emoji-tab.on { background: linear-gradient(135deg, rgba(196, 46, 128, 0.3), rgba(124, 77, 235, 0.3)); }
+#messages-content .emoji-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.1rem; max-height: 11.5rem; overflow-y: auto;
+}
+#messages-content .emoji-item {
+    aspect-ratio: 1; min-height: 2.4rem; font-size: 1.35rem; line-height: 1; cursor: pointer;
+    background: transparent; border: 0; border-radius: 0.7rem;
+}
+#messages-content .emoji-item:hover,
+#messages-content .emoji-item:focus-visible { background: rgba(255, 255, 255, 0.1); outline: none; }
