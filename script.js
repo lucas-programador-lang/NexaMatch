@@ -774,7 +774,7 @@ function updateChatPresence() {
     // estilo WhatsApp: online / digitando… / visto por último (nunca "offline")
     pill.className = `cs-state ${state.typing ? 'typing' : state.online ? 'on' : 'off'}`;
     if (state.typing) pill.textContent = 'digitando…';
-    else if (state.online) pill.textContent = 'online';
+    else if (state.online) { pill.textContent = ''; pill.hidden = true; }   // online: só a bolinha verde na foto
     else if (state.lastSeen) pill.textContent = formatLastSeen(state.lastSeen);
     else pill.hidden = true;
     if (dot) dot.className = `presence-dot ${state.online ? 'on' : 'off'}`;
@@ -2157,6 +2157,16 @@ function renderChatWindow() {
             </div>
             ${blockedMe.has(profile.id) ? '' : `<button class="btn-view" onclick="viewProfile('${profile.id}')">Ver perfil</button>`}
             ${isBlocked(profile.id) ? '' : `<button type="button" class="chat-block-btn" onclick="blockPerson('${profile.id}')" title="Bloquear ${profile.name}" aria-label="Bloquear ${profile.name}">${meIcon('ban')}</button>`}
+            ${(blockedMe.has(profile.id) && isBlocked(profile.id)) ? '' : `
+            <div class="chat-menu-wrap">
+                <button type="button" class="chat-menu-btn" onclick="toggleChatMenu(event)" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+                </button>
+                <div class="chat-menu" role="menu" hidden>
+                    ${blockedMe.has(profile.id) ? '' : `<button type="button" role="menuitem" onclick="closeChatMenu(); viewProfile('${profile.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Ver perfil</button>`}
+                    ${isBlocked(profile.id) ? '' : `<button type="button" role="menuitem" class="danger" onclick="closeChatMenu(); blockPerson('${profile.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Bloquear</button>`}
+                </div>
+            </div>`}
         </div>
 
         <div id="chat-banner">${chatBannerHtml(profile)}</div>
@@ -2297,6 +2307,26 @@ function openChat(id) {
         document.getElementById('chat-input')?.focus();
     }
 }
+
+// Menu ⋮ do cabeçalho da conversa (celular): Ver perfil e Bloquear
+function closeChatMenu() {
+    document.querySelectorAll('.chat-menu').forEach(menu => { menu.hidden = true; });
+    document.querySelectorAll('.chat-menu-btn').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+}
+
+function toggleChatMenu(event) {
+    event.stopPropagation();
+    const btn = event.currentTarget;
+    const menu = btn.parentElement.querySelector('.chat-menu');
+    if (!menu) return;
+    const willOpen = menu.hidden;
+    closeChatMenu();
+    menu.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', String(willOpen));
+}
+
+document.addEventListener('click', closeChatMenu);
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeChatMenu(); });
 
 function closeChat() {
     stopThread();
@@ -4516,7 +4546,7 @@ async function fillLocation() {
 // Este arquivo é um módulo: as funções chamadas pelos botões do HTML (onclick="...")
 // precisam ser publicadas no window.
 Object.assign(window, {
-    addInterest, meJump, backToDiscover, changePage, closeChat, deleteMyAccount, goBack, goToMessages, openPhoto, openTopUp, sendChatPhoto,
+    closeChatMenu, toggleChatMenu, addInterest, meJump, backToDiscover, changePage, closeChat, deleteMyAccount, goBack, goToMessages, openPhoto, openTopUp, sendChatPhoto,
     fillLocation, verifyMyLocation, updateCountryFlag, setStateFilter, setCityFilter, clearLocationFilter, handleLike, handlePhotoUpload, handleExtraPhotos, removeExtraPhoto, openGallery, interestKey, logoutUser, openChat, quickInterest, removeInterest,
     removeLike, removeMyPhoto, renderMyAvatar, saveProfileForm, selectAllGenders, sendMessage,
     showToast, toggleDiscoverGender, toggleSound, updateMePreview, updateBioCount, viewProfile,
