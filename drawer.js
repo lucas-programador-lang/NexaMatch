@@ -34,10 +34,21 @@
         return Array.from(nav.querySelectorAll('a')).find(link => pageOf(link) === page) || null;
     }
 
+    // espera a página do perfil aparecer e clica na aba pedida
+    function openProfileTab(id) {
+        let tries = 0;
+        (function look() {
+            const tab = document.querySelector('.me-tab[data-target="' + id + '"]');
+            if (tab) tab.click();
+            else if (tries++ < 25) setTimeout(look, 60);
+        })();
+    }
+
     function open() {
         if (isOpen) return;
         isOpen = true;
         place();
+        try { if (typeof window.syncDrawer === 'function') window.syncDrawer(); } catch (e) { /* ok */ }
         body.classList.add('dw-on');
         panel.setAttribute('aria-hidden', 'false');
         opener.setAttribute('aria-expanded', 'true');
@@ -83,6 +94,16 @@
         const closeBtn = event.target.closest('[data-dw-close]');
         if (closeBtn) { close(); return; }
 
+        // atalho para uma aba do perfil (fotos, bio, interesses): abre o perfil e escolhe a aba
+        const tabGo = event.target.closest('[data-tab]');
+        if (tabGo) {
+            const link = linkFor('perfil');
+            close(false);
+            if (link) link.click();
+            openProfileTab(tabGo.getAttribute('data-tab'));
+            return;
+        }
+
         const go = event.target.closest('[data-go]');
         if (go) {
             const link = linkFor(go.getAttribute('data-go'));
@@ -97,6 +118,9 @@
         if (name === 'logout') {
             close(false);
             if (typeof window.logoutUser === 'function') window.logoutUser();
+        } else if (name === 'topup') {
+            close(false);
+            if (typeof window.openTopUp === 'function') window.openTopUp();
         } else if (name === 'copylink') {
             if (typeof window.copyMyLink === 'function') window.copyMyLink();
         }
@@ -110,10 +134,12 @@
     // arrastar o menu para a esquerda fecha (celular)
     let startX = null;
     let startY = null;
+    let startYValue = 0;
     panel.addEventListener('touchstart', event => {
         const t = event.touches[0];
         startX = t.clientX;
         startY = t.clientY;
+        startYValue = t.clientY;
     }, { passive: true });
     panel.addEventListener('touchend', event => {
         if (startX === null) return;
@@ -121,7 +147,11 @@
         const dx = t.clientX - startX;
         const dy = Math.abs(t.clientY - startY);
         startX = startY = null;
+        const dyDown = t.clientY - startYValue;
+        const scroller = panel.querySelector('.dw-scroll');
+        const atTop = !scroller || scroller.scrollTop <= 0;
         if (dx < -70 && dy < 60) close();
+        else if (!desktop.matches && dyDown > 90 && Math.abs(dx) < 60 && atTop) close();
     }, { passive: true });
 
     // mantém tudo em dia: aba ativa e contadores
