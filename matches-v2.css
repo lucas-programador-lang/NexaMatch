@@ -78,7 +78,7 @@ main .page-head .mt-stat.wait b { color: #ffd58a; }
     display: flex; align-items: center; gap: 0.45rem; margin: 0 1rem; padding: 0.75rem 0 0.1rem;
     color: #b3abd2; font-size: 0.8rem; font-weight: 600;
 }
-#matches-content .mt-since svg { width: 0.75rem; height: 0.75rem; flex: none; fill: #ff7eb6; stroke: none; }
+#matches-content .mt-since svg { width: 0.95rem; height: 0.95rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
 #matches-content .mt-card .mt-foot { padding: 0.65rem 0.75rem 0.75rem; }
 #matches-content .mt-since span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 640px) {
