@@ -16,27 +16,37 @@ main .page-head .mt-stat span { color: #b9aedd; font-size: 0.74rem; font-weight:
 main .page-head .mt-stat.wait b { color: #ffd58a; }
 @media (max-width: 640px) { main .page-head .mt-stats { display: none; } }
 
+/* ---------- duas colunas (a da direita é larga, como no design) ---------- */
+#matches-content .mt-layout:not(.mt-solo) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; }
+@media (max-width: 900px) {
+    #matches-content .mt-layout:not(.mt-solo) { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+}
+
 /* ---------- títulos das colunas ---------- */
 #matches-content .mt-title { font-size: 1.2rem; font-weight: 800; }
-#matches-content .mt-count { background: #261f48; border-color: #3a2c63; color: #e9e3fa; }
+/* o número fica no HTML (os contadores do topo leem ele), só não aparece */
+#matches-content .mt-title .mt-count { display: none; }
 
 /* ---------- estado vazio ---------- */
 #matches-content .mt-empty {
     padding: 3.2rem 1.5rem; background: #15112b; border: 1px solid #2f2554; border-radius: 1.75rem;
 }
 #matches-content .mt-empty-ico {
-    position: relative; isolation: isolate; width: 4.6rem; height: 4.6rem; margin-bottom: 0.8rem;
+    width: 4.6rem; height: 4.6rem; margin-bottom: 0.8rem;
     color: #fff; background: linear-gradient(135deg, #ff5fa8 0%, #8b5cf6 100%); border: 0;
-    box-shadow: 0 16px 30px -14px rgba(255, 79, 163, 0.8);
+    /* os dois círculos escuros atrás do degradê (cópias da mesma bola, deslocadas) */
+    box-shadow:
+        0 0 0 3px #15112b,
+        -1.45rem 0 0 0 #3a2a63,
+        -1.45rem 0 0 3px #15112b,
+        -2.9rem 0 0 0 #2b2050,
+        0 16px 30px -14px rgba(255, 79, 163, 0.8);
+    transform: translateX(1.45rem);   /* centraliza o grupo de 3 círculos */
 }
 #matches-content .mt-empty-ico::before,
-#matches-content .mt-empty-ico::after {
-    content: ""; position: absolute; z-index: -1; top: 0; width: 4.6rem; height: 4.6rem;
-    border-radius: 50%; border: 3px solid #15112b;
-}
-#matches-content .mt-empty-ico::before { left: -2.3rem; background: #2b2050; }
-#matches-content .mt-empty-ico::after  { right: -2.3rem; background: #3a2a63; }
+#matches-content .mt-empty-ico::after { content: none; }
 #matches-content .mt-empty h3 { font-size: 1.5rem; font-weight: 800; }
+#matches-content .mt-empty p::after { content: " Que tal conhecer mais pessoas?"; }
 #matches-content .mt-cta {
     height: 3.2rem; padding: 0 1.9rem; border-radius: 1.1rem; font-weight: 800; font-size: 0.95rem;
     box-shadow: 0 16px 30px -14px rgba(255, 79, 163, 0.8);
@@ -44,14 +54,14 @@ main .page-head .mt-stat.wait b { color: #ffd58a; }
 
 /* ---------- AGUARDANDO RESPOSTA: cartão novo ---------- */
 #matches-content .mt-row {
-    position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden;
+    position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden;
     background: #15112b; border: 1px solid #2f2554; border-radius: 1.75rem;
     box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.9);
     -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 /* faixa colorida no topo */
 #matches-content .mt-row::before {
-    content: ""; flex: none; height: 6rem;
+    content: ""; flex: none; align-self: stretch; width: 100%; height: 6rem;
     background:
         radial-gradient(9rem 9rem at 100% 0%, rgba(255, 255, 255, 0.12), transparent 70%),
         linear-gradient(180deg, transparent 55%, rgba(21, 17, 43, 0.55)),
@@ -65,11 +75,18 @@ main .page-head .mt-stat.wait b { color: #ffd58a; }
 #matches-content .mt-rname {
     color: #fff; font-family: var(--font-display, inherit); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
 }
+#matches-content .mt-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 #matches-content .mt-rplace {
-    display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content;
+    display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; max-width: 100%;
     padding: 0.35rem 0.8rem; color: #d9d0f0; font-size: 0.82rem;
     background: #1b1631; border: 1px solid #2f2554; border-radius: 999px;
 }
+#matches-content .mt-verified {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem;
+    color: #5eead4; font-size: 0.82rem; font-weight: 600;
+    background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.4); border-radius: 999px;
+}
+#matches-content .mt-verified svg { width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* etiqueta "Aguardando" sobre a faixa */
 #matches-content .mt-row .mt-rfoot { display: contents; }
@@ -86,7 +103,7 @@ main .page-head .mt-stat.wait b { color: #ffd58a; }
     background: #1b1631; border: 1px solid #2a2147; border-radius: 1.4rem;
 }
 #matches-content .mt-track { display: flex; align-items: flex-start; }
-#matches-content .mt-step { width: 5.8rem; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; text-align: center; }
+#matches-content .mt-step { flex: none; width: 5.8rem; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; text-align: center; }
 #matches-content .mt-dot {
     display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; box-sizing: border-box;
 }
