@@ -454,6 +454,149 @@
     #my-profile .me-page .ac-hero { align-content: start; }
 }
 
+/* ==========================================================
+   COLUNA LATERAL: cartão do perfil, prévia ao vivo e checklist
+   ========================================================== */
+
+/* ----- cartão do perfil ----- */
+#my-profile .me-page .mp-card {
+    position: relative; overflow: hidden; gap: 1rem; padding: 1.3rem 1.2rem 1.3rem;
+    background:
+        radial-gradient(90% 40% at 0% 0%, rgba(255, 95, 168, 0.16), transparent 70%),
+        var(--ms-sheet);
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1.8rem; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+}
+#my-profile .me-page .mp-card > * { position: relative; z-index: 1; }
+#my-profile .me-page .mp-name { font-size: 1.5rem; }
+#my-profile .me-page .mp-sub { gap: 0.45rem; margin-top: 0.75rem; }
+#my-profile .me-page .me-chip { min-height: 2rem; padding: 0 0.85rem; background: var(--ms-field); border: 0; }
+#my-profile .me-page .me-chip.handle { color: #ffc2de; background: rgba(255, 79, 163, 0.18); }
+#my-profile .me-page .mp-avatar-edit { width: 2.1rem; height: 2.1rem; background: var(--ms-field); border: 3px solid var(--ms-sheet); transition: background 0.18s; }
+#my-profile .me-page .mp-avatar-edit:hover { background: #ff5fa8; }
+#my-profile .me-page .mp-remove { background: rgba(255, 79, 120, 0.1); border: 0; }
+
+/* barra de progresso dentro de uma pedra */
+#my-profile .me-page .mp-progress { padding: 0.85rem 0.95rem; background: var(--ms-field); border-radius: 1.2rem; }
+#my-profile .me-page .mp-progress-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.55rem; color: #fff; font-size: 0.86rem; font-weight: 700; }
+#my-profile .me-page .mp-bar { height: 0.6rem; background: rgba(255, 255, 255, 0.1); }
+#my-profile .me-page .mp-bar i { box-shadow: 0 0 14px rgba(255, 95, 168, 0.55); }
+
+/* números: cada um num quadrinho com sua cor */
+#my-profile .me-page .mp-stats { gap: 0.6rem; }
+#my-profile .me-page .mp-stats .me-stat {
+    flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 0.85rem 0.9rem;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--st) 18%, var(--ms-field)), var(--ms-field) 75%);
+    border: 1px solid color-mix(in srgb, var(--st) 30%, transparent); border-radius: 1.25rem;
+}
+#my-profile .me-page .mp-stats .me-stat.pink   { --st: #ff5fa8; }
+#my-profile .me-page .mp-stats .me-stat.violet { --st: #8b5cf6; }
+#my-profile .me-page .mp-stats .me-stat.gold   { --st: #ffb347; }
+#my-profile .me-page .mp-stats .me-stat.cyan   { --st: #2dd4bf; }
+#my-profile .me-page .mp-stats .me-stat > i,
+#my-profile .me-page .mp-stats .me-stat.pink > i,
+#my-profile .me-page .mp-stats .me-stat.violet > i,
+#my-profile .me-page .mp-stats .me-stat.gold > i,
+#my-profile .me-page .mp-stats .me-stat.cyan > i {
+    width: 2.3rem; height: 2.3rem; color: #fff; background: var(--st); border: 0; border-radius: 0.85rem;
+    box-shadow: 0 10px 18px -10px var(--st);
+}
+#my-profile .me-page .mp-stats .me-stat.gold > i,
+#my-profile .me-page .mp-stats .me-stat.cyan > i { color: #1b1230; }
+#my-profile .me-page .mp-stats .me-stat > i svg { width: 1.1rem; height: 1.1rem; }
+#my-profile .me-page .mp-stats .me-stat-body { gap: 0.1rem; }
+#my-profile .me-page .mp-stats .me-stat strong { font-size: 1.55rem; line-height: 1; }
+#my-profile .me-page .mp-stats .me-stat span { color: var(--ms-mute); font-size: 0.76rem; font-weight: 600; line-height: 1.25; }
+#my-profile .me-page .mp-stats .me-stat.is-zero { opacity: 0.8; }
+#my-profile .me-page .mp-stats .me-stat.is-zero strong { opacity: 0.6; }
+
+/* celular: os quatro números em duas colunas (senão ficam espremidos) */
+@media (max-width: 640px) {
+    #my-profile .me-page .mp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* no computador: faixa colorida no topo e foto por cima dela */
+@media (min-width: 961px) {
+    #my-profile .me-page .mp-card { padding-top: 3.2rem; }
+    #my-profile .me-page .mp-card::before {
+        content: ""; position: absolute; z-index: 0; inset: 0 0 auto 0; height: 6.2rem;
+        background:
+            radial-gradient(80% 120% at 100% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
+            linear-gradient(120deg, #8b5cf6, #ff5fa8);
+    }
+    #my-profile .me-page .mp-avatar-wrap { width: 6rem; height: 6rem; }
+    #my-profile .me-page .mp-avatar { font-size: 2.5rem; box-shadow: 0 0 0 5px var(--ms-sheet), 0 14px 28px -12px rgba(0, 0, 0, 0.7); }
+    #my-profile .me-page .mp-avatar-edit { right: -0.2rem; bottom: -0.2rem; }
+}
+
+/* ----- prévia ao vivo ----- */
+#my-profile .me-page .me-preview-label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.55rem; margin-bottom: 0.7rem; font-size: 1rem; }
+#my-profile .me-page .me-preview-label small { flex: 0 0 100%; margin-left: 1.15rem; font-size: 0.82rem; }
+#my-profile .me-page .live-dot { width: 0.6rem; height: 0.6rem; background: #34d399; border-radius: 50%; animation: ms-live 1.8s ease-out infinite !important; }
+@keyframes ms-live { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); } 100% { box-shadow: 0 0 0 0.6rem rgba(52, 211, 153, 0); } }
+#my-profile .me-page .me-preview { background: var(--ms-sheet); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1.8rem; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.9); }
+#my-profile .me-page .pv-photo {
+    position: relative; aspect-ratio: 4 / 3.4;
+    background:
+        radial-gradient(70% 70% at 85% 10%, rgba(255, 255, 255, 0.35), transparent 60%),
+        linear-gradient(145deg, #ff5fa8 0%, #b06cf0 55%, #8b5cf6 100%);
+}
+#my-profile .me-page .pv-initial {
+    display: grid; place-items: center; width: 6.2rem; height: 6.2rem; color: #fff; font-family: var(--font-display, inherit); font-size: 2.8rem; font-weight: 800;
+    background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 50%;
+    box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+#my-profile .me-page .pv-shade { background: linear-gradient(to top, rgba(21, 17, 43, 1) 0%, rgba(21, 17, 43, 0.65) 28%, rgba(21, 17, 43, 0) 58%); }
+#my-profile .me-page .pv-title h4 { font-size: 1.75rem; }
+#my-profile .me-page .pv-body { display: flex; flex-direction: column; gap: 0.7rem; padding: 0.4rem 1.1rem 1.2rem; }
+#my-profile .me-page .pv-body > section { display: flex; flex-direction: column; gap: 0.55rem; padding: 0.9rem 1rem; background: var(--ms-field); border-radius: 1.2rem; }
+#my-profile .me-page .pv-label { display: flex; align-items: center; gap: 0.45rem; margin: 0; color: var(--ms-mute); }
+#my-profile .me-page .pv-label svg { width: 0.9rem; height: 0.9rem; color: #ff5fa8; }
+#my-profile .me-page .pv-body > section:nth-child(2) .pv-label svg { color: #a78bfa; }
+#my-profile .me-page .pv-bio { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+#my-profile .me-page .pv-body .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#my-profile .me-page .pv-body .chip {
+    padding: 0.32rem 0.8rem; color: #e7deff; font-size: 0.8rem; font-weight: 600;
+    background: color-mix(in srgb, #8b5cf6 26%, transparent); border: 1px solid color-mix(in srgb, #a78bfa 45%, transparent); border-radius: 999px;
+}
+
+/* ----- checklist "Deixe seu perfil mais forte" ----- */
+#my-profile .me-page .me-tips {
+    display: flex; flex-direction: column; gap: 0.85rem; padding: 1.2rem;
+    background: var(--ms-sheet); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1.8rem; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+}
+#my-profile .me-page .tips-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+#my-profile .me-page .me-tips h4 { margin: 0; color: #fff; font-family: var(--font-display, inherit); font-size: 1.1rem; font-weight: 800; letter-spacing: -0.01em; }
+#my-profile .me-page .tips-count {
+    flex: none; padding: 0.22rem 0.7rem; color: #ffd59a; font-size: 0.78rem; font-weight: 800; font-variant-numeric: tabular-nums;
+    background: rgba(255, 179, 71, 0.14); border: 1px solid rgba(255, 179, 71, 0.38); border-radius: 999px;
+}
+#my-profile .me-page .tips-count.all { color: #5be6a8; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); }
+#my-profile .me-page .tips-bar { height: 0.45rem; overflow: hidden; background: rgba(255, 255, 255, 0.1); border-radius: 999px; }
+#my-profile .me-page .tips-bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #34d399, #2dd4bf); border-radius: 999px; transition: width 0.5s cubic-bezier(.2, .8, .2, 1); }
+#my-profile .me-page .me-tips ul { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+#my-profile .me-page .me-tips li {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.8rem; color: #fff; font-size: 0.9rem; font-weight: 600; line-height: 1.3; text-decoration: none;
+    background: var(--ms-field); border-radius: 1.15rem; transition: background 0.18s, transform 0.18s;
+}
+#my-profile .me-page .me-tips li > span { min-width: 0; text-decoration: none; }
+#my-profile .me-page .me-tips li > i {
+    width: 1.8rem; height: 1.8rem; color: transparent; background: rgba(255, 255, 255, 0.06); border: 1.5px dashed rgba(255, 255, 255, 0.3); border-radius: 50%;
+}
+#my-profile .me-page .me-tips li > i svg { width: 0.9rem; height: 0.9rem; stroke-width: 3; }
+#my-profile .me-page .me-tips li > em { display: grid; flex: none; margin-left: auto; color: var(--ms-mute); }
+#my-profile .me-page .me-tips li > em svg { width: 1rem; height: 1rem; }
+#my-profile .me-page .me-tips li.go { cursor: pointer; }
+#my-profile .me-page .me-tips li.go:hover { background: #2c2552; transform: translateX(3px); }
+#my-profile .me-page .me-tips li.ok { color: var(--ms-mute); background: rgba(34, 28, 66, 0.55); }
+#my-profile .me-page .me-tips li.ok > i { color: #04281c; background: #34d399; border: 0; }
+#my-profile .me-page .me-tips li.ok > em { display: none; }
+#my-profile .me-page .me-tips li:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    #my-profile .me-page .live-dot { animation: none !important; }
+    #my-profile .me-page .me-tips li.go:hover { transform: none; }
+}
+
 /* ----- focos visíveis ----- */
 #my-profile .me-page .bio-ideas button:focus-visible,
 #my-profile .me-page .sg-tile:focus-visible,
