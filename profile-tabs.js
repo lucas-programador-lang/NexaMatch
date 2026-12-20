@@ -58,6 +58,42 @@
     }
 
     // ----- depois de trocar de aba, deixa o começo do conteúdo à vista -----
+
+    // ----- visual premium: trilha "Perfil / Seção", etapas e dicas das fotos -----
+    function injectExtras(root) {
+        if (root.getAttribute('data-extras-ready')) return;
+        root.setAttribute('data-extras-ready', '1');
+
+        TAB_IDS.slice(0, 4).forEach(function (id, i) {
+            var step = root.querySelector('#' + id);
+            if (!step || step.querySelector('.pm-meta')) return;
+            var segs = '';
+            for (var n = 0; n < 5; n++) segs += '<i class="' + (n <= i ? 'on' : '') + '"></i>';
+            var meta = document.createElement('div');
+            meta.className = 'pm-meta';
+            meta.innerHTML =
+                '<p class="pm-crumb">Perfil <span>/</span> <b>' + LABELS[id] + '</b></p>' +
+                '<div class="pm-steps"><span class="pm-segs" aria-hidden="true">' + segs + '</span>' +
+                '<small>Etapa ' + (i + 1) + ' de 5</small></div>';
+            step.insertBefore(meta, step.firstChild);
+        });
+
+        var photos = root.querySelector('#me-step-4');
+        if (photos && !photos.querySelector('.pm-tips')) {
+            var svg = function (d) {
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+            };
+            var tips = document.createElement('div');
+            tips.className = 'pm-tips';
+            tips.innerHTML =
+                '<div><i>' + svg('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 10h.01M15 10h.01"/>') + '</i><p><strong>Rosto visível</strong><small>Mostre seu sorriso nas fotos.</small></p></div>' +
+                '<div><i>' + svg('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>') + '</i><p><strong>Boa iluminação</strong><small>Luz natural funciona melhor.</small></p></div>' +
+                '<div><i>' + svg('<path d="M5 19L17 7M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>') + '</i><p><strong>Sem filtros</strong><small>Fotos naturais geram confiança.</small></p></div>';
+            var nav = photos.querySelector('.me-step-nav');
+            photos.insertBefore(tips, nav || null);
+        }
+    }
+
     function keepContentInView(root) {
         var grid = root.querySelector('.me-grid');
         var tabs = root.querySelector('.me-tabs');
@@ -86,6 +122,7 @@
         root.setAttribute('data-tab', id);
         root.classList.add('has-tabs');
         injectNav(root);
+        try { injectExtras(root); } catch (e) { /* visual extra: se falhar, a página segue normal */ }
 
         TAB_IDS.forEach(function (sectionId) {
             var el = root.querySelector('#' + sectionId);
