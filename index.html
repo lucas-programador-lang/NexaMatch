@@ -35,6 +35,7 @@
     <!-- Meus Matches: visual novo (cartão de quem está aguardando, vazio e contadores). Fica por último. -->
     <link rel="stylesheet" href="matches-v2.css?v=20261220f">
     <link rel="stylesheet" href="nav-dock.css?v=20261220a">
+    <link rel="stylesheet" href="menu-dw.css?v=20261220a">
     <link rel="icon" type="image/svg+xml" href="logo.svg?v=20261220a">
     <!-- Só entra quem estiver logado: o script.js confere o login no Firebase e, se
          não houver, manda para o login. Até lá a página fica escondida (se algo falhar,
@@ -73,7 +74,7 @@
     <aside class="dw" id="dw-panel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" tabindex="-1">
         <div class="dw-card">
         <div class="dw-head">
-            <button type="button" class="dw-back" data-dw-close aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+            <button type="button" class="dw-back" data-dw-close aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
 
         <div class="dw-scroll">
@@ -87,11 +88,25 @@
                 <span class="dw-pf-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
             </button>
 
-            <p class="dw-title">Conta</p>
-            <button type="button" class="dw-item" data-go="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Meu Perfil</span></button>
-            <button type="button" class="dw-item" data-action="copylink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copiar meu link</span></button>
+            <section class="dw-wallet" id="dw-wallet" hidden>
+                <span class="dw-wallet-deco" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 54C12 40 6 28 10 19C14 10 27 9 32 19C37 9 50 10 54 19C58 28 52 40 32 54Z"/></svg></span>
+                <p class="dw-wallet-label" id="dw-wallet-label">Meu saldo</p>
+                <strong class="dw-wallet-value" id="dw-wallet-value">R$ 0,00</strong>
+                <button type="button" class="dw-wallet-btn" id="dw-wallet-btn" data-action="topup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar saldo</span></button>
+            </section>
 
-            <p class="dw-title">Configurações</p>
+            <section class="dw-comp" id="dw-comp" aria-label="Perfil completo">
+                <div class="dw-comp-top"><span>Perfil completo</span><b id="dw-comp-pct">0%</b></div>
+                <div class="dw-comp-bar"><i id="dw-comp-fill"></i></div>
+                <div class="dw-comp-chips" id="dw-comp-chips"></div>
+            </section>
+
+            <div class="dw-stats" id="dw-stats" aria-label="Sua atividade"></div>
+
+            <button type="button" class="dw-item" data-go="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Meu Perfil</span></button>
+            <button type="button" class="dw-item" data-tab="me-step-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Minhas fotos</span><small class="dw-count" id="dw-photos">0/5</small><span class="dw-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span></button>
+            <button type="button" class="dw-item" data-action="copylink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copiar meu link</span></button>
+            <hr class="dw-sep">
             <button type="button" class="dw-item dw-toggle" id="dw-sound" role="switch" aria-checked="true" data-action="sound" onclick="toggleSound()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Sons do chat</span><i class="dw-switch" aria-hidden="true"></i></button>
         </div>
         </div>
@@ -183,9 +198,9 @@
     <script src="nav.js?v=20261112c" defer></script>
     <script src="chat-emoji.js?v=20261220a" defer></script>
     <script src="matches-v2.js?v=20261220f" defer></script>
-    <script src="drawer.js?v=20261119a" defer></script>
+    <script src="drawer.js?v=20261220a" defer></script>
     <script src="swipe.js?v=20261114a" defer></script>
     <script src="profile-link.js?v=20261219d" defer></script>
     <script src="profile-tabs.js?v=20261220b" defer></script>
-    <script type="module" src="script.js?v=20261220f"></script>
+    <script type="module" src="script.js?v=20261220g"></script>
 </html>
