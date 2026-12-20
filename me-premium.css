@@ -244,3 +244,91 @@
     #my-profile .me-page .me-side .mp-remove { display: none; }
     #my-profile .me-page .me-side .mp-name { font-size: 1.05rem; font-weight: 700; margin: 0; }
 }
+
+/* ==========================================================
+   Parte 3: página inteira em 3 colunas (computador), como no desenho E
+   Menu | formulário | prévia, de ponta a ponta, sem o título "Meu Perfil".
+   Só vale em telas largas (1100px ou mais). Celular e tablet não mudam.
+   ========================================================== */
+@media (min-width: 1100px) {
+    /* tira o limite de largura da página só quando "Meu Perfil" está aberto */
+    main:has(#page-perfil:not([style*="none"])) { max-width: none; padding: 0; }
+    #page-perfil > h1 { display: none; }
+    #page-perfil .me-page { max-width: none; width: 100%; margin: 0; }
+
+    #my-profile .me-page .me-layout {
+        gap: 0; margin: 0; align-items: stretch; grid-template-columns: 16.25rem minmax(0, 1fr);
+        min-height: calc(100vh - 4.6rem); background: #08080e;
+    }
+
+    /* coluna 1: menu */
+    #my-profile .me-page .me-side {
+        position: sticky; top: 4.6rem; align-self: start; height: calc(100vh - 4.6rem); padding: 1.75rem 1.1rem 1.5rem;
+        gap: 0.5rem; border-right: 1px solid #1a1a26; box-sizing: border-box;
+    }
+    #my-profile .me-page .me-side .me-tabs { padding: 0; background: none; border: 0; gap: 0.3rem; }
+    #my-profile .me-page .me-side .me-tabs::before {
+        content: "MEU PERFIL"; padding: 0 0.9rem 0.6rem; color: #6c6c88; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+    }
+    #my-profile .me-page .me-side .me-tab { padding: 0.8rem 0.9rem; font-size: 0.96rem; }
+    #my-profile .me-page .me-side .mp-card { margin-top: auto; }
+
+    /* coluna 2 + 3 */
+    #my-profile .me-page .me-grid {
+        gap: 0; align-items: stretch; grid-template-columns: minmax(0, 1fr) 25rem;
+        grid-template-areas: "form side" "blocked side" "account side";
+    }
+    #my-profile .me-page .me-col { padding: 2.5rem 3.25rem 2rem; min-width: 0; }
+    #my-profile .me-page .me-form { max-width: 46rem; }
+
+    /* seções planas, sem cartão e sem ícone grande */
+    #my-profile .me-page .me-step.me-step-v2 { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; overflow: visible; }
+    #my-profile .me-page .me-step.me-step-v2 > :not(.me-step-head) { margin-left: 0; margin-right: 0; }
+    #my-profile .me-page .me-step .pm-meta { margin: 0; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head { padding: 0.9rem 0 0.4rem; display: block; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head > i,
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head .me-step-state,
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head .me-count { display: none; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head h3 { font-size: 2.2rem; line-height: 1.1; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head p { margin-top: 0.6rem; font-size: 1rem; line-height: 1.5; max-width: 34rem; }
+    #my-profile .me-page .me-step.me-step-v2 { gap: 1.4rem; }
+    #my-profile .me-page .ph-gallery { max-width: 40rem; }
+    #my-profile .me-page .pm-tips { max-width: 40rem; }
+
+    /* barra de salvar: faixa simples no rodapé */
+    #my-profile .me-page .me-save-bar {
+        max-width: 46rem; margin-top: 1.5rem; padding: 1.1rem 0 0; background: none; border: 0; border-top: 1px solid #1a1a26;
+        border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+
+    /* coluna 3: prévia centralizada */
+    #my-profile .me-page .me-preview-col {
+        position: sticky; top: 4.6rem; align-self: start; grid-area: side; max-width: none; height: calc(100vh - 4.6rem); box-sizing: border-box;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem;
+        border-left: 1px solid #1a1a26; background: radial-gradient(circle at 50% 45%, rgba(48, 34, 110, 0.55), transparent 65%);
+    }
+    #my-profile .me-page .me-preview-col .me-preview { width: min(17rem, 100%); max-height: calc(100vh - 11rem); }
+    #my-profile .me-page .me-preview-label { justify-content: center; text-align: center; }
+    #my-profile .me-page .me-tips { display: none; }
+    #my-profile .me-page .me-preview-col::after { content: "Assim os outros veem você"; color: #8e8ea8; font-size: 0.82rem; }
+}
+
+/* ----- celular: botões de passar e curtir + gradiente certo (computador) ----- */
+@media (min-width: 961px) {
+    #my-profile .me-page .me-preview .pv-shade { background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.45) 35%, rgba(0, 0, 0, 0) 65%); }
+    #my-profile .me-page .me-preview .pv-title { padding-bottom: 4.6rem; }
+    #my-profile .me-page .me-preview .pv-shade::before,
+    #my-profile .me-page .me-preview .pv-shade::after {
+        content: ""; position: absolute; bottom: 1rem; width: 2.9rem; height: 2.9rem; border-radius: 50%;
+        background-repeat: no-repeat; background-position: center; background-size: 1.3rem;
+    }
+    #my-profile .me-page .me-preview .pv-shade::before {
+        left: calc(50% - 3.1rem); background-color: rgba(255, 255, 255, 0.16);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+    }
+    #my-profile .me-page .me-preview .pv-shade::after {
+        left: calc(50% + 0.2rem);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z'/%3E%3C/svg%3E");
+        background-color: #a855f7;
+    }
+}
