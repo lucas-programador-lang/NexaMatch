@@ -2917,7 +2917,7 @@ function renderMyProfile() {
                 <div class="me-col">
                     <form class="me-form" onsubmit="saveProfileForm(event)" oninput="updateMePreview()">
 
-                        <section class="me-step" id="me-step-1">
+                        <section class="me-step me-step-v2 me-step-basic" id="me-step-1">
                             <div class="me-step-head">
                                 <i>${meIcon('user')}</i>
                                 <div><h3>Informações básicas</h3><p>Quem você é e de onde fala.</p></div>
