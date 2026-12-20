@@ -102,7 +102,7 @@ const readHiddenLikes = raw => {
 // ---------- Constantes usadas já no carregamento do perfil ----------
 // (precisam ficar ANTES dele: const só existe depois da linha em que é declarada)
 const MAX_EXTRA_PHOTOS = 5; // fotos extras do perfil (galeria)
-const isOwnPhoto = url => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(url) && url.length <= 200000;
+const isOwnPhoto = url => /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(url) && url.length <= 330000;
 const USERNAME_RE = /^[a-z0-9][a-z0-9._]{1,18}[a-z0-9]$/;      // 3 a 20: letras minúsculas, números, ponto e _
 const RESERVED_USERNAMES = ['admin', 'nexamatch', 'suporte', 'support', 'ajuda', 'perfil', 'login', 'u'];
 
@@ -1166,7 +1166,7 @@ function renderProfiles() {
         // O swipe.js lê o id pelo botão .btn-view e a curtida pelo .btn-like.liked: mantenha os dois.
         card.innerHTML = `
             <div class="dc-photo" onclick="viewProfile('${profile.id}')">
-                <img src="${profile.photo}" alt="Foto de ${profile.name}" draggable="false">
+                ${fitImg(profile.photo, `Foto de ${profile.name}`, 'draggable="false"')}
                 <div class="dc-over">
                     <h2 class="dc-name">${profile.name}${profile.age ? `<span class="dc-age">, ${profile.age}</span>` : ''}</h2>
                     <div class="dc-place">${placeHtml(profile)}</div>
@@ -1216,7 +1216,7 @@ function renderMatches() {
         main += '<div class="mt-grid">' + matches.map(profile => `
             <article class="mt-card">
                 <div class="mt-photo" onclick="viewProfile('${profile.id}')">
-                    <img src="${profile.photo}" alt="Foto de ${profile.name}" loading="lazy" draggable="false">
+                    ${fitImg(profile.photo, `Foto de ${profile.name}`, 'loading="lazy" draggable="false"')}
                     <span class="mt-tag">${mi.heart}Match</span>
                     <div class="mt-over">
                         <h3 class="mt-name">${profile.name}${profile.age ? `<span class="mt-age">, ${profile.age}</span>` : ''}</h3>
@@ -1476,7 +1476,7 @@ function renderProfileDetail(id) {
             <div class="pf-grid">
                 <div class="pf-side">
                     <div class="pf-photo">
-                        <img src="${profile.photo}" alt="Foto de ${profile.name}" onclick="openGallery('${profile.id}', 0)">
+                        ${fitImg(profile.photo, `Foto de ${profile.name}`, `onclick="openGallery('${profile.id}', 0)"`)}
                         <div class="pf-top">
                             <button type="button" class="pf-tool pf-back" onclick="goBack()" aria-label="Voltar">${ico.back}</button>
                             <div class="pf-tools">
@@ -1538,7 +1538,7 @@ function renderProfileDetail(id) {
                         <div class="pf-gallery">
                             ${[profile.photo, ...profile.photos].map((src, i) => `
                             <button type="button" class="pf-thumb" onclick="openGallery('${profile.id}', ${i})" aria-label="Ver foto ${i + 1}">
-                                <img src="${src}" alt="Foto ${i + 1} de ${profile.name}" loading="lazy">
+                                ${fitImg(src, `Foto ${i + 1} de ${profile.name}`, 'loading="lazy"')}
                             </button>`).join('')}
                         </div>
                     </div>` : ''}
@@ -1872,7 +1872,7 @@ function updateMessagesBadge() {
 
 // Só aceita foto de conversa no formato que o próprio app gera
 const safeChatImage = value =>
-    typeof value === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value) ? value : '';
+    typeof value === 'string' && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value) ? value : '';
 
 let threadKey = null; // de onde a conversa aberta está sendo lida (matches/ID ou chats/ID)
 
@@ -2429,6 +2429,12 @@ async function sendMessage(event) {
     }
 }
 
+// Foto inteira dentro de uma moldura: uma cópia desfocada preenche o fundo e a foto completa fica por cima.
+// Assim nada é cortado, seja a foto grande ou pequena, vertical ou horizontal.
+function fitImg(src, alt, extra = '') {
+    return `<img class="ph-bg" src="${src}" alt="" aria-hidden="true" draggable="false"><img class="ph-main" src="${src}" alt="${alt}" ${extra}>`;
+}
+
 // ---------- Qualidade das fotos ----------
 // Abre o arquivo como imagem (sem passar por base64, bem mais leve para fotos grandes do celular)
 function readImageFile(file) {
@@ -2470,17 +2476,23 @@ function scaleImage(source, targetW, targetH, background) {
     return out;
 }
 
-// Acha a MAIOR qualidade JPEG que ainda cabe no limite de tamanho (em vez de uma qualidade fixa)
+// WebP guarda mais detalhe no mesmo peso. Só usa se o navegador realmente sabe gerar (Safari antigo cai no JPEG).
+const PHOTO_MIME = (() => {
+    try { return document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg'; }
+    catch (error) { return 'image/jpeg'; }
+})();
+
+// Acha a MAIOR qualidade que ainda cabe no limite de tamanho (em vez de uma qualidade fixa)
 function encodeJpegWithin(canvas, maxChars, qMax, qMin) {
-    const best = canvas.toDataURL('image/jpeg', qMax);
+    const best = canvas.toDataURL(PHOTO_MIME, qMax);
     if (best.length <= maxChars) return best;
-    let result = canvas.toDataURL('image/jpeg', qMin);
+    let result = canvas.toDataURL(PHOTO_MIME, qMin);
     if (result.length > maxChars) return '';
     let low = qMin;
     let high = qMax;
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
         const mid = (low + high) / 2;
-        const test = canvas.toDataURL('image/jpeg', mid);
+        const test = canvas.toDataURL(PHOTO_MIME, mid);
         if (test.length <= maxChars) { result = test; low = mid; } else { high = mid; }
     }
     return result;
@@ -3196,7 +3208,7 @@ function updateMePreview() {
     box.innerHTML = `
         <div class="pv-photo">
             ${draftPhoto
-                ? `<img src="${escapeHtml(draftPhoto)}" alt="Prévia da sua foto">`
+                ? fitImg(escapeHtml(draftPhoto), 'Prévia da sua foto')
                 : `<span class="pv-initial">${initial}</span>`}
             <div class="pv-shade"></div>
             <div class="pv-title">
@@ -3497,7 +3509,28 @@ function interestKey(event) {
 }
 
 // ----- Foto -----
-// Recorta em quadrado (até 900px) com a melhor qualidade que cabe no limite do perfil
+// Limite de peso (em caracteres) do conjunto de fotos do perfil: o Firestore aceita ~1 MB por documento
+const PROFILE_PHOTO_BUDGET = 880000;
+const EXTRA_PHOTO_MIN = 90000;     // reserva mínima para cada vaga de foto extra ainda vazia
+const MAIN_PHOTO_MAX = 320000;
+
+const extrasChars = () => draftPhotos.reduce((sum, p) => sum + p.length, 0);
+
+// Quanto a foto principal pode pesar (sobra para as extras que ainda vão entrar)
+function mainPhotoBudget() {
+    const empty = MAX_EXTRA_PHOTOS - draftPhotos.length;
+    return Math.max(150000, Math.min(MAIN_PHOTO_MAX, PROFILE_PHOTO_BUDGET - extrasChars() - EXTRA_PHOTO_MIN * empty));
+}
+
+// Quanto a próxima foto extra pode pesar: divide o que sobra entre as vagas que faltam
+function extraPhotoBudget() {
+    const mainSize = draftPhoto ? draftPhoto.length : 250000;
+    const slotsLeft = Math.max(1, MAX_EXTRA_PHOTOS - draftPhotos.length);
+    const room = PROFILE_PHOTO_BUDGET - mainSize - extrasChars();
+    return Math.max(60000, Math.min(300000, Math.floor(room / slotsLeft)));
+}
+
+// Foto inteira (sem recorte), lado maior até 1280px, com a melhor qualidade que cabe no limite do perfil
 async function handlePhotoUpload(event) {
     const file = event.target.files && event.target.files[0];
     event.target.value = '';
@@ -3516,7 +3549,7 @@ async function handlePhotoUpload(event) {
         return;
     }
 
-    const url = fitPhoto(image, { sizes: [900, 800, 700, 600, 480], maxChars: 250000, square: true, background: '#000', qMax: 0.92, qMin: 0.65 });
+    const url = fitPhoto(image, { sizes: [1280, 1100, 960, 820, 700, 600, 480], maxChars: mainPhotoBudget(), background: '#000', qMax: 0.92, qMin: 0.6 });
     if (!url) {
         showToast('Essa foto é pesada demais. Escolha outra.');
         return;
@@ -3529,10 +3562,10 @@ async function handlePhotoUpload(event) {
 
 // Fotos extras: lado maior até 1080px, com a melhor qualidade que cabe em ~130 mil caracteres cada
 // (5 fotos extras + a principal continuam dentro do limite de 900 mil do perfil)
-async function resizeToJpeg(file, max = 1080, maxChars = 130000) {
+async function resizeToJpeg(file, max = 1280, maxChars = extraPhotoBudget()) {
     const image = await readImageFile(file);
-    const sizes = [max, 960, 840, 720, 600].filter(size => size <= max);
-    const url = fitPhoto(image, { sizes, maxChars, background: '#000', qMax: 0.9, qMin: 0.6 });
+    const sizes = [max, 1100, 960, 840, 720, 600].filter(size => size <= max);
+    const url = fitPhoto(image, { sizes, maxChars, background: '#000', qMax: 0.92, qMin: 0.58 });
     if (!url) throw new Error('big');
     return url;
 }
@@ -3558,7 +3591,7 @@ function renderMyPhotos() {
         if (src) {
             return `
             <div class="ph-tile">
-                <img src="${escapeHtml(src)}" alt="Foto extra ${i + 1}">
+                ${fitImg(escapeHtml(src), `Foto extra ${i + 1}`)}
                 <span class="ph-n" aria-hidden="true">${i + 1}</span>
                 <button type="button" class="ph-x" onclick="removeExtraPhoto(${i})" aria-label="Remover foto ${i + 1}">${meIcon('trash')}</button>
             </div>`;
@@ -3607,7 +3640,7 @@ async function handleExtraPhotos(event) {
         if (!file.type.startsWith('image/')) { failed++; continue; }
         try {
             const data = await resizeToJpeg(file);
-            if (data.length > 200000) { failed++; continue; }
+            if (data.length > 330000) { failed++; continue; }
             draftPhotos.push(data);
         } catch (error) { failed++; }
     }
