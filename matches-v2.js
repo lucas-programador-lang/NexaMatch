@@ -1,6 +1,7 @@
 /* ==========================================================
    NexaMatch — matches-v2.js
    Complementos visuais da tela Meus Matches (Opção G):
+   - cards de match: etiqueta "Novo" e linha "Deram match hoje"
    - linha do tempo e botão "Ver perfil" no cartão de quem está aguardando
    - contadores (Matches / Aguardando) ao lado do título da página
    Não mexe no script.js: observa a tela e acrescenta os elementos
@@ -92,6 +93,36 @@
         row.appendChild(actions);
     }
 
+    // "Deram match hoje", "Match há 3 dias"...
+    function sinceText(ms) {
+        var d0 = new Date(); d0.setHours(0, 0, 0, 0);
+        var d1 = new Date(ms); d1.setHours(0, 0, 0, 0);
+        var days = Math.round((d0 - d1) / 86400000);
+        if (days <= 0) return 'Deram match hoje';
+        if (days === 1) return 'Deram match ontem';
+        if (days < 7) return 'Match há ' + days + ' dias';
+        if (days < 30) { var w = Math.floor(days / 7); return 'Match há ' + w + (w === 1 ? ' semana' : ' semanas'); }
+        var m = Math.floor(days / 30);
+        return 'Match há ' + m + (m === 1 ? ' mês' : ' meses');
+    }
+
+    function decorateCard(card) {
+        card.classList.add('mt-v2');
+        var photo = card.querySelector('.mt-photo');
+        if (photo && card.hasAttribute('data-new')) {
+            var chip = el('span', 'mt-new');
+            chip.textContent = 'Novo';
+            photo.appendChild(chip);
+        }
+        var since = Number(card.getAttribute('data-since')) || 0;
+        var foot = card.querySelector('.mt-foot');
+        if (since && foot) {
+            var row = el('div', 'mt-since', HEART);
+            row.appendChild(el('span')).textContent = sinceText(since);
+            card.insertBefore(row, foot);
+        }
+    }
+
     function setText(node, value) {
         if (node.textContent !== value) node.textContent = value;
     }
@@ -116,6 +147,7 @@
     function scan() {
         queued = false;
         document.querySelectorAll('#matches-content .mt-row:not(.mt-v2)').forEach(decorateRow);
+        document.querySelectorAll('#matches-content .mt-card:not(.mt-v2)').forEach(decorateCard);
         updateStats();
     }
     function schedule() {
