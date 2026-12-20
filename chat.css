@@ -471,3 +471,55 @@
     from { opacity: 0; transform: scale(0.92) translateY(-4px); }
     to   { opacity: 1; transform: none; }
 }
+
+
+/* ==========================================================
+   CABEÇALHO — v4: status, bandeira, cidade e selo alinhados
+   (o selo estava cinza porque uma regra antiga pintava todo <span>
+   do cabeçalho; aqui ele volta para o verde-água do selo de verificado)
+   ========================================================== */
+
+/* selo de localização confirmada: verde-água, nítido, em qualquer tela */
+#messages-content #chat-window .chat-header-info .cs-city .loc-verified {
+    display: inline-grid; place-items: center; flex: none;
+    width: 1.2rem; height: 1.2rem; margin: 0 0 0 0.05rem; vertical-align: baseline;
+    color: #5eead4; background: none; border: 0; box-shadow: none;
+}
+#messages-content #chat-window .chat-header-info .cs-city .loc-verified svg {
+    width: 100%; height: 100%; stroke-width: 2;
+    filter: drop-shadow(0 1px 5px rgba(45, 212, 191, 0.55));
+}
+#messages-content #chat-window .chat-header-info .cs-city .loc-verified .seal { fill: rgba(45, 212, 191, 0.24); }
+
+/* bandeira: tamanho fixo, cantos suaves, sem margem solta */
+#messages-content #chat-window .cs-city img.flag {
+    --flag-w: 1.2rem;
+    width: 1.2rem !important; margin: 0 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 2px 6px -2px rgba(0, 0, 0, 0.6) !important;
+}
+
+@media (max-width: 600px) {
+    /* status ("visto hoje às 21:31") */
+    #messages-content #chat-window .cs-state {
+        font-size: 0.76rem; font-weight: 500; color: #b4afdb; letter-spacing: 0.01em;
+    }
+    #messages-content #chat-window .cs-state.on,
+    #messages-content #chat-window .cs-state.typing { color: #5be6a8; font-weight: 600; }
+
+    /* linha da cidade: [bandeira] Porto Velho, RO · Brasil [selo] */
+    #messages-content #chat-window .chat-status { gap: 0.28rem; }
+    #messages-content #chat-window .cs-city {
+        display: flex; align-items: center; gap: 0.4rem; max-width: 100%; min-width: 0;
+        font-size: 0.78rem; font-weight: 500; line-height: 1.2; color: #ddd9f7;
+    }
+    #messages-content #chat-window .cs-city .place-text {
+        display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #messages-content #chat-window .cs-city .place-country { display: inline; color: #a9a4d0; opacity: 1; }
+}
+
+/* telas bem estreitas: tira o "· Brasil" (a bandeira já diz o país) para o selo nunca sumir */
+@media (max-width: 380px) {
+    #messages-content #chat-window .cs-city .place-country { display: none; }
+}
