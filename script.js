@@ -1487,7 +1487,7 @@ function renderProfileDetail(id) {
                             <h2 class="pf-name">${profile.name}${profile.age ? `<span class="pf-age">, ${profile.age}</span>` : ''}</h2>
                             <div class="pf-meta">
                                 <span class="pf-place">${placeHtml(profile)}</span>
-                                ${isMatch(id) ? `<span class="pf-match">${ico.heart}Match</span>` : ''}
+                                ${isMatch(id) ? `<span class="pf-match"><span class="pf-match-ico">${ico.heart}</span>Match</span>` : ''}
                             </div>
                         </div>
                     </div>
@@ -1495,7 +1495,7 @@ function renderProfileDetail(id) {
                     <div class="pf-actions">
                         ${blocked ? `
                         <div class="pf-act">
-                            <button type="button" class="pf-round pf-like" onclick="unblockPerson('${profile.id}')" aria-label="Desbloquear ${profile.name}">${meIcon('shield')}</button>
+                            <button type="button" class="pf-round pf-like pf-unblock" onclick="unblockPerson('${profile.id}')" aria-label="Desbloquear ${profile.name}">${meIcon('shield')}</button>
                             <small>Desbloquear</small>
                         </div>` : `
                         <div class="pf-act pf-small">
@@ -1508,7 +1508,7 @@ function renderProfileDetail(id) {
                         </div>
                         <div class="pf-act pf-small">
                             ${canChat(id)
-                                ? `<button type="button" class="pf-round" onclick="goToMessages('${profile.id}')" aria-label="Enviar mensagem">${ico.chat}</button><small>Mensagem${msgPrice}</small>`
+                                ? `<button type="button" class="pf-round pf-chat" onclick="goToMessages('${profile.id}')" aria-label="Enviar mensagem">${ico.chat}</button><small>Mensagem${msgPrice}</small>`
                                 : `<button type="button" class="pf-round pf-locked" onclick="showToast('Você só pode enviar mensagem depois do match.')" aria-label="Mensagem bloqueada">${ico.lock}</button><small>Mensagem bloqueada</small>`}
                         </div>`}
                     </div>
@@ -1543,7 +1543,7 @@ function renderProfileDetail(id) {
                         </div>
                     </div>` : ''}
 
-                    <button type="button" class="pf-more" onclick="goBack()">${backLabel()}</button>
+                    <button type="button" class="pf-more" onclick="goBack()">${ico.back}${backLabel()}</button>
                 </div>
             </div>
         </div>
