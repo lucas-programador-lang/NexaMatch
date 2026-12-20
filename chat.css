@@ -264,3 +264,68 @@
     #messages-content #chat-window #chat-sub { max-width: 100%; }
     #messages-content #chat-window .cs-city { font-size: 0.76rem; max-width: 100%; }
 }
+
+
+/* ==========================================================
+   CABEÇALHO DA CONVERSA: visual novo + sem "Ver perfil" no celular
+   (tocar na foto já abre o perfil)
+   ========================================================== */
+
+/* fundo do cabeçalho: degradê suave violeta -> rosa, com linha de brilho embaixo */
+#messages-content #chat-window .chat-header {
+    background:
+        linear-gradient(90deg, rgba(139, 92, 246, 0.22) 0%, rgba(255, 95, 168, 0.10) 100%);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.22);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 24px -18px rgba(0, 0, 0, 0.8);
+}
+
+/* foto com anel em degradê (rosa -> violeta) e toque que abre o perfil */
+#messages-content #chat-window .chat-header .chat-avatar img {
+    cursor: pointer;
+    border: 0;
+    box-shadow: 0 0 0 2px #1a1440, 0 0 0 4px rgba(255, 95, 168, 0.6), 0 8px 18px -8px rgba(139, 92, 246, 0.9);
+    transition: transform 0.18s, box-shadow 0.18s;
+}
+#messages-content #chat-window .chat-header .chat-avatar img:active { transform: scale(0.95); }
+
+/* botão voltar: vidro redondo */
+#messages-content #chat-window .chat-header .chat-back {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    transition: background 0.18s, transform 0.18s;
+}
+#messages-content #chat-window .chat-header .chat-back:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.16); }
+
+/* botão bloquear: círculo rosé discreto, fica vermelho forte só ao tocar/passar o mouse */
+#messages-content #chat-window .chat-header .chat-block-btn {
+    display: inline-grid; place-items: center; flex: none;
+    width: 2.5rem; height: 2.5rem; padding: 0;
+    color: #ff8fae;
+    background: rgba(255, 79, 120, 0.12);
+    border: 1px solid rgba(255, 79, 120, 0.38);
+    border-radius: 50%;
+    box-shadow: 0 8px 18px -12px rgba(255, 79, 120, 0.8);
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
+}
+#messages-content #chat-window .chat-header .chat-block-btn svg { width: 1.15rem; height: 1.15rem; stroke-width: 2; }
+#messages-content #chat-window .chat-header .chat-block-btn:hover,
+#messages-content #chat-window .chat-header .chat-block-btn:focus-visible {
+    color: #fff; background: rgba(255, 79, 120, 0.3); border-color: rgba(255, 79, 120, 0.75);
+}
+#messages-content #chat-window .chat-header .chat-block-btn:active { transform: scale(0.92); }
+#messages-content #chat-window .chat-header .chat-block-btn:focus-visible { outline: 2px solid #ff8fae; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+    /* "Ver perfil" sai do cabeçalho no celular: abre pela foto */
+    #messages-content #chat-window .chat-header .btn-view { display: none !important; }
+
+    /* com o espaço liberado, o nome aparece inteiro (até 2 linhas) */
+    #messages-content #chat-window .chat-name-row strong {
+        display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+        white-space: normal; overflow: hidden; text-overflow: clip;
+        font-size: 1.02rem; line-height: 1.2; overflow-wrap: anywhere;
+    }
+    #messages-content #chat-window .chat-header .chat-block-btn { width: 2.4rem; height: 2.4rem; }
+}
