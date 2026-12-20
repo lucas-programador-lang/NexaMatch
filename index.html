@@ -1,186 +1,213 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compartilhar Projetos | A vitrine para suas ideias</title>
-
-<meta name="description" content="Publique seus projetos, receba feedback da comunidade e ganhe visibilidade. Assine para publicar e participe do nosso programa de afiliados.">
-
-<!-- Tags amigáveis para quando alguém compartilhar seu link no WhatsApp, Discord ou LinkedIn -->
-<meta property="og:title" content="Compartilhar Projetos | A vitrine para suas ideias">
-<meta property="og:description" content="Publique seus projetos, receba feedback da comunidade e ganhe visibilidade. Participe do nosso programa de afiliados.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="/style.css?v=21">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="manifest" href="/manifest.json">
-
-<!-- MEMÓRIA DE TEMA ANTI-PISCAR -->
-<script>
-  if (localStorage.getItem('theme') !== 'light') {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
-</script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>NexaMatch</title>
+    <meta name="theme-color" content="#0d0b1c">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="style.css?v=20261218k">
+    <!-- Tema visual (cores, fundo, menus). Vem depois do style.css para valer por cima. -->
+    <link rel="stylesheet" href="theme.css?v=20261216f">
+    <!-- Tema das páginas internas: Matches, Mensagens, Avisos e Perfil. -->
+    <link rel="stylesheet" href="theme-pages.css?v=20261216f">
+    <!-- Página Meu Perfil: topo, menu de seções, formulário, prévia e conta. -->
+    <link rel="stylesheet" href="theme-profile.css?v=20261219b">
+    <!-- Tela de Mensagens: lista de conversas, janela e campo de digitar. -->
+    <link rel="stylesheet" href="theme-messages.css?v=20261216f">
+    <!-- Logo nova: ícone com coração + N, e o nome Nexa/Match. Fica por último. -->
+    <link rel="stylesheet" href="logo.css?v=20261220a">
+    <link rel="stylesheet" href="profile-page.css?v=20261219e">
+    <link rel="stylesheet" href="discover.css?v=20261220a">
+    <link rel="stylesheet" href="matches.css?v=20261219c">
+    <link rel="stylesheet" href="notifications.css?v=20261220a">
+    <link rel="stylesheet" href="chat.css?v=20261219j">
+    <link rel="stylesheet" href="me.css?v=20261219d">
+    <!-- Meu Perfil: visual novo de Sobre você, Interesses, Fotos e Conta. Fica por último. -->
+    <link rel="stylesheet" href="me-sections.css?v=20261219k">
+    <link rel="stylesheet" href="photo-fit.css?v=20261219a">
+    <!-- Meu Perfil: visual premium escuro minimalista (opção E). Fica por último. -->
+    <link rel="stylesheet" href="me-premium.css?v=20261220t">
+    <!-- Mensagens: visual novo (lista, saldo, balões e campo). Fica por último. -->
+    <link rel="stylesheet" href="chat-v2.css?v=20261220a">
+    <!-- Meus Matches: visual novo (cartão de quem está aguardando, vazio e contadores). Fica por último. -->
+    <link rel="stylesheet" href="matches-v2.css?v=20261220f">
+    <link rel="stylesheet" href="nav-dock.css?v=20261220a">
+    <link rel="stylesheet" href="menu-dw.css?v=20261220a">
+    <link rel="stylesheet" href="country-filter.css?v=20261220a">
+    <link rel="icon" type="image/svg+xml" href="logo.svg?v=20261220a">
+    <!-- Só entra quem estiver logado: o script.js confere o login no Firebase e, se
+         não houver, manda para o login. Até lá a página fica escondida (se algo falhar,
+         ela aparece depois de 6 segundos para você ver o que está acontecendo). -->
+    <style>
+        body.auth-pending { visibility: hidden; animation: auth-reveal 0s 6s forwards; }
+        @keyframes auth-reveal { to { visibility: visible; } }
+    </style>
 </head>
-<body>
-
-<!-- ===== HEADER ===== -->
-<header class="site-header" id="siteHeader">
-  <div class="header-inner container">
-    <a href="#/" class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-          <rect x="2" y="9" width="12" height="16" rx="2" fill="var(--gold-500)" transform="rotate(-8 8 17)"/>
-          <rect x="10" y="5" width="12" height="16" rx="2" fill="var(--blue-600)" transform="rotate(6 16 13)"/>
-        </svg>
-      </span>
-      <span class="brand-name">Compartilhar <em>Projetos</em></span>
-    </a>
-
-    <nav class="main-nav" id="mainNav">
-      <a href="#/explorar">Explorar</a>
-      <a href="#/comunidade">Comunidade</a>
-      <a href="#/planos">Planos</a>
-      <a href="#/ranking">Ranking</a>
-      <a href="#/indicacoes" class="auth-only">Indicações</a>
-    </nav>
-
-    <div class="header-actions">
-      <!-- Botão de Tema -->
-      <button id="themeToggle" class="btn btn-ghost btn-sm" aria-label="Alternar tema" style="padding: 6px 10px; margin-right: 8px; color: var(--text-main); display: flex; align-items: center; justify-content: center; border: none;">
-        <span id="themeIcon"></span>
-      </button>
-
-      <div class="guest-only header-guest-actions">
-        <a href="/login.html" class="btn btn-ghost btn-sm">Entrar</a>
-        <a href="/register.html" class="btn btn-primary btn-sm">Cadastrar</a>
-      </div>
-      <div class="auth-only header-user-actions">
-        <span class="sub-pill" id="subPill">—</span>
-        <button class="avatar-btn" id="avatarBtn" aria-haspopup="true" aria-expanded="false">
-          <span class="avatar-circle" id="avatarInitial">?</span>
-        </button>
-        <div class="user-menu" id="userMenu">
-          <!-- BIOMETRIA NO MENU PRINCIPAL -->
-          <a href="#" onclick="tentarAcessarPainel(event)">Meu painel</a>
-          <a href="#/perfil">Meu perfil</a>
-          <a href="#/indicacoes">Indicações</a>
-          <a href="#/ranking">Ranking</a>
-          <a href="#/planos">Assinatura</a>
-          <a href="#/avaliar">Avaliar plataforma</a>
-          <a href="/admin.html" class="admin-only">Painel admin</a>
-          <button id="logoutBtn">Sair</button>
+<body class="auth-pending">
+    <header>
+        <div class="logo" role="img" aria-label="NexaMatch"><b class="logo-word"><img class="logo-img" src="logo-wordmark.svg?v=20261218a" alt="" decoding="async"></b></div>
+        <nav>
+            <a href="#" class="active" onclick="changePage('descobrir', this)"><span class="nav-label">Descobrir</span></a>
+            <a href="#" onclick="changePage('matches', this)"><span class="nav-label"><span class="nav-extra">Meus </span>Matches</span> <span class="nav-badge" id="matches-badge"></span></a>
+            <a href="#" onclick="changePage('mensagens', this)"><span class="nav-label">Mensagens</span> <span class="nav-badge" id="messages-badge"></span></a>
+            <a href="#" onclick="changePage('notificacoes', this)"><span class="nav-label">Avisos</span> <span class="nav-badge" id="notifications-badge"></span></a>
+            <a href="#" onclick="changePage('perfil', this)"><span class="nav-label"><span class="nav-extra">Meu </span>Perfil</span></a>
+        </nav>
+        <div class="hd-right">
+            <button type="button" class="dw-open" id="dw-open" aria-label="Abrir menu" aria-controls="dw-panel" aria-expanded="false">
+                <span class="dw-avatar" id="dw-open-avatar" aria-hidden="true"></span>
+                <i class="dw-open-dot" aria-hidden="true"></i>
+            </button>
         </div>
-      </div>
-      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-  
-  <!-- MENU MOBILE COM BIOMETRIA E CORREÇÃO DE SCROLL -->
-  <nav class="mobile-nav" id="mobileNav">
-    <a href="#/explorar">Explorar projetos</a>
-    <a href="#/comunidade">Comunidade</a>
-    <a href="#/planos">Planos</a>
-    <a href="#/ranking">Ranking</a>
-    <a href="#/indicacoes" class="auth-only">Indicações</a>
-    
-    <!-- BIOMETRIA NO MENU MOBILE -->
-    <a href="#" onclick="tentarAcessarPainel(event)" class="auth-only">Meu painel</a>
-    
-    <a href="#/perfil" class="auth-only">Meu perfil</a>
-    <a href="#/avaliar" class="auth-only">Avaliar plataforma</a>
-    <button id="logoutBtnMobile" class="auth-only">Sair</button>
-    <a href="/login.html" class="guest-only">Entrar</a>
-    <a href="/register.html" class="guest-only btn-fill">Cadastrar</a>
-  </nav>
-</header>
+    </header>
 
-<main id="app" role="main"></main>
 
-<!-- ===== FOOTER ===== -->
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <span class="brand-name">Compartilhar <em>Projetos</em></span>
-      <p>A plataforma de assinatura para publicar e descobrir projetos incríveis.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Plataforma</h4>
-      <a href="#/explorar">Explorar projetos</a>
-      <a href="#/comunidade">Comunidade</a>
-      <a href="#/planos">Planos de assinatura</a>
-      <a href="#/ranking">Ranking</a>
-      <a href="#/avaliar">Avaliar plataforma</a>
-      <a href="https://chat.whatsapp.com/L9d1UKFRsKvIFtm0W9jPJi" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
-        <svg width="18" height="18" viewBox="0 0 448 512" fill="#25D366">
-          <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
-        </svg>
-        Canal no WhatsApp
-      </a>
-    </div>
-    <div class="footer-col">
-      <h4>Conta</h4>
-      <a href="/login.html" class="guest-only">Entrar</a>
-      <a href="/register.html" class="guest-only">Criar conta</a>
-      <a href="#/indicacoes" class="auth-only">Programa de indicação</a>
-    </div>
-    <div class="footer-col">
-      <h4>Empresa</h4>
-      <a href="/admin.html">Área administrativa</a>
-      <a href="/sobre.html">Sobre</a>
-      <a href="/como-funciona.html">Como funciona</a>
-      <a href="/termos.html">Termos de Uso</a>
-      <a href="/privacidade.html">Política de Privacidade</a>
-      <a href="/apk.html">Baixar app</a>
-    </div>
-  </div>
-  <div class="container footer-bottom">
-    <span>© 2026 Compartilhar Projetos. Todos os direitos reservados.</span>
-  </div>
-</footer>
+    <!-- Menu lateral (abre pelo avatar no topo) -->
+    <div class="dw-scrim" id="dw-scrim" aria-hidden="true"></div>
+    <aside class="dw" id="dw-panel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" tabindex="-1">
+        <div class="dw-card">
+        <div class="dw-head">
+            <button type="button" class="dw-back" data-dw-close aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
 
-<!-- ===== TOAST ===== -->
-<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+        <div class="dw-scroll">
+            <button type="button" class="dw-profile" data-go="perfil">
+                <span class="dw-avatar dw-avatar-lg" id="dw-avatar" aria-hidden="true"></span>
+                <span class="dw-pf-text">
+                    <strong id="dw-name">Meu perfil</strong>
+                    <small id="dw-handle">Ver e editar perfil</small>
+                </span>
+                <span class="dw-pf-cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+                <span class="dw-pf-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </button>
 
-<script type="module" src="/script.js?v=23"></script>
-<script>
-  (function () {
-    function updateFade(wrap) {
-      wrap.classList.toggle('is-scrollable-left', wrap.scrollLeft > 4);
-      wrap.classList.toggle('is-scrollable-right', wrap.scrollLeft + wrap.clientWidth < wrap.scrollWidth - 4);
-    }
+            <section class="dw-wallet" id="dw-wallet" hidden>
+                <span class="dw-wallet-deco" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 54C12 40 6 28 10 19C14 10 27 9 32 19C37 9 50 10 54 19C58 28 52 40 32 54Z"/></svg></span>
+                <p class="dw-wallet-label" id="dw-wallet-label">Meu saldo</p>
+                <strong class="dw-wallet-value" id="dw-wallet-value">R$ 0,00</strong>
+                <button type="button" class="dw-wallet-btn" id="dw-wallet-btn" data-action="topup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar saldo</span></button>
+            </section>
 
-    function updateAllFades() {
-      document.querySelectorAll('.table-wrap').forEach(updateFade);
-    }
+            <section class="dw-comp" id="dw-comp" aria-label="Perfil completo">
+                <div class="dw-comp-top"><span>Perfil completo</span><b id="dw-comp-pct">0%</b></div>
+                <div class="dw-comp-bar"><i id="dw-comp-fill"></i></div>
+                <div class="dw-comp-chips" id="dw-comp-chips"></div>
+            </section>
 
-    document.addEventListener('scroll', function (e) {
-      if (e.target.classList && e.target.classList.contains('table-wrap')) {
-        updateFade(e.target);
-      }
-    }, true); 
+            <div class="dw-stats" id="dw-stats" aria-label="Sua atividade"></div>
 
-    var appEl = document.getElementById('app');
-    if (appEl) {
-      new MutationObserver(updateAllFades).observe(appEl, { childList: true, subtree: true });
-    }
-    window.addEventListener('resize', updateAllFades);
+            <button type="button" class="dw-item" data-go="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Meu Perfil</span></button>
+            <button type="button" class="dw-item" data-tab="me-step-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Minhas fotos</span><small class="dw-count" id="dw-photos">0/5</small><span class="dw-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span></button>
+            <button type="button" class="dw-item" data-action="copylink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copiar meu link</span></button>
+            <hr class="dw-sep">
+            <button type="button" class="dw-item dw-toggle" id="dw-sound" role="switch" aria-checked="true" data-action="sound" onclick="toggleSound()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Sons do chat</span><i class="dw-switch" aria-hidden="true"></i></button>
+        </div>
+        </div>
 
-    updateAllFades(); 
-  })();
-</script>
-<script src="/cookie-consent.js?"></script>
-<script src="atualizador.js?"></script>
+        <div class="dw-foot">
+            <button type="button" class="dw-item dw-logout" data-action="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sair da conta</span></button>
+        </div>
+    </aside>
 
-</body>
+    <main>
+        <!-- Página 1: Descobrir (Visível por padrão) -->
+        <div id="page-descobrir" class="page-content">
+            <div class="controls page-head">
+                <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+                <div class="ph-text">
+                    <h1>Mural de Conexões</h1>
+                    <p>Deslize, curta e conheça gente nova.</p>
+                </div>
+                <div class="location-filters">
+                    <!-- Países com bandeira (o script.js monta a lista) -->
+                    <div class="cf" id="country-filter">
+                        <button type="button" class="cf-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Filtrar por país">
+                            <span class="cf-cur"></span>
+                            <svg class="cf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="cf-pop" hidden>
+                            <input type="search" class="cf-search" placeholder="Buscar país" aria-label="Buscar país" autocomplete="off">
+                            <ul class="cf-list" role="listbox" aria-label="Países"></ul>
+                        </div>
+                    </div>
+                    <select id="state-filter" aria-label="Filtrar por estado" onchange="setStateFilter(this.value)">
+                        <option value="all">Todo o Brasil</option>
+                    </select>
+                    <select id="city-filter" aria-label="Filtrar por cidade" onchange="setCityFilter(this.value)" disabled>
+                        <option value="all">Todas as cidades</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Filtro de gênero (o JavaScript monta os botões) -->
+            <div id="discover-filter" class="gender-filter" role="group" aria-label="Filtrar por gênero"></div>
+            <!-- O JavaScript vai inserir os cards aqui dentro -->
+            <div id="profiles-grid" class="grid"></div>
+        </div>
+
+        <!-- Página 2: Meus Matches (Oculta por padrão) -->
+        <div id="page-matches" class="page-content" style="display: none;">
+            <div class="page-head">
+                <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+                <div class="ph-text">
+                    <h1>Meus Matches</h1>
+                    <p>Quem também curtiu você e quem ainda está respondendo.</p>
+                </div>
+            </div>
+            <!-- O JavaScript monta a lista aqui dentro -->
+            <div id="matches-content"></div>
+        </div>
+
+        <!-- Página 3: Mensagens (Oculta por padrão) -->
+        <div id="page-mensagens" class="page-content" style="display: none;">
+            <div class="page-head">
+                <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.6-.8L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+                <div class="ph-text">
+                    <h1>Mensagens</h1>
+                    <p>Suas conversas em um só lugar.</p>
+                </div>
+            </div>
+            <!-- O JavaScript monta a lista de conversas e o chat aqui dentro -->
+            <div id="messages-content"></div>
+        </div>
+
+        <!-- Página: Notificações (quem curtiu você / quem deu match) -->
+        <div id="page-notificacoes" class="page-content" style="display: none;">
+            <div class="page-head">
+                <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+                <div class="ph-text">
+                    <h1>Notificações</h1>
+                    <p>Curtidas e matches novos, do mais recente ao mais antigo.</p>
+                </div>
+            </div>
+            <div id="notifications-content"></div>
+        </div>
+
+        <!-- Página 4: Meu Perfil (Oculta por padrão) -->
+        <div id="page-perfil" class="page-content" style="display: none;">
+            <h1>Meu Perfil</h1>
+            <!-- O JavaScript monta o perfil e o formulário aqui dentro -->
+            <div id="my-profile"></div>
+        </div>
+
+        <!-- Página: Perfil da pessoa (aberta ao clicar em "Ver Perfil") -->
+        <div id="page-perfil-pessoa" class="page-content" style="display: none;">
+            <div id="profile-detail"></div>
+        </div>
+    </main>
+
+    <!-- Aviso rápido (ex.: "Deu match!") -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="background.js?v=20261216a" defer></script>
+    <script src="nav.js?v=20261112c" defer></script>
+    <script src="chat-emoji.js?v=20261220a" defer></script>
+    <script src="matches-v2.js?v=20261220f" defer></script>
+    <script src="drawer.js?v=20261220a" defer></script>
+    <script src="swipe.js?v=20261114a" defer></script>
+    <script src="profile-link.js?v=20261219d" defer></script>
+    <script src="profile-tabs.js?v=20261220b" defer></script>
+    <script type="module" src="script.js?v=20261220h"></script>
 </html>
