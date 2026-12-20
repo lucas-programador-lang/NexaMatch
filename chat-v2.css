@@ -1,0 +1,119 @@
+/* ==========================================================
+   NexaMatch — chat-v2.css (Mensagens · visual "Opção F")
+   Vem POR ÚLTIMO (depois do photo-fit.css). Só muda o visual:
+   nenhuma função, texto ou nome de classe do site foi alterado.
+   Para voltar ao visual antigo, basta tirar a linha deste
+   arquivo do index.html.
+   ========================================================== */
+
+/* ---------- painéis: mais fundo e sombra ---------- */
+#messages-content #chat-list,
+#messages-content #chat-window {
+    background: #141024;
+    border: 1px solid #2a2147;
+    box-shadow: 0 24px 56px -30px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- SALDO: cartão com degradê ---------- */
+#messages-content #chat-list .wallet-bar:not(.earn) {
+    position: relative; overflow: hidden; isolation: isolate;
+    padding: 1.05rem 1.1rem; margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #c42e80 0%, #7c4deb 100%);
+    border: 0; border-radius: 1.4rem;
+    box-shadow: 0 16px 34px -20px rgba(196, 46, 128, 0.8);
+}
+#messages-content #chat-list .wallet-bar:not(.earn)::before,
+#messages-content #chat-list .wallet-bar:not(.earn)::after {
+    content: ""; position: absolute; z-index: -1; border-radius: 50%; background: rgba(255, 255, 255, 0.12);
+}
+#messages-content #chat-list .wallet-bar:not(.earn)::before { width: 7.5rem; height: 7.5rem; right: -2rem; top: -2.4rem; }
+#messages-content #chat-list .wallet-bar:not(.earn)::after  { width: 5.5rem; height: 5.5rem; right: 3rem; bottom: -3.4rem; background: rgba(255, 255, 255, 0.09); }
+#messages-content #chat-list .wallet-bar:not(.earn) small { color: #f7ebff; font-weight: 600; }
+#messages-content #chat-list .wallet-bar:not(.earn) strong {
+    display: block; margin-top: 0.1rem; color: #fff; font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+}
+#messages-content #chat-list .wallet-bar:not(.earn) button {
+    min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 0.9rem;
+    background: #fff; color: #4a1d8f; font-weight: 800; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.5);
+}
+#messages-content #chat-list .wallet-bar:not(.earn) button:hover { filter: none; background: #f6f0ff; }
+
+/* ---------- LISTA ---------- */
+#messages-content #chat-list .chat-list-title strong { font-size: 1.05rem; font-weight: 800; }
+#messages-content #chat-list .chat-list-title .count {
+    background: #261f48; color: #e9e3fa; border-radius: 99px; font-weight: 700;
+}
+#messages-content #chat-list .chat-item { border-radius: 1.25rem; padding: 0.8rem; }
+#messages-content #chat-list .chat-item:hover { background: rgba(255, 255, 255, 0.045); }
+#messages-content #chat-list .chat-item.active {
+    background: linear-gradient(135deg, rgba(196, 46, 128, 0.22), rgba(124, 77, 235, 0.22));
+    border-color: #6b46c9;
+}
+#messages-content #chat-list .chat-item .chat-avatar img,
+#messages-content #chat-list .chat-item.active .chat-avatar img { box-shadow: 0 0 0 2px #141024, 0 0 0 4px #b05ce0; }
+#messages-content #chat-list .chat-item.has-unread .chat-avatar img { box-shadow: 0 0 0 2px #141024, 0 0 0 4px #ff5fa8; }
+#messages-content #chat-list .chat-item-info strong { font-weight: 700; }
+#messages-content #chat-list .chat-item-info > span { color: #cfc4ea; }
+#messages-content #chat-list .unread-badge {
+    background: #e5509a; color: #fff; font-weight: 800; box-shadow: 0 6px 14px -6px rgba(229, 80, 154, 0.8);
+}
+
+/* ---------- CABEÇALHO DA CONVERSA ---------- */
+#messages-content #chat-window .chat-header {
+    padding: 1rem 1.4rem; background: #171229; border-bottom: 1px solid #2a2147;
+}
+#messages-content #chat-window .chat-header .chat-avatar { width: 3.5rem; height: 3.5rem; }
+#messages-content #chat-window .chat-header .chat-avatar img {
+    border: 0; box-shadow: 0 0 0 2px #171229, 0 0 0 4px #b05ce0;
+}
+#messages-content #chat-window .chat-header .chat-avatar .presence-dot { border-color: #171229; width: 0.95rem; height: 0.95rem; }
+#messages-content #chat-window .chat-name-row strong { font-size: 1.2rem; font-weight: 800; }
+#messages-content #chat-window .chat-header .btn-view,
+#messages-content #chat-window .chat-menu-btn {
+    background: transparent; border: 1px solid #3a2c63; color: #f5f1ff; border-radius: 0.9rem; font-weight: 700;
+}
+#messages-content #chat-window .chat-menu-btn { background: #221a3b; border-color: transparent; }
+#messages-content #chat-window .chat-header .btn-view:hover,
+#messages-content #chat-window .chat-menu-btn:hover { background: #2c2250; }
+
+/* ---------- MENSAGENS ---------- */
+#messages-content #chat-window #chat-thread {
+    padding: 1.4rem 1.8rem;
+    background:
+        radial-gradient(28rem 16rem at 100% 0%, rgba(124, 77, 235, 0.10), transparent 70%),
+        radial-gradient(24rem 14rem at 0% 100%, rgba(196, 46, 128, 0.09), transparent 70%),
+        #0f0b1d;
+}
+#messages-content #chat-thread .bubble { font-size: 0.97rem; line-height: 1.5; border-radius: 1.3rem; max-width: min(78%, 29rem); }
+#messages-content #chat-thread .bubble:not(.has-image):not(.typing) { padding: 0.7rem 1.05rem 0.5rem; }
+#messages-content #chat-thread .bubble.me {
+    background: linear-gradient(135deg, #c42e80 0%, #7c4deb 100%);
+    box-shadow: 0 10px 24px -12px rgba(124, 77, 235, 0.75);
+    border-bottom-right-radius: 0.4rem;
+}
+#messages-content #chat-thread .bubble.them {
+    background: #1d1735; border: 1px solid #2f2554; border-bottom-left-radius: 0.4rem;
+}
+#messages-content #chat-thread .bubble.them small { color: #9d91bf; }
+#messages-content #chat-thread .bubble.me small { color: rgba(255, 255, 255, 0.85); }
+#messages-content #chat-thread .thread-day span {
+    background: #1b1631; border: 1px solid #2a2147; color: #cfc4ea; font-weight: 600; border-radius: 99px; padding: 0.35rem 0.9rem;
+}
+
+/* ---------- CAMPO DE MENSAGEM ---------- */
+#messages-content #chat-window .chat-form {
+    background: #1d1735; border: 1px solid #3a2c63; border-radius: 99px;
+}
+#messages-content #chat-window .chat-form:focus-within {
+    border-color: #b05ce0; box-shadow: 0 0 0 3px rgba(176, 92, 224, 0.2);
+}
+#messages-content #chat-window .chat-form #chat-input::placeholder { color: #b3a8d1; }
+#messages-content #chat-window .chat-send:not(:disabled) {
+    background: linear-gradient(135deg, #c42e80 0%, #7c4deb 100%);
+    box-shadow: 0 8px 20px -6px rgba(196, 46, 128, 0.65);
+}
+
+/* ---------- avisos de movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+    #messages-content #chat-list .wallet-bar:not(.earn) button { transition: none; }
+}
