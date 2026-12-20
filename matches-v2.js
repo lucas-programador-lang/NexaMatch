@@ -3,7 +3,6 @@
    Complementos visuais da tela Meus Matches (Opção G):
    - cards de match: etiqueta "Novo" e linha "Deram match hoje"
    - linha do tempo e botão "Ver perfil" no cartão de quem está aguardando
-   - contadores (Matches / Aguardando) ao lado do título da página
    Não mexe no script.js: observa a tela e acrescenta os elementos
    sozinho, sempre que ela for redesenhada. Os botões continuam usando
    as funções do site (viewProfile e removeLike).
@@ -124,32 +123,11 @@
         }
     }
 
-    function setText(node, value) {
-        if (node.textContent !== value) node.textContent = value;
-    }
-
-    function updateStats() {
-        var head = document.querySelector('#page-matches .page-head');
-        if (!head) return;
-        var box = head.querySelector('.mt-stats');
-        if (!box) {
-            box = el('div', 'mt-stats');
-            box.innerHTML = '<div class="mt-stat"><b data-k="m">0</b><span>Matches</span></div>' +
-                            '<div class="mt-stat wait"><b data-k="p">0</b><span>Aguardando</span></div>';
-            head.appendChild(box);
-        }
-        var m = document.querySelector('#matches-content .mt-main .mt-count');
-        var p = document.querySelector('#matches-content .mt-side .mt-count');
-        setText(box.querySelector('[data-k="m"]'), m ? m.textContent.trim() : '0');
-        setText(box.querySelector('[data-k="p"]'), p ? p.textContent.trim() : '0');
-    }
-
     var queued = false;
     function scan() {
         queued = false;
         document.querySelectorAll('#matches-content .mt-row:not(.mt-v2)').forEach(decorateRow);
         document.querySelectorAll('#matches-content .mt-card:not(.mt-v2)').forEach(decorateCard);
-        updateStats();
     }
     function schedule() {
         if (queued) return;
