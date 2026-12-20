@@ -338,3 +338,51 @@
         background-color: #a855f7;
     }
 }
+
+/* ==========================================================
+   Celular e tablet (960px ou menos): mesmo visual do computador
+   Seções planas, título grande, resumo compacto, barra de salvar sólida.
+   Só visual: abas, salvar, prévia e fotos continuam iguais.
+   ========================================================== */
+@media (max-width: 960px) {
+    /* sem o título "Meu Perfil" (como no computador) */
+    #page-perfil > h1 { display: none; }
+
+    /* resumo compacto: foto, nome e progresso (sem selos, estatísticas e "remover foto") */
+    #my-profile .me-page .mp-card {
+        display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.8rem 0.85rem; padding: 1rem; text-align: left;
+    }
+    #my-profile .me-page .mp-avatar-wrap,
+    #my-profile .me-page .mp-avatar { width: 3.2rem; height: 3.2rem; }
+    #my-profile .me-page .mp-avatar { font-size: 1.3rem; }
+    #my-profile .me-page .mp-id { align-items: flex-start; text-align: left; min-width: 0; }
+    #my-profile .me-page .mp-name { font-size: 1.05rem; font-weight: 700; margin: 0; text-align: left; }
+    #my-profile .me-page .mp-sub,
+    #my-profile .me-page .mp-remove,
+    #my-profile .me-page .mp-stats { display: none; }
+    #my-profile .me-page .mp-progress { grid-column: 1 / -1; }
+
+    /* seções planas, sem cartão e sem ícone grande */
+    #my-profile .me-page .me-step.me-step-v2 {
+        background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; overflow: visible; gap: 1.3rem;
+    }
+    #my-profile .me-page .me-step.me-step-v2 > :not(.me-step-head) { margin-left: 0; margin-right: 0; }
+    #my-profile .me-page .me-step .pm-meta { margin: 0.4rem 0 0; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head { display: block; padding: 0.9rem 0 0.2rem; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head > i,
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head .me-step-state,
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head .me-count { display: none; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head h3 { font-size: 1.9rem; line-height: 1.1; }
+    #my-profile .me-page .me-step.me-step-v2 .me-step-head p { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.5; }
+    #my-profile .me-page .me-step.me-step-v2 .pm-meta + .me-step-head { padding-top: 0.9rem; }
+
+    /* "Conta" e "Bloqueados" no mesmo estilo */
+    #my-profile .me-page .me-tips { display: none; }
+
+    /* barra de salvar: igual à do computador (sólida, linha fina em cima), acima do menu de baixo */
+    #my-profile .me-page .me-save-bar {
+        background: #0f0f18; border: 1px solid #26263a; border-radius: 1.2rem; padding: 0.6rem 0.6rem 0.6rem 0.8rem;
+        -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -14px 18px -8px rgba(8, 8, 14, 0.95);
+    }
+    #my-profile .me-page .me-save-bar:has(.dirty) { background: #0f0f18; border-color: rgba(255, 200, 87, 0.5); }
+}
