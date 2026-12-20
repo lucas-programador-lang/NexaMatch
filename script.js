@@ -2739,6 +2739,7 @@ const ME_ICONS = {
     user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
     ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+    chevron: '<path d="M9 6l6 6-6 6"/>',
     shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
     pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
     mail: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/>',
@@ -3133,7 +3134,11 @@ function renderMyProfile() {
                     <article class="me-preview" id="me-preview"></article>
 
                     <section class="me-tips" aria-label="Checklist do perfil">
-                        <h4>Deixe seu perfil mais forte</h4>
+                        <div class="tips-head">
+                            <h4>Deixe seu perfil mais forte</h4>
+                            <b class="tips-count" id="me-tips-count">0/4</b>
+                        </div>
+                        <div class="tips-bar" aria-hidden="true"><i id="me-tips-bar"></i></div>
                         <ul id="me-tips"></ul>
                     </section>
                 </aside>
@@ -3201,11 +3206,11 @@ function updateMePreview() {
         </div>
         <div class="pv-body">
             <section>
-                <h5 class="pv-label">Sobre</h5>
+                <h5 class="pv-label">${meIcon('edit')}Sobre</h5>
                 <p class="pv-bio ${bio ? '' : 'empty'}">${bio ? escapeHtml(bio) : 'Sua bio aparece aqui.'}</p>
             </section>
             <section>
-                <h5 class="pv-label">Interesses</h5>
+                <h5 class="pv-label">${meIcon('sparkle')}Interesses</h5>
                 <div class="chips">
                     ${draftInterests.length
                         ? draftInterests.map(item => `<span class="chip">${escapeHtml(item)}</span>`).join('')
@@ -3234,14 +3239,23 @@ function updateMePreview() {
     const tips = document.getElementById('me-tips');
     if (tips) {
         const items = [
-            [Boolean(draftPhoto), 'Adicione uma foto sua'],
-            [done['me-step-1'], 'Preencha nome, idade e cidade'],
-            [done['me-step-2'], 'Escreva uma bio curta'],
-            [done['me-step-3'], 'Escolha pelo menos 3 interesses']
+            [Boolean(draftPhoto), 'Adicione uma foto sua', ''],
+            [done['me-step-1'], 'Preencha nome, idade e cidade', 'me-step-1'],
+            [done['me-step-2'], 'Escreva uma bio curta', 'me-step-2'],
+            [done['me-step-3'], 'Escolha pelo menos 3 interesses', 'me-step-3']
         ];
+        // cada item que leva a uma aba vira atalho (o profile-tabs.js entende o meJump)
         tips.innerHTML = items
-            .map(([ok, text]) => `<li class="${ok ? 'ok' : ''}"><i>${meIcon('check')}</i>${text}</li>`)
+            .map(([ok, text, go]) => `<li class="${ok ? 'ok' : ''}${go ? ' go' : ''}"${go ? ` onclick="meJump('${go}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();meJump('${go}')}"` : ''}><i>${meIcon('check')}</i><span>${text}</span>${go ? `<em aria-hidden="true">${meIcon('chevron')}</em>` : ''}</li>`)
             .join('');
+        const doneCount = items.filter(item => item[0]).length;
+        const tipsCount = document.getElementById('me-tips-count');
+        if (tipsCount) {
+            tipsCount.textContent = doneCount + '/' + items.length;
+            tipsCount.classList.toggle('all', doneCount === items.length);
+        }
+        const tipsBar = document.getElementById('me-tips-bar');
+        if (tipsBar) tipsBar.style.width = (doneCount / items.length * 100) + '%';
     }
 
     updateSaveState();
