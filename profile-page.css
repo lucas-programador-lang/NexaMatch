@@ -107,12 +107,19 @@
 #profile-detail .pf-like svg { width: 1.9rem; height: 1.9rem; fill: currentColor; stroke: none; }
 #profile-detail .pf-unblock svg { fill: none; stroke: currentColor; stroke-width: 2.2; }
 #profile-detail .pf-like:hover { background: linear-gradient(135deg, #d6246e 0%, #7c3aed 100%); filter: brightness(1.1); }
-/* Curtido: verde-água cheio com o check escuro */
+/* Curtido: coração branco cheio em verde-água, com um selinho de check no canto */
 #profile-detail .pf-like.liked {
-    color: #04332c; background: #2dd4bf; border: 0;
-    box-shadow: 0 14px 28px -14px rgba(45, 212, 191, 0.7); cursor: default; filter: none; transform: none;
+    position: relative; color: #fff; border: 0;
+    background: linear-gradient(135deg, #14b8a6 0%, #0b7f73 100%);
+    box-shadow: 0 14px 28px -14px rgba(20, 184, 166, 0.8); cursor: default; filter: none; transform: none;
 }
-#profile-detail .pf-like.liked svg { fill: none; stroke: currentColor; stroke-width: 3; }
+#profile-detail .pf-like.liked svg { fill: currentColor; stroke: none; }
+#profile-detail .pf-liked-check {
+    position: absolute; right: -0.1rem; bottom: -0.1rem; width: 1.5rem; height: 1.5rem;
+    display: grid; place-items: center; color: #0b6b61; background: #fff; border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+#profile-detail .pf-like.liked .pf-liked-check svg { width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 3.2; }
 
 /* ----- cartões ----- */
 #profile-detail .pf-main { display: flex; flex-direction: column; gap: 1rem; min-width: 0; padding-top: 1.4rem; }
