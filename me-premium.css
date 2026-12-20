@@ -1,0 +1,150 @@
+/* ==========================================================
+   Meu Perfil: visual "Premium escuro minimalista" (opção E)
+   Só visual. Não muda nenhuma lógica: salvar, prévia, abas e fotos
+   continuam funcionando como antes. Carregado por ÚLTIMO no index.html.
+   Ideia: quase preto, bordas finas, UMA cor de destaque (violeta),
+   degradê rosa+violeta só nos botões principais e no progresso.
+   ========================================================== */
+
+#my-profile .me-page {
+    --ms-sheet: #0f0f18;
+    --ms-field: #0b0b13;
+    --ms-line: #1f1f2e;
+    --ms-mute: #a4a4bc;
+    --pm-ring: #2d2d44;
+    --pm-accent: #8b7bff;
+    --pm-grad: linear-gradient(135deg, #ff4d94, #7c5cff);
+}
+/* todas as seções usam a mesma cor de destaque */
+#my-profile .me-page #me-step-1,
+#my-profile .me-page #me-step-2,
+#my-profile .me-page #me-step-3,
+#my-profile .me-page #me-step-4,
+#my-profile .me-page #me-account { --ac: #8b7bff; --ac-ink: #fff; }
+
+/* ----- menu lateral ----- */
+#my-profile .me-page .me-tabs {
+    padding: 0.5rem; background: #0f0f18; border: 1px solid #1f1f2e; border-radius: 1.2rem;
+}
+#my-profile .me-page .me-tab {
+    padding: 0.75rem 0.9rem; color: #a4a4bc; font-weight: 600; border-radius: 0.85rem;
+    transition: background 0.15s, color 0.15s;
+}
+#my-profile .me-page .me-tab > i { color: #7c7c96; }
+#my-profile .me-page .me-tab:hover { color: #fff; background: #151522; }
+#my-profile .me-page .me-tab.active {
+    color: #fff; background: #171726; border-color: transparent; box-shadow: inset 0 0 0 1px #2d2d44;
+}
+#my-profile .me-page .me-tab.active > i { color: #b7abff; }
+
+/* ----- cartão do resumo do perfil ----- */
+#my-profile .me-page .mp-card {
+    background: radial-gradient(120% 60% at 50% 0%, rgba(124, 92, 255, 0.18), transparent 70%), #0f0f18;
+    border: 1px solid #1f1f2e; box-shadow: 0 24px 60px -40px rgba(0, 0, 0, 0.9);
+}
+
+/* ----- folha de cada seção: plana, sem cabeçalho colorido ----- */
+#my-profile .me-page .me-step.me-step-v2 {
+    padding: 0 0 1.5rem; background: #0f0f18; border: 1px solid #1f1f2e; border-radius: 1.5rem;
+    box-shadow: 0 24px 60px -40px rgba(0, 0, 0, 0.9);
+}
+#my-profile .me-page .me-step.me-step-v2 .me-step-head {
+    display: grid; align-items: center; column-gap: 0.9rem; row-gap: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "ico txt cnt st";
+    margin: 0; padding: 1.5rem 1.4rem 0.4rem; background: none; border: 0;
+}
+#my-profile .me-page .me-step.me-step-v2 .me-step-head::after { display: none; }
+#my-profile .me-page .me-step.me-step-v2 .me-step-head > i,
+#my-profile .me-page .me-step.me-step-v2.done .me-step-head > i {
+    width: 2.8rem; height: 2.8rem; border-radius: 0.9rem; background: #1a1a28; border: 0;
+    box-shadow: inset 0 0 0 1px #2a2a3e; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+#my-profile .me-page .me-step.me-step-v2 .me-step-head > i svg { width: 1.3rem; height: 1.3rem; color: #b7abff; filter: none; stroke-width: 1.8; }
+#my-profile .me-page .me-step.me-step-v2 .me-step-head h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; text-shadow: none; }
+#my-profile .me-page .me-step.me-step-v2 .me-step-head p { color: #a4a4bc; font-size: 0.92rem; }
+#my-profile .me-page .me-step.me-step-v2 .me-step-head .me-count {
+    color: #cfc8ff; background: rgba(139, 123, 255, 0.14); border: 1px solid rgba(139, 123, 255, 0.35);
+}
+#my-profile .me-page .me-step.me-step-v2 .me-step-head .me-step-state,
+#my-profile .me-page .me-step.me-step-v2.done .me-step-head .me-step-state {
+    color: #6c6c88; background: #151522; border: 1px solid #26263a;
+}
+#my-profile .me-page .me-step.me-step-v2.done .me-step-head .me-step-state {
+    color: #5be3a8; background: rgba(91, 227, 168, 0.1); border-color: rgba(91, 227, 168, 0.45);
+}
+
+/* ----- campos ----- */
+#my-profile .me-page #me-step-1 .input-wrap { background: #0b0b13; border: 1px solid #26263a; border-radius: 0.95rem; }
+#my-profile .me-page #me-step-1 .input-wrap:focus-within {
+    border-color: #8b7bff; box-shadow: 0 0 0 3px rgba(139, 123, 255, 0.22);
+}
+#my-profile .me-page #me-step-1 .input-wrap > svg { color: #7c7c96; }
+
+/* ----- botões Voltar / Próximo ----- */
+#my-profile .me-page .me-step.me-step-v2 .me-step-nav { border-top: 1px solid #1f1f2e; }
+#my-profile .me-page .me-step.me-step-v2 .me-nav-btn {
+    background: transparent; border: 1px solid #2a2a3e; color: #d9d9ea; border-radius: 0.85rem; font-weight: 600;
+}
+#my-profile .me-page .me-step.me-step-v2 .me-nav-btn:hover { background: #171726; }
+#my-profile .me-page .me-step.me-step-v2 .me-nav-next {
+    background: var(--pm-grad); border-color: transparent; color: #fff; font-weight: 700; box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+}
+
+/* ----- fotos: principal grande + 4 espaços (igual ao desenho) ----- */
+#my-profile .me-page .ph-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
+@media (min-width: 640px) {
+    #my-profile .me-page .ph-grid > :first-child {
+        grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%;
+    }
+}
+#my-profile .me-page .ph-tile,
+#my-profile .me-page .ph-add { border-radius: 1.3rem; }
+#my-profile .me-page .ph-tile { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+#my-profile .me-page .ph-add {
+    background: #0f0f18; border: 1px dashed #2e2e44; color: #8e8ea8; gap: 0.35rem;
+}
+#my-profile .me-page .ph-add:hover,
+#my-profile .me-page .ph-add.is-drag { background: #151522; border-color: #8b7bff; color: #fff; }
+#my-profile .me-page .ph-add-ico {
+    width: 2.6rem; height: 2.6rem; color: #c9c9de; background: #1a1a28; border-radius: 50%; box-shadow: inset 0 0 0 1px #2a2a3e;
+}
+#my-profile .me-page .ph-grid > :first-child .ph-add-ico { width: 3.2rem; height: 3.2rem; }
+#my-profile .me-page .ph-add-ico svg { width: 1.2rem; height: 1.2rem; }
+#my-profile .me-page .ph-add-n { position: absolute; left: 0.7rem; top: 0.55rem; font-size: 0.75rem; opacity: 0.6; }
+#my-profile .me-page .ph-n { background: rgba(8, 8, 14, 0.8); font-weight: 700; }
+#my-profile .me-page .ph-x { background: rgba(8, 8, 14, 0.8); border-color: rgba(255, 255, 255, 0.14); }
+#my-profile .me-page .me-photos-hint { color: #a4a4bc; }
+
+/* ----- prévia e checklist ----- */
+#my-profile .me-page .me-preview {
+    border: 1px solid #2a2a3e; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 80px -30px rgba(124, 92, 255, 0.45);
+}
+#my-profile .me-page .me-preview-label { color: #a4a4bc; font-weight: 600; }
+#my-profile .me-page .me-preview-label small { color: #7c7c96; }
+#my-profile .me-page .me-tips {
+    background: #0f0f18; border: 1px solid #1f1f2e; border-radius: 1.5rem; box-shadow: 0 24px 60px -40px rgba(0, 0, 0, 0.9);
+}
+
+/* ----- barra de salvar ----- */
+#my-profile .me-page .me-save-bar {
+    background: #0f0f18; border: 1px solid #1f1f2e; border-radius: 1.2rem; box-shadow: 0 20px 60px -30px rgba(0, 0, 0, 0.9);
+}
+#my-profile .me-page .btn-save {
+    background: var(--pm-grad); border: 0; color: #fff; font-weight: 700; border-radius: 0.9rem;
+    box-shadow: 0 10px 30px rgba(124, 92, 255, 0.4);
+}
+
+/* ----- Conta: cabeçalho plano também ----- */
+#my-profile .me-page .me-acct {
+    background: #0f0f18; border: 1px solid #1f1f2e; box-shadow: 0 24px 60px -40px rgba(0, 0, 0, 0.9);
+}
+#my-profile .me-page .me-acct .ac-head { background: none; padding-bottom: 0.6rem; }
+#my-profile .me-page .me-acct .ac-head::after { display: none; }
+#my-profile .me-page .me-acct .ac-head h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; text-shadow: none; }
+#my-profile .me-page .me-acct .ac-head p { color: #a4a4bc; }
+#my-profile .me-page .me-acct .ac-body { margin-top: 0; }
+#my-profile .me-page .me-acct .ac-emoji {
+    width: 2.8rem; height: 2.8rem; margin-bottom: 0.8rem; background: #1a1a28; border: 0; border-radius: 0.9rem;
+    box-shadow: inset 0 0 0 1px #2a2a3e;
+}
+#my-profile .me-page .me-acct .ac-emoji svg { width: 1.3rem; height: 1.3rem; color: #b7abff; stroke-width: 1.8; }
