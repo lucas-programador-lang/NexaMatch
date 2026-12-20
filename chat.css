@@ -554,3 +554,89 @@
 #messages-content #chat-window .chat-header-info .cs-city .loc-verified svg { overflow: visible; }
 #messages-content #chat-window .chat-header-info .cs-city .loc-verified svg { filter: none; }
 #messages-content #chat-window .chat-header-info .cs-city .loc-verified .seal { fill: rgba(45, 212, 191, 0.26); }
+
+
+/* ==========================================================
+   CABEÇALHO NO COMPUTADOR — v6
+   Linha de baixo: [visto hoje às 21:37]  |  [bandeira] Porto Velho, RO · Brasil [selo]
+   ========================================================== */
+@media (min-width: 601px) {
+    #messages-content #chat-window .chat-header {
+        align-items: center; gap: 1rem; padding: 1rem 1.3rem;
+        background: linear-gradient(100deg, rgba(139, 92, 246, 0.20) 0%, rgba(255, 95, 168, 0.07) 100%);
+    }
+
+    /* foto com o mesmo anel rosa do celular */
+    #messages-content #chat-window .chat-header .chat-avatar { width: 3.5rem; height: 3.5rem; }
+    #messages-content #chat-window .chat-header .chat-avatar img {
+        border: 0; box-shadow: 0 0 0 2px rgba(255, 95, 168, 0.7);
+    }
+    #messages-content #chat-window .chat-header .chat-avatar .presence-dot {
+        width: 0.95rem; height: 0.95rem; right: -2px; bottom: -2px; border: 2.5px solid #1a1440;
+    }
+
+    #messages-content #chat-window .chat-header-info { gap: 0.3rem; align-items: stretch; text-align: left; }
+    #messages-content #chat-window .chat-name-row { align-self: stretch; text-align: left; }
+    #messages-content #chat-window .chat-name-row strong {
+        display: block; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; text-align: left;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* linha de baixo: tudo na mesma altura, com espaços iguais */
+    #messages-content #chat-window .chat-status {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0; min-width: 0; overflow: visible;
+    }
+
+    /* "visto hoje às ..." (online não mostra texto: só a bolinha da foto) */
+    #messages-content #chat-window .cs-state {
+        display: inline-flex; align-items: center; flex: none; margin: 0;
+        font-size: 0.84rem; font-weight: 500; line-height: 1.2; color: #b4afdb;
+    }
+    #messages-content #chat-window .cs-state::before { display: none !important; }
+    #messages-content #chat-window .cs-state.on,
+    #messages-content #chat-window .cs-state.typing { color: #5be6a8; font-weight: 600; }
+
+    /* divisor fino entre o status e a cidade (no lugar do "·" solto) */
+    #messages-content #chat-window .cs-state:not([hidden]) + #chat-sub::before {
+        content: "" !important; display: block !important;
+        width: 1px; height: 0.95rem; margin: 0 0.85rem; opacity: 1;
+        background: rgba(255, 255, 255, 0.22);
+    }
+    #messages-content #chat-window #chat-sub .cs-city::before,
+    #messages-content #chat-window .cs-state:not([hidden]) + #chat-sub .cs-city::before { content: none !important; display: none !important; }
+
+    /* cidade: [bandeira] Porto Velho, RO · Brasil [selo] */
+    #messages-content #chat-window #chat-sub { display: inline-flex; align-items: center; min-width: 0; }
+    #messages-content #chat-window .cs-city {
+        display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0;
+        font-size: 0.86rem; font-weight: 500; line-height: 1.2; color: #e4e0fa;
+    }
+    #messages-content #chat-window .cs-city .place-text {
+        flex: 0 1 auto; min-width: 0; color: inherit; font-size: inherit;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    #messages-content #chat-window .cs-city .place-country { display: inline; color: #a9a4d0; font-size: inherit; }
+    #messages-content #chat-window .cs-city img.flag { width: 1.3rem !important; }
+    #messages-content #chat-window .chat-header-info .cs-city .loc-verified { width: 1.25rem; height: 1.25rem; margin: 0; }
+
+    /* botões da direita: mesma altura e alinhados */
+    #messages-content #chat-window .chat-header .btn-view {
+        height: 2.6rem; padding: 0 1.15rem; gap: 0.5rem; font-size: 0.88rem; font-weight: 600; border-radius: 999px;
+    }
+    #messages-content #chat-window .chat-header .chat-block-btn { width: 2.6rem; height: 2.6rem; }
+}
+
+/* v6b: divisor mais visível e sem folga duplicada */
+@media (min-width: 601px) {
+    #messages-content #chat-window #chat-sub { gap: 0; }
+    #messages-content #chat-window .cs-state:not([hidden]) + #chat-sub::before {
+        margin: 0 0.8rem; height: 1rem; background: rgba(255, 255, 255, 0.32); flex: none;
+    }
+}
+
+/* v6c: uma regra antiga aplicava a máscara de "pino" em todo span do cabeçalho; o divisor a herdava e virava um pontinho */
+@media (min-width: 601px) {
+    #messages-content #chat-window .cs-state:not([hidden]) + #chat-sub::before {
+        -webkit-mask: none !important; mask: none !important; border-radius: 1px;
+    }
+}
