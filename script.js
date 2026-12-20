@@ -2948,6 +2948,56 @@ function syncDrawer() {
     if (nameEl) nameEl.textContent = name || 'Meu perfil';
     const handleEl = document.getElementById('dw-handle');
     if (handleEl) handleEl.textContent = myProfile.username ? '@' + myProfile.username : 'Ver e editar perfil';
+    // saldo (homem) ou ganhos (mulher)
+    const wBox = document.getElementById('dw-wallet');
+    if (wBox) {
+        const wBtn = document.getElementById('dw-wallet-btn');
+        if (myGender === 'homem' || myGender === 'mulher') {
+            const isMan = myGender === 'homem';
+            wBox.hidden = false;
+            document.getElementById('dw-wallet-label').textContent = isMan ? 'Meu saldo' : 'Ganhos';
+            document.getElementById('dw-wallet-value').textContent = formatMoney(isMan ? walletCents : earnedCents);
+            if (wBtn) wBtn.hidden = !isMan;
+        } else {
+            wBox.hidden = true;
+        }
+    }
+
+    // perfil completo + atalhos do que falta
+    try {
+        const pct = profileCompletion(myProfile);
+        const pctEl = document.getElementById('dw-comp-pct');
+        if (pctEl) pctEl.textContent = pct + '%';
+        const fill = document.getElementById('dw-comp-fill');
+        if (fill) fill.style.width = pct + '%';
+        const todo = [];
+        if (!myProfile.photo) todo.push(['me-step-4', 'Adicionar foto']);
+        if (!myProfile.bio) todo.push(['me-step-2', 'Escrever bio']);
+        if ((myProfile.interests || []).length < 3) todo.push(['me-step-3', 'Escolher interesses']);
+        const chips = document.getElementById('dw-comp-chips');
+        if (chips) {
+            chips.hidden = todo.length === 0;
+            chips.innerHTML = todo.map(([tab, label]) =>
+                `<button type="button" class="dw-chip" data-tab="${tab}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${label}</button>`).join('');
+        }
+        const photosEl = document.getElementById('dw-photos');
+        if (photosEl) photosEl.textContent = `${(myProfile.photos || []).length}/${MAX_EXTRA_PHOTOS}`;
+    } catch (e) { /* menu segue funcionando sem o resumo */ }
+
+    // resumo da atividade
+    try {
+        const statsEl = document.getElementById('dw-stats');
+        if (statsEl) {
+            const items = [
+                [likedProfiles.size, 'Curtidas'],
+                [getMatches().length, 'Matches'],
+                [getPending().length, 'Aguardando'],
+                [publicProfiles().filter(likesYouNow).length, 'Te curtiram']
+            ];
+            statsEl.innerHTML = items.map(([n, l]) => `<div class="dw-stat"><strong>${n}</strong><span>${l}</span></div>`).join('');
+        }
+    } catch (e) { /* os números aparecem quando os dados chegarem */ }
+
     const soundEl = document.getElementById('dw-sound');
     if (soundEl) soundEl.setAttribute('aria-checked', soundOn ? 'true' : 'false');
 }
@@ -4598,7 +4648,7 @@ Object.assign(window, {
     fillLocation, verifyMyLocation, updateCountryFlag, setStateFilter, setCityFilter, clearLocationFilter, handleLike, handlePhotoUpload, handleExtraPhotos, removeExtraPhoto, openGallery, interestKey, logoutUser, openChat, quickInterest, removeInterest,
     removeLike, removeMyPhoto, renderMyAvatar, saveProfileForm, selectAllGenders, sendMessage,
     showToast, toggleDiscoverGender, toggleSound, updateMePreview, updateBioCount, viewProfile,
-    setNotificationFilter, blockPerson, unblockPerson, profileKeyOf, resolveProfileKey, copyMyLink, updateUsernameHint
+    setNotificationFilter, blockPerson, unblockPerson, profileKeyOf, resolveProfileKey, copyMyLink, updateUsernameHint, syncDrawer
 });
 
 const pendingDraft = readDraft();
