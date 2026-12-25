@@ -1292,6 +1292,7 @@ function renderProfiles() {
                     <h2 class="dc-name">${profile.name}${profile.age ? `<span class="dc-age">, ${profile.age}</span>` : ''}</h2>
                     <div class="dc-place">${placeHtml(profile)}</div>
                     ${interestChips || (hasBio ? `<p class="dc-bio">${profile.bio}</p>` : '')}
+                    ${hasBio ? `<template class="dc-bio-src">${profile.bio}</template>` : ''}
                 </div>
             </div>
             ${isMatch(profile.id) ? '<div class="dc-match">Match</div>' : ''}
