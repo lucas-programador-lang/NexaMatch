@@ -46,15 +46,53 @@ body:has(#page-descobrir:not([style*="none"])) {
   & .swipe-count { color:var(--r-muted) !important; }
 }
 
+/* Correções: fundo, título, filtros, logo e cartão */
+body:has(#page-descobrir:not([style*="none"]))::before,
+body:has(#page-descobrir:not([style*="none"]))::after { display:none !important; }
+body:has(#page-descobrir:not([style*="none"])) {
+  & main #page-descobrir .page-head h1 { -webkit-text-fill-color:transparent !important; max-width:none !important; }
+  & main #discover-filter { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; gap:.6rem; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  & header .logo { filter:hue-rotate(45deg) saturate(.85); }
+  & header nav a.active::before, & header nav .nx-ind::before { background:var(--r-rose) !important; }
+
+  /* cartão: tamanho definido no próprio item, sem depender das regras antigas */
+  & main #page-descobrir .swipe-wrap { width:100%; max-width:27rem; margin:0 auto; }
+  & main #page-descobrir #profiles-grid { display:block !important; width:100%; }
+  & main #page-descobrir #profiles-grid > .card.dc.is-current {
+    display:block !important; position:relative !important; width:100% !important; margin:0 !important; padding:0 !important;
+    aspect-ratio:auto !important; height:clamp(24rem, calc(100dvh - 17rem), 42rem) !important; min-height:24rem !important; max-height:none !important; }
+  & main #page-descobrir #profiles-grid > .card.dc .dc-photo { position:absolute !important; inset:0 !important; width:auto !important; height:auto !important; }
+  & main #page-descobrir #profiles-grid > .card.dc .btn-view {
+    position:absolute !important; inset:14px 14px auto auto !important; width:auto !important; height:40px !important; min-height:0 !important; flex:none !important; margin:0 !important; }
+}
+
 /* computador: título e filtros à esquerda, cartão à direita */
 @media (min-width:1100px) {
-  body:has(#page-descobrir:not([style*="none"])) #page-descobrir:not([style*="none"]) {
-    display:grid !important; grid-template-columns:minmax(0,34rem) minmax(0,28rem);
-    grid-template-rows:auto 1fr; column-gap:5rem; justify-content:center; align-items:start; padding-top:2rem;
-  }
-  body:has(#page-descobrir) #page-descobrir .page-head { grid-area:1/1; flex-direction:column !important; align-items:flex-start !important; text-align:left; margin:0 0 1rem !important; padding:0 !important; }
-  body:has(#page-descobrir) #page-descobrir .page-head h1 { font-size:4.6rem !important; line-height:1.02; max-width:8ch; }
-  body:has(#page-descobrir) #page-descobrir .location-filters { display:flex; flex-wrap:wrap; gap:.75rem; margin:1.5rem 0 0; justify-content:flex-start; }
-  body:has(#page-descobrir) main #discover-filter { grid-area:2/1; justify-content:flex-start; flex-wrap:wrap; margin:0 !important; }
-  body:has(#page-descobrir) #page-descobrir #profiles-grid { grid-area:1/2/3/3; width:100%; }
+  body:has(#page-descobrir:not([style*="none"])) main #page-descobrir:not([style*="none"]) {
+    display:grid !important; grid-template-columns:minmax(0,36rem) minmax(0,27rem); grid-template-rows:auto auto 1fr;
+    column-gap:4rem; justify-content:center; align-content:start; align-items:start; padding-top:1.5rem; }
+  body:has(#page-descobrir) main #page-descobrir .page-head { grid-area:1/1; display:flex !important; flex-direction:column !important; align-items:flex-start !important; text-align:left; width:100% !important; max-width:none !important; margin:0 0 1rem !important; padding:0 !important; }
+  body:has(#page-descobrir) main #page-descobrir .page-head h1 { font-size:4.4rem !important; line-height:1.05; }
+  body:has(#page-descobrir) main #page-descobrir .location-filters { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; width:100%; margin:1.5rem 0 0; }
+  body:has(#page-descobrir) main #page-descobrir .location-filters > * { width:100% !important; min-width:0 !important; max-width:none !important; }
+  body:has(#page-descobrir) main #page-descobrir #country-filter .cf-btn { width:100% !important; }
+  body:has(#page-descobrir) main #page-descobrir #discover-filter { grid-area:2/1; justify-content:flex-start; flex-wrap:wrap; margin:0 !important; }
+  body:has(#page-descobrir) main #page-descobrir .swipe-wrap { grid-area:1/2/4/3; }
+}
+
+/* Ajustes finais: botão de curtir, idade e espaçamento */
+body:has(#page-descobrir:not([style*="none"])) {
+  & main #page-descobrir .swipe-wrap .swipe-bar .swipe-act.like {
+    background:var(--r-prim) !important; border:1px solid #ffe5df !important; color:var(--r-ink) !important;
+    box-shadow:0 0 0 5px #f4b6b022, 0 14px 34px #c4667a88 !important; }
+  & main #page-descobrir .swipe-wrap .swipe-bar .swipe-act.like svg { color:var(--r-ink) !important; stroke:currentColor !important; }
+  & main #page-descobrir #profiles-grid .dc-age { font-family:'DM Serif Display',Georgia,serif; }
+  & main #page-descobrir .page-head > * { flex:0 0 auto !important; }
+  & main #page-descobrir .page-head { justify-content:flex-start !important; height:auto !important; min-height:0 !important; align-self:start !important; }
+}
+
+/* celular: cartão menor, para sobrar espaço para os botões */
+@media (max-width:720px) {
+  body:has(#page-descobrir:not([style*="none"])) main #page-descobrir #profiles-grid > .card.dc.is-current {
+    height:clamp(18rem, calc(100dvh - 27rem), 34rem) !important; min-height:18rem !important; }
 }
