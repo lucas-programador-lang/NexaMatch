@@ -1,0 +1,54 @@
+// Mural (opção A): botão de filtros no celular, painel "Sobre" e botão "Limpar filtros".
+addEventListener('DOMContentLoaded', () => {
+    const page = document.getElementById('page-descobrir');
+    const grid = document.getElementById('profiles-grid');
+    if (!page || !grid) return;
+    const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; };
+
+    const toggle = el('button', 'da-filter-btn');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', 'Filtrar por país, estado e cidade');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+    toggle.onclick = () => toggle.setAttribute('aria-expanded', String(page.classList.toggle('da-open')));
+    page.querySelector('.page-head').appendChild(toggle);
+
+    const side = el('aside', 'da-side');
+    side.hidden = true;
+    page.appendChild(side);
+
+    let last = null;
+    function fill() {
+        const card = grid.hidden ? null : grid.querySelector('.card.is-current');
+        const name = card?.querySelector('.dc-name')?.firstChild?.textContent.trim() || '';
+        const bio = card?.querySelector('.dc-bio-src')?.content.textContent || card?.querySelector('.dc-bio')?.textContent || '';
+        const tags = card ? [...card.querySelectorAll('.dc-chip')].map(c => c.textContent) : [];
+        const key = card ? JSON.stringify([name, bio, tags]) : '';
+        if (key === last) return;
+        last = key;
+        side.hidden = !card || (!bio && !tags.length);
+        if (side.hidden) return;
+        const list = el('div', 'da-tags');
+        tags.forEach(t => list.appendChild(el('span', '', t)));
+        const talk = el('button', 'da-btn', 'Começar conversa');
+        talk.type = 'button';
+        talk.onclick = () => page.querySelector('.swipe-act.chat')?.click();
+        side.replaceChildren(el('h2', '', 'Sobre ' + name));
+        if (bio) side.appendChild(el('p', '', bio));
+        if (tags.length) side.append(el('strong', '', 'Interesses'), list);
+        side.appendChild(talk);
+    }
+
+    function setup() {
+        const end = page.querySelector('.swipe-end');
+        if (!end || end.querySelector('.da-btn') || typeof window.clearLocationFilter !== 'function') return;
+        const clear = el('button', 'da-btn', 'Limpar filtros');
+        clear.type = 'button';
+        clear.onclick = () => window.clearLocationFilter();
+        end.appendChild(clear);
+    }
+
+    setup(); fill();
+    new MutationObserver(() => { setup(); fill(); })
+        .observe(page, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+});
