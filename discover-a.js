@@ -26,7 +26,7 @@ addEventListener('DOMContentLoaded', () => {
         const key = card ? JSON.stringify([name, bio, tags]) : '';
         if (key === last) return;
         last = key;
-        side.hidden = !card || (!bio && !tags.length);
+        side.hidden = !card;
         if (side.hidden) return;
         const list = el('div', 'da-tags');
         tags.forEach(t => list.appendChild(el('span', '', t)));
@@ -34,7 +34,7 @@ addEventListener('DOMContentLoaded', () => {
         talk.type = 'button';
         talk.onclick = () => page.querySelector('.swipe-act.chat')?.click();
         side.replaceChildren(el('h2', '', 'Sobre ' + name));
-        if (bio) side.appendChild(el('p', '', bio));
+        side.appendChild(el('p', '', bio || 'Ainda sem descrição.'));
         if (tags.length) side.append(el('strong', '', 'Interesses'), list);
         side.appendChild(talk);
     }
@@ -51,4 +51,35 @@ addEventListener('DOMContentLoaded', () => {
     setup(); fill();
     new MutationObserver(() => { setup(); fill(); })
         .observe(page, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+
+    // Computador: monta o bloco de filtros do desenho e escala a tela (desenho de 1440 x 900).
+    const head = page.querySelector('.page-head');
+    const filters = page.querySelector('.location-filters');
+    const genders = document.getElementById('discover-filter');
+    const header = document.querySelector('header');
+    const left = el('div', 'da-left');
+    const panel = el('div', 'da-panel');
+    page.insertBefore(left, head);
+    left.append(head, panel, genders);
+    const wide = matchMedia('(min-width: 1100px)');
+    function arrange() {
+        if (wide.matches) {
+            panel.append(el('p', 'da-label', 'Onde procurar'), filters, el('p', 'da-label', 'Quem você quer ver'), genders);
+        } else {
+            head.appendChild(filters);
+            left.appendChild(genders);
+            panel.replaceChildren();
+        }
+        scale();
+    }
+    function scale() {
+        const on = wide.matches && page.style.display !== 'none';
+        const k = on ? Math.min(innerWidth / 1440, innerHeight / 900) : '';
+        page.style.zoom = k;
+        if (header) header.style.zoom = k;
+    }
+    wide.addEventListener('change', arrange);
+    addEventListener('resize', scale);
+    new MutationObserver(scale).observe(page, { attributes: true, attributeFilter: ['style'] });
+    arrange();
 });
