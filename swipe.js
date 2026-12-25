@@ -23,7 +23,7 @@
     const end = document.createElement('div');
     end.className = 'swipe-end';
     end.hidden = true;
-    end.innerHTML = '<h2>Você viu todo mundo por agora</h2><p>Quem você curtiu aparece em Meus Matches. Gente nova entra aqui sozinha.</p><button type="button" class="btn-primary">Rever quem passei</button>';
+    end.innerHTML = '<h2>Por hoje, você já viu todo mundo</h2><p>Tente outra cidade ou reveja quem você passou.</p><button type="button" class="btn-primary">Rever quem passei</button>';
     wrap.append(bar, count, hint, end);
 
     const [passBtn, chatBtn, likeBtn] = bar.children;
