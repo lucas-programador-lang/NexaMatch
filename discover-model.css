@@ -1,0 +1,45 @@
+/* Ajuste fino do Mural (computador). Medidas tiradas do modelo de 2576 x 1356. Carregar por último. */
+.location-filters .lf { display:contents; }
+
+@media (min-width:1280px) and (min-height:560px) {
+  html:root body:has(#page-descobrir:not([style*="none"])) {
+    --m:min(calc(100vw / 2576), calc(100vh / 1356));
+
+    & main #page-descobrir:not([style*="none"]) {
+      width:calc(2576 * var(--m)); height:calc(1250 * var(--m)); margin-left:calc(50% - 1288 * var(--m)) !important;
+      & .page-head { left:calc(210 * var(--m)); top:calc(150 * var(--m)); width:calc(754 * var(--m)) !important; }
+      & .ph-icon { width:calc(84 * var(--m)) !important; height:calc(84 * var(--m)) !important; margin:0 0 calc(70 * var(--m)) !important; }
+      & .page-head h1 { font-size:calc(83 * var(--m)) !important; width:max-content; min-width:0; white-space:nowrap; line-height:1.2 !important; }
+      & .page-head p { font-size:max(12px, calc(26 * var(--m))) !important; margin-top:calc(34 * var(--m)) !important; }
+
+      /* filtros numa cápsula só, com rótulos */
+      & .location-filters { gap:0 !important; margin-top:calc(66 * var(--m)) !important; padding:calc(8 * var(--m)); border:1px solid #f4b6b044; border-radius:999px; }
+      & .location-filters .lf { display:block; flex:1 1 0 !important; min-width:0; padding:calc(8 * var(--m)) calc(8 * var(--m)) 0; border-radius:999px; border:1px solid transparent; }
+      & .location-filters .lf:is(:hover,:focus-within) { background:#2a131d; border-color:#f4b6b044; }
+      & .location-filters .lf::before { content:attr(data-l); display:block; padding-left:calc(18 * var(--m)); font-size:max(10px, calc(15 * var(--m))); color:var(--r-muted); }
+      & .location-filters :is(.cf-btn,select) { width:100% !important; background:transparent !important; border:0 !important; box-shadow:none !important; min-height:calc(40 * var(--m)) !important; padding-top:0 !important; padding-bottom:0 !important; }
+
+      & #discover-filter { left:calc(210 * var(--m)); top:calc(680 * var(--m)); width:calc(760 * var(--m)) !important; }
+      & .swipe-wrap { left:calc(1023 * var(--m)); top:calc(53 * var(--m)); width:calc(585 * var(--m)) !important; }
+      & #profiles-grid > .card.dc.is-current { height:calc(920 * var(--m)) !important; }
+      & .swipe-bar .swipe-act { width:calc(87 * var(--m)) !important; height:calc(87 * var(--m)) !important; }
+      & .swipe-bar .swipe-act.like { width:calc(112 * var(--m)) !important; height:calc(112 * var(--m)) !important; }
+    }
+    & main #page-descobrir:not([style*="none"])::after { left:calc(280 * var(--m)); top:calc(875 * var(--m)); font-size:max(10px, calc(17 * var(--m))); }
+
+    /* menu: cada item em sua pílula, o ativo preenchido */
+    & header nav a { background:#24101a !important; border:1px solid #f4b6b033 !important; border-radius:999px !important; box-shadow:none !important; color:var(--r-text) !important; }
+    & header nav a.active { background:var(--r-prim) !important; color:var(--r-ink) !important; box-shadow:0 0 0 4px #f4b6b022, 0 8px 24px #c4667a66 !important; }
+    & header nav a.active::before { background:var(--r-ink) !important; }
+    & header nav .nx-ind { display:none !important; }
+  }
+}
+
+/* cabeçalho na altura do modelo (para o contador caber na tela) e país em uma linha */
+@media (min-width:1280px) and (min-height:560px) {
+  html:root body:has(#page-descobrir:not([style*="none"])) {
+    & header { box-sizing:border-box; height:max(56px, calc(92 * var(--m,.056vw))) !important; min-height:0 !important; padding-top:0 !important; padding-bottom:0 !important; }
+    & main { padding-top:0 !important; margin-top:0 !important; }
+    & main #page-descobrir .cf-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  }
+}
