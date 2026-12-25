@@ -66,20 +66,6 @@ body:has(#page-descobrir:not([style*="none"])) {
     position:absolute !important; inset:14px 14px auto auto !important; width:auto !important; height:40px !important; min-height:0 !important; flex:none !important; margin:0 !important; }
 }
 
-/* computador: título e filtros à esquerda, cartão à direita */
-@media (min-width:1100px) {
-  body:has(#page-descobrir:not([style*="none"])) main #page-descobrir:not([style*="none"]) {
-    display:grid !important; grid-template-columns:minmax(0,36rem) minmax(0,27rem); grid-template-rows:auto auto 1fr;
-    column-gap:4rem; justify-content:center; align-content:start; align-items:start; padding-top:1.5rem; }
-  body:has(#page-descobrir) main #page-descobrir .page-head { grid-area:1/1; display:flex !important; flex-direction:column !important; align-items:flex-start !important; text-align:left; width:100% !important; max-width:none !important; margin:0 0 1rem !important; padding:0 !important; }
-  body:has(#page-descobrir) main #page-descobrir .page-head h1 { font-size:4.4rem !important; line-height:1.05; }
-  body:has(#page-descobrir) main #page-descobrir .location-filters { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; width:100%; margin:1.5rem 0 0; }
-  body:has(#page-descobrir) main #page-descobrir .location-filters > * { width:100% !important; min-width:0 !important; max-width:none !important; }
-  body:has(#page-descobrir) main #page-descobrir #country-filter .cf-btn { width:100% !important; }
-  body:has(#page-descobrir) main #page-descobrir #discover-filter { grid-area:2/1; justify-content:flex-start; flex-wrap:wrap; margin:0 !important; }
-  body:has(#page-descobrir) main #page-descobrir .swipe-wrap { grid-area:1/2/4/3; }
-}
-
 /* Ajustes finais: botão de curtir, idade e espaçamento */
 body:has(#page-descobrir:not([style*="none"])) {
   & main #page-descobrir .swipe-wrap .swipe-bar .swipe-act.like {
@@ -91,42 +77,4 @@ body:has(#page-descobrir:not([style*="none"])) {
   & main #page-descobrir .page-head { justify-content:flex-start !important; height:auto !important; min-height:0 !important; align-self:start !important; }
 }
 
-/* celular: cartão menor, para sobrar espaço para os botões */
-@media (max-width:720px) {
-  body:has(#page-descobrir:not([style*="none"])) main #page-descobrir #profiles-grid > .card.dc.is-current {
-    height:clamp(18rem, calc(100dvh - 27rem), 34rem) !important; min-height:18rem !important; }
-}
-
-/* ===== Igual ao modelo M: medidas do desenho (2128 x 1120) escaladas pela tela ===== */
 body:has(#page-descobrir:not([style*="none"])) #bg-fx { display:none !important; }
-@media (min-width:1280px) and (min-height:560px) {
-  html body:has(#page-descobrir:not([style*="none"])) { --u:min(calc(100vw / 2128), calc(100vh / 1120)); overflow-x:hidden;
-    & main #page-descobrir:not([style*="none"]) { display:block !important; position:relative; width:calc(2128 * var(--u)); height:calc(1040 * var(--u)); margin:0 0 0 calc(50% - 1064 * var(--u)) !important; padding:0 !important; max-width:none !important; transform:none !important; animation:none !important;
-      & .page-head { position:absolute !important; left:calc(173 * var(--u)); top:calc(120 * var(--u)); width:calc(640 * var(--u)) !important; display:block !important; margin:0 !important; padding:0 !important; }
-      & .ph-icon { display:flex !important; align-items:center; justify-content:center; width:calc(70 * var(--u)) !important; height:calc(70 * var(--u)) !important; min-width:0 !important; margin:0 0 calc(20 * var(--u)) !important; }
-      & .page-head h1 { font-size:calc(84 * var(--u)) !important; line-height:1.02 !important; width:min-content; min-width:5.2em; margin:0 !important; }
-      & .page-head p { font-size:max(12px, calc(21 * var(--u))) !important; margin:calc(30 * var(--u)) 0 0 !important; }
-      & .location-filters { display:flex !important; gap:calc(12 * var(--u)) !important; margin:calc(42 * var(--u)) 0 0 !important; width:100% !important; }
-      & .location-filters > * { flex:1 1 0 !important; min-width:0 !important; }
-      & #discover-filter { position:absolute !important; left:calc(173 * var(--u)); top:calc(625 * var(--u)); width:calc(660 * var(--u)) !important; max-width:none !important; margin:0 !important; justify-content:flex-start !important; flex-wrap:nowrap !important; }
-      & .swipe-wrap { position:absolute !important; left:calc(844 * var(--u)); top:calc(36 * var(--u)); width:calc(485 * var(--u)) !important; max-width:none !important; margin:0 !important; }
-      & #profiles-grid { padding:0 !important; }
-      & #profiles-grid > .card.dc.is-current { height:calc(760 * var(--u)) !important; min-height:0 !important; }
-      & .swipe-bar { margin:calc(24 * var(--u)) auto 0 !important; }
-      & .swipe-count { margin:calc(14 * var(--u)) auto 0 !important; }
-      & .swipe-hint { display:none !important; }
-    }
-    & main #page-descobrir:not([style*="none"])::after { content:"♡   NOVAS CONEXÕES TODOS OS DIAS"; position:absolute; left:calc(230 * var(--u)); top:calc(730 * var(--u)); font-size:max(10px, calc(13 * var(--u))); letter-spacing:.3em; color:var(--r-muted); white-space:pre; }
-    & header nav { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
-  }
-}
-@media (min-width:1280px) and (min-height:560px) {
-  html body:has(#page-descobrir:not([style*="none"])) { --u:min(calc(100vw / 2128), calc(100vh / 1180));
-    & main #page-descobrir:not([style*="none"]) :is(.location-filters .cf-btn, .location-filters select, #discover-filter .gender-chip) {
-      font-size:max(11px, calc(17 * var(--u))) !important; padding-left:calc(18 * var(--u)) !important; padding-right:calc(14 * var(--u)) !important; min-height:calc(48 * var(--u)) !important; height:auto; min-width:0 !important; width:100%; }
-    & main #page-descobrir:not([style*="none"]) #discover-filter .gender-chip { width:auto; flex:0 0 auto; }
-    & main #page-descobrir:not([style*="none"]) #discover-filter { gap:calc(12 * var(--u)) !important; }
-    & main #page-descobrir:not([style*="none"]) .swipe-bar .swipe-act { width:calc(78 * var(--u)) !important; height:calc(78 * var(--u)) !important; min-width:0 !important; min-height:0 !important; }
-    & main #page-descobrir:not([style*="none"]) .swipe-bar .swipe-act.like { width:calc(94 * var(--u)) !important; height:calc(94 * var(--u)) !important; }
-  }
-}
