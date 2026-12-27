@@ -72,7 +72,7 @@ addEventListener('DOMContentLoaded', () => {
             const select = document.getElementById('city-filter');
             const target = select && !select.disabled ? select : document.getElementById('state-filter');
             target?.scrollIntoView({ block: 'center' });
-            target?.focus();
+            (target?.nextElementSibling?.querySelector('.cf-btn') || target)?.focus();
         };
         end.append(city, clear);
     }
