@@ -1,0 +1,37 @@
+/* NexaMatch — matches-rose.css: Meus Matches "Rosé em destaque". */
+.mr{display:flex;flex-direction:column;gap:18px;color:#fff0f3;font-family:'Figtree',sans-serif}
+.mr svg{width:18px;height:18px;flex:none}
+.mr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.mr-stat{--k:#a91f4c;padding:16px;border-radius:24px;background:linear-gradient(160deg,#fff4f6,#f7cfda);color:#3a0d1d;border:1px solid #fff1f4;box-shadow:0 14px 30px #0b020670}
+.mr-wait{--k:#8a3550}.mr-sent{--k:#7a2462}.mr-match{box-shadow:0 0 0 2px #e85a86,0 14px 34px #c92f5f66}
+.mr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e5b4c2}
+.mr-ico{width:52px;height:52px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--k);color:var(--k)}
+.mr-ico svg{width:30px;height:30px}
+.mr-top b{font:400 60px/.9 'DM Serif Display',serif;color:var(--k);padding-right:6px}
+.mr-stat strong,.mr-stat small{display:block}.mr-stat strong{font-size:15px}.mr-stat small{font-size:12px;color:#714250}
+.mr-title,.mr h3,.mr-hero{font-family:'DM Serif Display',serif;font-weight:400}
+.mr-title{margin:8px 0 0;font-size:20px}
+.mr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),324px));gap:20px}
+.mr-card{overflow:hidden;display:flex;flex-direction:column;gap:8px;text-align:center;padding:0 18px 10px;border:2px solid transparent;border-radius:30px;background:linear-gradient(180deg,#4c182c,#270b15) padding-box,linear-gradient(160deg,#ffd6e0,#c92f5f 45%,#6a2840) border-box;box-shadow:0 28px 60px #0b0206b0,0 0 48px #c92f5f40}
+.mr-hero{display:flex;justify-content:center;gap:8px;margin:0 -18px;padding:20px 0 56px;font-size:34px;color:#4a0f24;background:linear-gradient(170deg,#fde3e9,#f0aec0);border-radius:0 0 50% 50%/0 0 34px 34px}
+.mr-avatars{display:flex;justify-content:center;position:relative;margin:-52px 0 6px}
+.mr-av{width:92px;height:92px;box-sizing:border-box;border-radius:50%;object-fit:cover;border:3px solid #38131f;box-shadow:0 0 0 2px #f2b8c6}
+.mr-you{display:grid;place-items:center;background:#ffe4ec;color:#3a0d1d;font-weight:700;font-size:18px}
+img.mr-av{margin-left:-8px}
+.mr-badge{position:absolute;bottom:-10px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#c92f5f;color:#fff}
+.mr h3{margin:4px 0 0;font-size:26px;color:#fff}.mr p{margin:0;font-size:13px;color:#dcb4c0}
+.mr-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:12px}
+.mr-chips>span{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;background:#4d1d2c;border:1px solid #7a3b50}
+.mr-chips svg{width:13px;height:13px;color:#ff9ab7}
+.mr button{font-family:inherit;cursor:pointer}
+.mr-btn{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px 0 7px;border-radius:99px;border:1px solid #c9788f;background:#ffffff0d;color:#fff0f3;font-size:15px;font-weight:700}
+.mr-btn span{flex:1}.mr-btn i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f6c9d4;color:#4a0f24}
+.mr-primary{margin-top:4px;background:linear-gradient(135deg,#d03a6a,#a91f4c);border-color:#e06a90;box-shadow:0 10px 22px #c92f5f66}.mr-primary i{background:#fff;color:#a91f4c}
+.mr-undo{display:flex;justify-content:center;align-items:center;gap:10px;min-height:56px;margin-top:8px;border:0;border-top:1px solid #7a3b50;background:none;color:#e9c6d0;font-size:14px}
+.mr-undo i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#c92f5f2e;border:1px solid #c9788f;color:#ff9ab7}
+.mr-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:#35121f;border:1px solid #7a3b50}
+.mr-row img{width:52px;height:52px;border-radius:50%;object-fit:cover;cursor:pointer}.mr-row strong{flex:1;min-width:0}
+.mr-row button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #c9788f;background:none;color:#ffc2cc}
+#matches-content .mr svg[fill="currentColor"]{fill:currentColor}
+.mr-av{flex:none}
+@media(max-width:420px){.mr-grid{grid-template-columns:minmax(0,1fr)}.mr-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mr-sent{grid-column:1/-1}}
