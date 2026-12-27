@@ -1,0 +1,74 @@
+/* Descobrir: botões, ícones, filtros e cartão (opção H). Carregar DEPOIS do discover-a.css. */
+html:root body:has(#page-descobrir:not([style*="none"])) {
+  --h-rose:linear-gradient(145deg,#ffe3dc,#f4a6ae 50%,#c95f78);
+
+  & main #page-descobrir#page-descobrir {
+    /* filtros: um campo por linha, cada um com seu ícone */
+    & .location-filters { flex-direction:column; align-items:stretch; gap:8px !important; padding:0 !important; border:0 !important; border-radius:0 !important; }
+    & .location-filters .lf { position:relative; flex:none; width:100%; box-sizing:border-box; min-height:60px; padding:8px 10px 4px 68px; border:1px solid #855363; border-radius:18px; background:#1a0911; }
+    & .location-filters .lf:focus-within, & .location-filters .lf:hover { border-color:#f4a6ae; }
+    & .location-filters .lf::before { padding:0; font-size:12px; }
+    & .location-filters .lf::after { content:""; position:absolute; left:10px; top:8px; width:44px; height:44px; border-radius:14px; pointer-events:none;
+      background:var(--mi) center/24px no-repeat, var(--h-rose); }
+    & .location-filters .lf[data-l="País"] { --mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M3%2012h18M12%203c3%203%203%2015%200%2018M12%203c-3%203-3%2015%200%2018%27/%3E%3C/svg%3E"); }
+    & .location-filters .lf[data-l="Estado"] { --mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%206l6-2%206%202%206-2v14l-6%202-6-2-6%202zM9%204v14M15%206v14%27/%3E%3C/svg%3E"); }
+    & .location-filters .lf[data-l="Cidade"] { --mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s-7-6-7-11a7%207%200%200%201%2014%200c0%205-7%2011-7%2011z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2710%27%20r%3D%272.5%27/%3E%3C/svg%3E"); }
+    & .location-filters :is(.cf-btn,select) { font-size:16px !important; font-weight:600 !important; padding:0 !important; min-height:28px !important; height:28px !important; }
+    & .location-filters select option { background:#1d0c14; }
+
+    & .location-filters .cf-btn { justify-content:flex-start !important; }
+    & .location-filters :is(.cf-cur,.cf-name) { flex:1; text-align:left; }
+
+    /* quem você quer ver */
+    & #discover-filter .gender-chip { display:flex; align-items:center; gap:10px; min-height:52px; padding:8px 14px; text-align:left; border-radius:18px !important; }
+    & .gc-ico { width:24px; height:24px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    & #discover-filter .gender-chip.on::after { content:"✓"; margin-left:auto; display:grid; place-items:center; flex:none; width:22px; height:22px; border-radius:50%; background:#3a0e1c; color:#ffe3dc; font-size:13px; }
+
+    /* cartão: borda, cartas atrás e etiquetas */
+    & #profiles-grid:has(.card.dc)::before { background:#4c1d2e; transform:rotate(-4.500deg); }
+    & #profiles-grid:has(.card.dc)::after { background:#632a3d; transform:rotate(3.800deg); }
+    & #profiles-grid .dc-over { padding-bottom:72px !important; }
+    & #profiles-grid .dc-chip { padding:6px 12px; border-radius:999px; }
+
+    /* Passar, Curtir e Conversar */
+    & .swipe-wrap .swipe-bar { align-items:center; gap:36px; margin-top:-48px !important; }
+    & .swipe-wrap .swipe-bar .swipe-act { position:relative; overflow:visible; display:grid; place-items:center; width:72px !important; height:72px !important; border-radius:50% !important; border:0 !important; animation:none; }
+    & .swipe-act svg, & .swipe-act:not(.pass) svg { width:56% !important; height:56% !important; fill:none !important; fill-opacity:1 !important; stroke:none !important; }
+    & .swipe-act::after { position:absolute; top:calc(100% + 12px); left:50%; transform:translateX(-50%); font:700 13px Figtree,sans-serif; color:#fff2f0; white-space:nowrap; }
+    & .swipe-act.pass::after { content:"Passar"; }
+    & .swipe-act.like::after { content:"Curtir"; }
+    & .swipe-act.chat::after { content:"Conversar"; }
+    & .swipe-wrap .swipe-bar .swipe-act.pass { background:linear-gradient(160deg,#fff8f6,#f3cdd2) !important; box-shadow:0 0 0 5px #2a0f1b,0 0 0 7px #e8a3b0,0 12px 24px #000a !important; }
+    & .swipe-act svg .i-x { stroke:#8e1c3e !important; stroke-width:5.500; stroke-linecap:round; }
+    & .swipe-wrap .swipe-bar .swipe-act.chat { background:linear-gradient(150deg,#c4687f,#7d2945 55%,#4a1228) !important; box-shadow:0 0 0 5px #2a0f1b,0 0 0 7px #e8a3b0,0 0 26px 4px #c4687f77,inset 0 2px 0 #ffffff55 !important; }
+    & .swipe-act svg .i-bubble { fill:#fff !important; }
+    & .swipe-act svg .i-in { fill:#a8264c !important; }
+    & .swipe-wrap .swipe-bar .swipe-act.like { width:100px !important; height:100px !important; background:linear-gradient(150deg,#ff8fa3,#d9365f 50%,#8a1238) !important; box-shadow:0 0 0 6px #2a0f1b,0 0 0 8px #ff9fb0,0 0 42px 12px #e0456a99 !important; }
+    & .swipe-act svg .i-heart { fill:#fff !important; }
+    & .swipe-act svg .i-spark { fill:#ffe3b8 !important; }
+    & .swipe-wrap .swipe-count { margin-top:38px !important; }
+  }
+}
+
+@media (min-width:1100px) {
+  html:root body:has(#page-descobrir:not([style*="none"])) main #page-descobrir#page-descobrir {
+    & .page-head h1 { font-size:62px !important; }
+    & .page-head p { margin-top:14px !important; }
+    & .da-left { gap:18px; }
+    & .da-panel { gap:8px; padding:18px; }
+    & .da-top { display:flex; justify-content:space-between; align-items:center; }
+    & .da-clear { min-height:36px; padding:0 14px; border-radius:999px; border:1px solid #855363; background:#1a0911; color:#ffc4c9; font:700 13px Figtree,sans-serif; cursor:pointer; }
+    & #discover-filter { display:grid !important; grid-template-columns:1fr 1fr; gap:8px !important; }
+    & #profiles-grid > .card.dc.is-current { height:660px !important; }
+    & .swipe-end:not([hidden]) { height:700px; }
+  }
+}
+
+@media (max-width:1099px) {
+  html:root body:has(#page-descobrir:not([style*="none"])) main #page-descobrir#page-descobrir {
+    & #profiles-grid > .card.dc.is-current { height:clamp(340px, calc(100dvh - 396px), 600px) !important; }
+    & .swipe-wrap .swipe-bar { gap:30px; margin-top:-40px !important; }
+    & .swipe-wrap .swipe-bar .swipe-act { width:60px !important; height:60px !important; }
+    & .swipe-wrap .swipe-bar .swipe-act.like { width:82px !important; height:82px !important; }
+  }
+}
