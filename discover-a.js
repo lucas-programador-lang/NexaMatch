@@ -63,7 +63,18 @@ addEventListener('DOMContentLoaded', () => {
         const clear = el('button', 'da-btn', 'Limpar filtros');
         clear.type = 'button';
         clear.onclick = () => window.clearLocationFilter();
-        end.appendChild(clear);
+        clear.classList.add('da-clear-end');
+        const city = el('button', 'da-btn da-city', 'Mudar cidade');
+        city.type = 'button';
+        city.onclick = () => {
+            const filterBtn = page.querySelector('.da-filter-btn');
+            if (matchMedia('(max-width: 1099px)').matches && !page.classList.contains('da-open')) filterBtn?.click();
+            const select = document.getElementById('city-filter');
+            const target = select && !select.disabled ? select : document.getElementById('state-filter');
+            target?.scrollIntoView({ block: 'center' });
+            target?.focus();
+        };
+        end.append(city, clear);
     }
 
     setup(); fill();
