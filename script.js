@@ -1199,8 +1199,14 @@ function updateDiscoverFilter() {
     if (!box) return;
 
     const all = myProfile.interestedIn.length === GENDERS.length;
+    const icons = {
+        Todos: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 5a3.5 3.5 0 0 1 0 7M18 15c3 .5 4 2.500 4 5"/>',
+        Mulheres: '<circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/>',
+        Homens: '<circle cx="10" cy="14" r="6"/><path d="M14.5 9.500L20 4M15 4h5v5"/>',
+        'Não-binário e outros': '<circle cx="12" cy="15" r="6"/><path d="M12 9V2M9 3.500l6 4M15 3.500l-6 4"/>'
+    };
     const chip = (label, on, action) =>
-        `<button type="button" class="gender-chip ${on ? 'on' : ''}" aria-pressed="${on}" onclick="${action}">${label}</button>`;
+        `<button type="button" class="gender-chip ${on ? 'on' : ''}" aria-pressed="${on}" onclick="${action}"><svg class="gc-ico" viewBox="0 0 24 24" aria-hidden="true">${icons[label] || ''}</svg><span>${label}</span></button>`;
 
     box.innerHTML = chip('Todos', all, 'selectAllGenders()') + GENDERS
         .map(g => chip(g.label, !all && myProfile.interestedIn.includes(g.id), `toggleDiscoverGender('${g.id}')`))
