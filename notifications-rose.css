@@ -108,3 +108,13 @@
 #notifications-content .nt-tab:nth-child(2) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 4l2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/%3E%3C/svg%3E"); }
 #notifications-content .nt-tab:nth-child(3) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15.5 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z'/%3E%3C/svg%3E"); }
 #notifications-content .nt-tab:nth-child(4) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 20S4 15 4 9a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'/%3E%3C/svg%3E"); }
+
+/* ===== fundo vinho só na tela de Avisos ===== */
+body:has(#page-notificacoes[style*="block"])::before {
+    content: "" !important; display: block !important; position: fixed !important; inset: 0 !important;
+    width: auto !important; height: auto !important; z-index: -1 !important; pointer-events: none;
+    opacity: 1 !important; filter: none !important; transform: none !important; animation: none !important;
+    background: radial-gradient(800px 600px at 80% 0%, #461127 0%, transparent 75%), #17080f !important;
+}
+body:has(#page-notificacoes[style*="block"]) { background: #17080f !important; }
+body:has(#page-notificacoes[style*="block"]) > header { background: rgba(35, 14, 26, .92) !important; }
