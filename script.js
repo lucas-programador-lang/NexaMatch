@@ -1389,7 +1389,7 @@ function renderMatches() {
             <h3>Quase um <em>match!</em></h3>
             <p>Sua curtida chegou para <b>${profile.name}${profile.age ? `, ${profile.age}` : ''}</b>.<br>Se for recíproco, a conversa abre.</p>
             <button type="button" class="mr-see" onclick="viewProfile('${profile.id}')">Ver perfil de ${profile.name} →</button>
-            <button type="button" class="mr-cancel" onclick="removeLike('${profile.id}')">✕ Cancelar curtida</button>
+            <button type="button" class="mr-cancel" onclick="removeLike('${profile.id}')"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S4 15 4 9a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M12 6.5 10 10.5l4 3-2 4"/></svg>Cancelar curtida</button>
         </article>`).join('');
 
     matchesContent.innerHTML = `<div class="mr">
