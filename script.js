@@ -1374,7 +1374,7 @@ function renderMatches() {
         </article>`).join('');
 
     const waiting = pending.map(profile => `
-        <article class="mr-wait">
+        <article class="mr-quase">
             <div class="mr-duo">
                 <figure>
                     <span class="mr-face">${myProfile.photo ? `<img src="${myProfile.photo}" alt="Sua foto" draggable="false">` : 'Você'}<i class="ok" aria-hidden="true">✓</i></span>
