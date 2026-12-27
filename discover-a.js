@@ -23,20 +23,38 @@ addEventListener('DOMContentLoaded', () => {
         const name = card?.querySelector('.dc-name')?.firstChild?.textContent.trim() || '';
         const bio = card?.querySelector('.dc-bio-src')?.content.textContent || card?.querySelector('.dc-bio')?.textContent || '';
         const tags = card ? [...card.querySelectorAll('.dc-chip')].map(c => c.textContent) : [];
-        const key = card ? JSON.stringify([name, bio, tags]) : '';
+        const place = card?.querySelector('.dc-place')?.textContent.trim() || '';
+        const photo = card?.querySelector('.dc-photo img')?.getAttribute('src') || '';
+        const key = card ? JSON.stringify([name, bio, tags, place, photo]) : '';
         if (key === last) return;
         last = key;
         side.hidden = !card;
         if (side.hidden) return;
         const list = el('div', 'da-tags');
         tags.forEach(t => list.appendChild(el('span', '', t)));
-        const talk = el('button', 'da-btn', 'Começar conversa');
+        const head = el('div', 'da-who');
+        const avatar = el('span', 'da-avatar', name.charAt(0).toUpperCase());
+        if (photo) {
+            const img = el('img', '');
+            img.src = photo;
+            img.alt = '';
+            avatar.replaceChildren(img);
+        }
+        const who = el('div', '');
+        who.append(el('h2', '', 'Sobre ' + name));
+        if (place) who.append(el('span', 'da-place', place));
+        head.append(avatar, who);
+
+        const talk = el('button', 'da-btn da-talk', 'Começar conversa');
         talk.type = 'button';
         talk.onclick = () => page.querySelector('.swipe-act.chat')?.click();
-        side.replaceChildren(el('h2', '', 'Sobre ' + name));
-        side.appendChild(el('p', '', bio || 'Ainda sem descrição.'));
+        const more = el('button', 'da-btn da-more', 'Ver perfil completo');
+        more.type = 'button';
+        more.onclick = () => card.querySelector('.btn-view')?.click();
+
+        side.replaceChildren(head, el('p', bio ? 'da-bio' : 'da-bio vazia', bio || name + ' ainda não escreveu uma descrição. Que tal puxar assunto?'));
         if (tags.length) side.append(el('strong', '', 'Interesses'), list);
-        side.appendChild(talk);
+        side.append(talk, more);
     }
 
     function setup() {
