@@ -111,3 +111,13 @@ main .page-head .cf.is-active .cf-btn { border-color: rgba(255, 79, 163, 0.55); 
 @media (prefers-reduced-motion: reduce) {
     .cf-chev, main .page-head .cf-btn { transition: none; }
 }
+
+/* Estado e Cidade: mesma lista do País */
+.cf-search[hidden] { display: none; }
+.cf-search[hidden] + .cf-list { margin-top: 0; }
+.ls .cf-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* a lista abre alinhada ao campo inteiro, não ao texto */
+.location-filters .lf .cf { position: static; }
+.location-filters .lf { position: relative; }
+.location-filters .lf .cf-pop { left: 0; right: 0; width: auto !important; max-width: none; }
