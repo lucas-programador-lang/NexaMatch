@@ -58,3 +58,4 @@ img.mr-av{margin-left:-8px}
 @keyframes mr-bate{0%,60%,100%{transform:scale(1)}68%{transform:scale(1.14)}76%{transform:scale(1)}84%{transform:scale(1.09)}}
 @media(prefers-reduced-motion:reduce){.mr .mr-beat{animation:none}.mr .mr-quase button{transition:none}}
 .mr .mr-quase h3 em{font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important}
+.mr .mr-quase .mr-cancel{display:flex;align-items:center;justify-content:center;gap:8px}
