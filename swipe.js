@@ -12,9 +12,9 @@
     const bar = document.createElement('div');
     bar.className = 'swipe-bar';
     bar.innerHTML =
-        '<button type="button" class="swipe-act pass" aria-label="Não curtir"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>' +
-        '<button type="button" class="swipe-act chat" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24"><path d="M12 3.2c5 0 9 3.5 9 7.9s-4 7.9-9 7.9c-1 0-2-.15-2.9-.4L5 20.6l1.1-3.6C4.2 15.6 3 13.5 3 11.1 3 6.7 7 3.2 12 3.2z"/><circle cx="8.2" cy="11.1" r="1.25"/><circle cx="12" cy="11.1" r="1.25"/><circle cx="15.8" cy="11.1" r="1.25"/></svg></button>' +
-        '<button type="button" class="swipe-act like" aria-label="Curtir"><svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2z"/></svg></button>';
+        '<button type="button" class="swipe-act pass" aria-label="Não curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-x" d="M14 14l20 20M34 14L14 34"/></svg></button>' +
+        '<button type="button" class="swipe-act chat" aria-label="Enviar mensagem"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-bubble" d="M24 6C12.5 6 4 13.5 4 23c0 4.5 2 8.5 5.3 11.5L7 43l10-4.2c2.2.8 4.5 1.2 7 1.2 11.5 0 20-7.5 20-17S35.5 6 24 6z"/><path class="i-in" d="M24 32c-6-4-9-7.2-9-11 0-2.8 2.1-5 4.7-5 1.8 0 3.3 1 4.3 2.6 1-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.2 4.7 5 0 3.8-3 7-9 11z"/></svg></button>' +
+        '<button type="button" class="swipe-act like" aria-label="Curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-heart" d="M24 41C12 33 6 26 6 18c0-6 4.5-10 10-10 3.5 0 6.5 2 8 5 1.5-3 4.5-5 8-5 5.500 0 10 4 10 10 0 8-6 15-18 23z"/><path class="i-spark" d="M40 3l1.5 4.5L46 9l-4.500 1.5L40 15l-1.500-4.500L34 9l4.500-1.5z"/></svg></button>';
     const count = document.createElement('div');
     count.className = 'swipe-count';
     const hint = document.createElement('div');
