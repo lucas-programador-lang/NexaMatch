@@ -15,7 +15,8 @@
     var USER  = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
     var SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg>';
     var CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
-    var CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var CLOSE = '<span class="mt-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 16 3 12.5 3 9a4.8 4.8 0 0 1 9-2.3A4.8 4.8 0 0 1 21 9c0 3.5-2.5 7-9 11.5z"/><path d="M12 6.7l-2 4.3 4 2.5-2 3.5"/></svg></span>';
+    var SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>';
 
     function firstName(row) {
         var el = row.querySelector('.mt-rname');
@@ -46,7 +47,7 @@
         var track = el('div', 'mt-track');
         track.appendChild(step('done', CHECK, 'Você curtiu'));
         track.appendChild(el('span', 'mt-line mt-line-on'));
-        track.appendChild(step('now', '<i></i>', 'Aguardando ' + name));
+        track.appendChild(step('now', CLOCK, 'Aguardando ' + name));
         track.appendChild(el('span', 'mt-line mt-line-off'));
         track.appendChild(step('next', HEART, 'Match'));
         steps.appendChild(track);
@@ -57,9 +58,10 @@
         if (info && info.nextSibling) row.insertBefore(steps, info.nextSibling);
         else row.appendChild(steps);
 
-        // etiqueta curta "Aguardando"
-        var wait = row.querySelector('.mt-wait');
-        if (wait && wait.lastChild && wait.lastChild.nodeType === 3) wait.lastChild.nodeValue = 'Aguardando';
+        // cartas em leque atrás da foto
+        var fan = el('div', 'mt-fan', '<i></i><i></i>');
+        fan.setAttribute('aria-hidden', 'true');
+        row.appendChild(fan);
 
         // local e "Verificado" em duas pílulas separadas
         var place = row.querySelector('.mt-rplace');
@@ -123,11 +125,26 @@
         }
     }
 
+    // três contadores acima do estado vazio / dos matches
+    function addStats() {
+        var main = document.querySelector('#matches-content .mt-main');
+        if (!main || main.querySelector('.mt-stats')) return;
+        var m = document.querySelectorAll('#matches-content .mt-card').length;
+        var p = document.querySelectorAll('#matches-content .mt-row').length;
+        var box = el('div', 'mt-stats');
+        [[HEART, m, m === 1 ? 'match' : 'matches'], [CLOCK, p, 'aguardando'],
+         [SEND, m + p, m + p === 1 ? 'curtida enviada' : 'curtidas enviadas']].forEach(function (s) {
+            box.appendChild(el('div', 'mt-stat', s[0] + '<b>' + s[1] + '</b>' + s[2]));
+        });
+        main.insertBefore(box, main.firstChild);
+    }
+
     var queued = false;
     function scan() {
         queued = false;
         document.querySelectorAll('#matches-content .mt-row:not(.mt-v2)').forEach(decorateRow);
         document.querySelectorAll('#matches-content .mt-card:not(.mt-v2)').forEach(decorateCard);
+        addStats();
     }
     function schedule() {
         if (queued) return;
