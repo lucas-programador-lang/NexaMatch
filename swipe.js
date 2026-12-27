@@ -23,12 +23,13 @@
     const end = document.createElement('div');
     end.className = 'swipe-end';
     end.hidden = true;
-    end.innerHTML = '<h2>Por hoje, você já viu todo mundo</h2><p>Tente outra cidade ou reveja quem você passou.</p><button type="button" class="btn-primary">Rever quem passei</button>';
+    end.innerHTML = '<div class="se-art" aria-hidden="true"><b></b><b></b><b></b><span><svg class="se-beat" viewBox="0 0 48 48"><path fill="#fff" d="M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z"/></svg></span><svg class="se-m1" viewBox="0 0 48 48"><path fill="#ff8fa3" d="M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z"/></svg><svg class="se-m2" viewBox="0 0 48 48"><path fill="#ffc4cf" d="M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z"/></svg><svg class="se-m3" viewBox="0 0 48 48"><path fill="#d9365f" d="M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z"/></svg></div><h2>Você já viu todo mundo por hoje</h2><p>Mude a cidade ou reveja quem você passou.</p><div class="se-stats"><div><strong data-s="seen">0</strong><small>vistos agora</small></div><div><strong data-s="liked">0</strong><small>curtidos</small></div><div><strong data-s="passed">0</strong><small>passados</small></div></div><button type="button" class="btn-primary"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9A8 8 0 1 1 4 13M3.5 4v5.5H9"/><path fill="currentColor" stroke="none" d="M12 15.5c-2.3-1.5-3.5-2.8-3.5-4.2 0-1.1.8-1.9 1.8-1.9.7 0 1.3.4 1.7 1 .4-.6 1-1 1.7-1 1 0 1.8.8 1.8 1.9 0 1.4-1.2 2.7-3.5 4.2z"/></svg></i>Rever quem passei</button>';
     wrap.append(bar, count, hint, end);
 
     const [passBtn, chatBtn, likeBtn] = bar.children;
     const skipped = new Set();          // quem você passou (vale até recarregar a página)
     let index = 0, busy = false;
+    let liked = 0, passed = 0;          // contagem desta visita
 
     const idOf = c => {
         const m = /'([^']+)'/.exec((c.querySelector('.btn-view') || {}).getAttribute?.('onclick') || '');
@@ -43,6 +44,8 @@
         all().forEach(c => { c.classList.remove('is-current', 'is-next', 'is-enter'); });
         const hasCards = all().length > 0;
         const finished = hasCards && !list.length;
+        const totals = { seen: liked + passed, liked, passed };
+        end.querySelectorAll('[data-s]').forEach(n => { n.textContent = totals[n.dataset.s]; });
         grid.hidden = finished;
         end.hidden = !finished;
         bar.hidden = count.hidden = hint.hidden = !list.length;
@@ -60,7 +63,7 @@
     // o Firebase redesenha a lista sozinho: mantém a pessoa atual
     new MutationObserver(() => show(false)).observe(grid, { childList: true });
     show(false);
-    end.querySelector('button').onclick = () => { skipped.clear(); index = 0; show(true); };
+    end.querySelector('button').onclick = () => { skipped.clear(); index = 0; passed = 0; show(true); };
 
     function fly(card, dir, after) {
         busy = true;
@@ -73,11 +76,13 @@
         const c = cur(); if (!c || busy) return;
         const id = idOf(c);
         if (id && !c.querySelector('.btn-like.liked') && typeof window.handleLike === 'function') window.handleLike(id);
+        liked++;
         fly(c, 1, () => { if (id) skipped.add(id); });   // curtida sai do baralho; a próxima assume o lugar
     }
     function pass() {
         const c = cur(); if (!c || busy) return;
         const id = idOf(c);
+        passed++;
         fly(c, -1, () => { if (id) skipped.add(id); });   // a próxima pessoa assume o mesmo lugar
     }
     likeBtn.onclick = like;
