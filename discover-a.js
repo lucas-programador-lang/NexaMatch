@@ -64,7 +64,12 @@ addEventListener('DOMContentLoaded', () => {
     const wide = matchMedia('(min-width: 1100px)');
     function arrange() {
         if (wide.matches) {
-            panel.append(el('p', 'da-label', 'Onde procurar'), filters, el('p', 'da-label', 'Quem você quer ver'), genders);
+            const clear = el('button', 'da-clear', 'Limpar filtros');
+            clear.type = 'button';
+            clear.onclick = () => window.clearLocationFilter?.();
+            const top = el('div', 'da-top');
+            top.append(el('p', 'da-label', 'Onde procurar'), clear);
+            panel.append(top, filters, el('p', 'da-label', 'Quem você quer ver'), genders);
         } else {
             head.appendChild(filters);
             left.appendChild(genders);
