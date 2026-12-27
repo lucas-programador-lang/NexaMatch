@@ -1330,69 +1330,65 @@ function renderMatches() {
         return;
     }
 
-    const mi = {
-        heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
-        chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
-        user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5c0-4.2 3.7-7 8.2-7s8.2 2.8 8.2 7z"/></svg>',
-        broken: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path class="mt-crack" d="M12.6 2 10.4 8.5 13.8 12.2 11.2 16.8 12.4 23"/></svg>'
+    const svg = (d, fill = 'none') => `<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const HEART = 'M12 21C5 16 2 13 2 8.8A5.2 5.2 0 0 1 12 7a5.2 5.2 0 0 1 10 1.8C22 13 19 16 12 21Z';
+    const heart = svg(`<path d="${HEART}"/>`, 'currentColor');
+    const chat = svg('<path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5ZM8 11.5h.01M12.5 11.5h.01M17 11.5h.01"/>');
+    const user = svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>');
+    const go = svg('<path d="m9 5 7 7-7 7"/>');
+    const pin = svg('<path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0ZM12 10h.01"/>');
+    const clock = svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
+    const broken = svg('<path d="M10.5 20.5C5 16.5 2 13 2 9a5.2 5.2 0 0 1 9.3-3.2L9 10.5l3.5 3Z"/><path d="M13.6 20.4l1.4-7.6-3.3-2.9 1.8-4.4A5.2 5.2 0 0 1 22 9c0 4-3 7.5-8.4 11.4Z"/>', 'currentColor');
+    const icons = {
+        match: svg('<path fill="currentColor" fill-opacity=".25" d="M9.5 19C4 15.5 2 12.5 2 9a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 17 9c0 3.5-2 6.5-7.5 10Z"/><path fill="currentColor" d="M16 21c-4-2.6-5.5-4.8-5.5-7.3a3 3 0 0 1 5.5-1.7 3 3 0 0 1 5.5 1.7c0 2.5-1.5 4.7-5.5 7.3Z"/>'),
+        wait: svg('<circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity=".2"/><path d="M12 6.5V12l3.5 2.5"/>'),
+        sent: svg('<path fill="currentColor" fill-opacity=".25" d="M21.5 2.5 2.5 10l7.5 3.5 3.5 8Z"/><path d="M10 13.5 21.5 2.5"/>')
     };
-    // Matches que ainda não foram vistos (ganham a etiqueta "Novo")
-    const unseenIds = new Set(unseenMatches().map(profile => profile.id));
-    // Matches
-    let main = `<section class="mt-section">
-        <h2 class="mt-title">Seus matches <span class="mt-count">${matches.length}</span></h2>`;
+    const stat = (kind, total, label, text) => `<div class="mr-stat mr-${kind}">
+        <div class="mr-top"><span class="mr-ico">${icons[kind]}</span><b>${total}</b></div>
+        <strong>${label}</strong><small>${text}</small></div>`;
+    const since = time => {
+        if (!time) return '';
+        const days = Math.floor((Date.now() - time) / 86400000);
+        return days < 1 ? 'Hoje' : days === 1 ? 'Há 1 dia' : `Há ${days} dias`;
+    };
+    const sent = likedProfiles.size;
 
-    if (matches.length) {
-        main += '<div class="mt-grid">' + matches.map(profile => `
-            <article class="mt-card" data-since="${matchTime(profile)}"${unseenIds.has(profile.id) ? ' data-new' : ''}>
-                <div class="mt-photo" onclick="viewProfile('${profile.id}')">
-                    ${fitImg(profile.photo, `Foto de ${profile.name}`, 'loading="lazy" draggable="false"')}
-                    <span class="mt-tag"><span class="mt-tag-ico">${mi.heart}</span>Match</span>
-                    <div class="mt-over">
-                        <h3 class="mt-name">${profile.name}${profile.age ? `<span class="mt-age">, ${profile.age}</span>` : ''}</h3>
-                        <div class="mt-place">${placeHtml(profile)}</div>
-                    </div>
-                </div>
-                <div class="mt-foot">
-                    <button type="button" class="mt-msg" onclick="goToMessages('${profile.id}')">${mi.chat}<span>Mensagem</span></button>
-                    <button type="button" class="mt-ico" onclick="viewProfile('${profile.id}')" aria-label="Ver perfil de ${profile.name}" title="Ver perfil">${mi.user}</button>
-                    <button type="button" class="mt-ico mt-danger" onclick="removeLike('${profile.id}')" aria-label="Desfazer match com ${profile.name}" title="Desfazer match">${mi.broken}</button>
-                </div>
-            </article>
-        `).join('') + '</div>';
-    } else {
-        main += `<div class="mt-empty">
-            <span class="mt-empty-ico">${mi.heart}</span>
-            <h3>Nenhum match ainda</h3>
-            <p>Quando alguém que você curtiu curtir você de volta, o match aparece aqui.</p>
-            <button type="button" class="mt-cta" onclick="backToDiscover()">Descobrir pessoas</button>
-        </div>`;
-    }
-    main += '</section>';
+    const cards = matches.map(profile => `
+        <article class="mr-card">
+            <div class="mr-hero"><span>${heart}</span>Deu match!<span>${heart}</span></div>
+            <div class="mr-avatars">
+                <span class="mr-av mr-you">Você</span>
+                <img class="mr-av" src="${profile.photo}" alt="Foto de ${profile.name}" draggable="false">
+                <span class="mr-badge">${heart}</span>
+            </div>
+            <h3>${profile.name}${profile.age ? `, ${profile.age}` : ''}</h3>
+            <p>Vocês se curtiram. Que tal dizer oi?</p>
+            <div class="mr-chips">
+                <span>${pin}${profile.location}</span>
+                ${matchTime(profile) ? `<span>${clock}${since(matchTime(profile))}</span>` : ''}
+            </div>
+            <button type="button" class="mr-btn mr-primary" onclick="goToMessages('${profile.id}')"><i>${chat}</i><span>Enviar mensagem</span>${go}</button>
+            <button type="button" class="mr-btn" onclick="viewProfile('${profile.id}')"><i>${user}</i><span>Ver perfil</span>${go}</button>
+            <button type="button" class="mr-undo" onclick="removeLike('${profile.id}')"><i>${broken}</i>Desfazer match</button>
+        </article>`).join('');
 
-    // Curtidas aguardando resposta (coluna ao lado no computador, embaixo no celular)
-    let side = '';
-    if (pending.length) {
-        side = `<aside class="mt-section mt-side">
-            <h2 class="mt-title">Aguardando resposta <span class="mt-count">${pending.length}</span></h2>
-            <div class="mt-list">` + pending.map(profile => `
-                <article class="mt-row">
-                    <img class="mt-avatar" src="${profile.photo}" alt="Foto de ${profile.name}" onclick="viewProfile('${profile.id}')" draggable="false">
-                    <div class="mt-info">
-                        <strong class="mt-rname">${profile.name}${profile.age ? `, ${profile.age}` : ''}</strong>
-                        <div class="mt-rplace">${placeHtml(profile)}</div>
-                    </div>
-                    <div class="mt-rfoot">
-                        <span class="mt-wait"><i></i>Aguardando resposta</span>
-                        <button type="button" class="mt-cancel" onclick="removeLike('${profile.id}')">Cancelar</button>
-                    </div>
-                </article>
-            `).join('') + `</div>
-        </aside>`;
-    }
+    const waiting = pending.map(profile => `
+        <article class="mr-row">
+            <img src="${profile.photo}" alt="Foto de ${profile.name}" onclick="viewProfile('${profile.id}')" draggable="false">
+            <strong>${profile.name}${profile.age ? `, ${profile.age}` : ''}</strong>
+            <button type="button" onclick="removeLike('${profile.id}')">Cancelar curtida</button>
+        </article>`).join('');
 
-    const html = `<div class="mt-layout ${side ? '' : 'mt-solo'}"><div class="mt-main">${main}</div>${side}</div>`;
-    matchesContent.innerHTML = html;
+    matchesContent.innerHTML = `<div class="mr">
+        <div class="mr-stats">
+            ${stat('match', matches.length, matches.length === 1 ? 'Match' : 'Matches', matches.length ? 'Vocês se curtiram' : 'Ninguém por enquanto')}
+            ${stat('wait', pending.length, 'Aguardando', pending.length ? 'Esperando resposta' : 'Ninguém por enquanto')}
+            ${stat('sent', sent, sent === 1 ? 'Curtida enviada' : 'Curtidas enviadas', `Você curtiu ${sent} ${sent === 1 ? 'pessoa' : 'pessoas'}`)}
+        </div>
+        ${cards ? `<h2 class="mr-title">Para conversar</h2><div class="mr-grid">${cards}</div>` : ''}
+        ${waiting ? `<h2 class="mr-title">Aguardando resposta</h2><div class="mr-grid">${waiting}</div>` : ''}
+    </div>`;
 }
 
 // Matches que você ainda não viu (chegaram depois da última visita à aba Matches)
