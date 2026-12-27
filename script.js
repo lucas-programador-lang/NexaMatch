@@ -1374,10 +1374,22 @@ function renderMatches() {
         </article>`).join('');
 
     const waiting = pending.map(profile => `
-        <article class="mr-row">
-            <img src="${profile.photo}" alt="Foto de ${profile.name}" onclick="viewProfile('${profile.id}')" draggable="false">
-            <strong>${profile.name}${profile.age ? `, ${profile.age}` : ''}</strong>
-            <button type="button" onclick="removeLike('${profile.id}')">Cancelar curtida</button>
+        <article class="mr-wait">
+            <div class="mr-duo">
+                <figure>
+                    <span class="mr-face">${myProfile.photo ? `<img src="${myProfile.photo}" alt="Sua foto" draggable="false">` : 'Você'}<i class="ok" aria-hidden="true">✓</i></span>
+                    <figcaption>Curtiu</figcaption>
+                </figure>
+                <span class="mr-beat" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><radialGradient id="mrh-${profile.id}" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#ffa3bf"/><stop offset=".45" stop-color="#f4356f"/><stop offset="1" stop-color="#99063f"/></radialGradient></defs><path fill="url(#mrh-${profile.id})" d="M12 21C7 17.500 2.500 13.800 2.500 9.200 2.500 6.200 4.800 4 7.600 4c1.900 0 3.500 1 4.400 2.600C12.900 5 14.500 4 16.400 4c2.800 0 5.100 2.200 5.100 5.200 0 4.600-4.500 8.300-9.500 11.800z"/><ellipse cx="7.2" cy="7.6" rx="2.3" ry="1.4" transform="rotate(-35 7.2 7.6)" fill="#fff" opacity=".8"/></svg></span>
+                <figure>
+                    <span class="mr-face"><img src="${profile.photo}" alt="Foto de ${profile.name}" onclick="viewProfile('${profile.id}')" draggable="false"><i class="wait" aria-hidden="true">…</i></span>
+                    <figcaption>Aguardando</figcaption>
+                </figure>
+            </div>
+            <h3>Quase um <em>match!</em></h3>
+            <p>Sua curtida chegou para <b>${profile.name}${profile.age ? `, ${profile.age}` : ''}</b>.<br>Se for recíproco, a conversa abre.</p>
+            <button type="button" class="mr-see" onclick="viewProfile('${profile.id}')">Ver perfil de ${profile.name} →</button>
+            <button type="button" class="mr-cancel" onclick="removeLike('${profile.id}')">✕ Cancelar curtida</button>
         </article>`).join('');
 
     matchesContent.innerHTML = `<div class="mr">
