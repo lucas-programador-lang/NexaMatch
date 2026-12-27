@@ -1,0 +1,73 @@
+/* NexaMatch — messages-a.css: Mensagens no visual do Descobrir. Carregar depois dos outros. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
+html:root body:has(#page-mensagens:not([style*='none'])){background:radial-gradient(circle at 80% 15%,#8f184066,transparent 45%),#17080f!important;color:#fff}
+html:root:has(#page-mensagens:not([style*='none'])){background:#17080f!important}
+html:root body:has(#page-mensagens:not([style*='none']))::before,html:root body:has(#page-mensagens:not([style*='none']))::after,html:root body:has(#page-mensagens:not([style*='none'])) #bg-fx{display:none!important}
+html:root body:has(#page-mensagens:not([style*='none'])) header{background:#1a0a11e6!important;border-bottom:1px solid #f4b6b033!important}
+html:root body:has(#page-mensagens:not([style*='none'])) header nav a{color:#d2aeb2!important}
+html:root body:has(#page-mensagens:not([style*='none'])) header nav a.active{color:#f4b6b0!important;background:#f4b6b022!important}
+html:root body #page-mensagens#page-mensagens .page-head{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html:root body #page-mensagens#page-mensagens .ph-icon{display:none!important}
+html:root body #page-mensagens#page-mensagens h1,html:root body #page-mensagens#page-mensagens h2,html:root body #page-mensagens#page-mensagens h3,html:root body #page-mensagens#page-mensagens .chat-list-title strong{font-family:'DM Serif Display',Georgia,serif!important;font-weight:400!important}
+html:root body #page-mensagens#page-mensagens .page-head h1{font-size:clamp(2.6rem,6vw,3.5rem)!important;line-height:1.1!important;background:linear-gradient(90deg,#fff0ee,#ff9db4)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html:root body #page-mensagens#page-mensagens .page-head p{color:#e8c3cb!important}
+html:root body #page-mensagens#page-mensagens .empty-state{background:radial-gradient(circle at 50% 20%,#7a2247,#210d18 65%)!important;border:1px solid #c98796!important;border-radius:30px!important;box-shadow:0 0 0 6px #ff8fa81f,0 30px 80px #d93d664d!important;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:16px;padding:44px 24px!important;margin:0;max-width:none!important;text-align:center}
+html:root body #page-mensagens#page-mensagens .empty-state h2{font-size:1.9rem;margin:0}
+html:root body #page-mensagens#page-mensagens .empty-state p,html:root body #page-mensagens#page-mensagens .chat-placeholder p{color:#e8c3cb!important;margin:0}
+html:root body #page-mensagens#page-mensagens .empty-ico{display:flex!important;align-items:center;justify-content:center;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important}
+html:root body #page-mensagens#page-mensagens .empty-ico > i{display:grid;place-items:center;width:72px;height:72px;margin:0 -6px;border-radius:24px;border:1px solid #ffd9d6;background:linear-gradient(145deg,#7a2c4a,#3a1426);color:#fff;transform:rotate(-12deg)}
+html:root body #page-mensagens#page-mensagens .empty-ico > i + i{width:108px;height:108px;border-radius:36px;background:linear-gradient(145deg,#ff8fa8,#b01e50);box-shadow:0 14px 30px #d93d6673;transform:none;position:relative;z-index:1}
+html:root body #page-mensagens#page-mensagens .empty-ico > i + i + i{width:72px;height:72px;border-radius:24px;background:linear-gradient(145deg,#7a2c4a,#3a1426);box-shadow:none;transform:rotate(12deg);z-index:0}
+html:root body #page-mensagens#page-mensagens .empty-ico svg{width:52%;height:52%}
+html:root body #page-mensagens#page-mensagens .empty-ico svg,html:root body #page-mensagens#page-mensagens .ma-steps svg,html:root body #page-mensagens#page-mensagens .ma-ico svg{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html:root body #page-mensagens#page-mensagens .empty-ico svg.ma-heart,html:root body #page-mensagens#page-mensagens .ma-steps svg.ma-heart,html:root body #page-mensagens#page-mensagens .ma-ico svg.ma-heart{fill-opacity:1;stroke:none}
+html:root body #page-mensagens#page-mensagens .ma-steps{background:#24101a!important;border:1px solid #7d4a58!important;align-self:stretch;display:flex;border-radius:22px;padding:14px 8px;font-size:.75rem}
+html:root body #page-mensagens#page-mensagens .ma-steps span{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px}
+html:root body #page-mensagens#page-mensagens .ma-steps i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ff6f91,#c22a58 55%,#8f1840)}
+html:root body #page-mensagens#page-mensagens .ma-steps i svg{width:19px;height:19px}
+html:root body #page-mensagens#page-mensagens .ma-steps hr{flex:1;margin:20px 0 0;border:0;border-top:2px dashed #c98796;height:0}
+html:root body #page-mensagens#page-mensagens .empty-state .btn-primary,html:root body #page-mensagens#page-mensagens .chat-send:not(:disabled){background:linear-gradient(135deg,#ff6f91,#c22a58 55%,#8f1840)!important;border:1px solid #ffb3c2!important;color:#fff!important;box-shadow:0 14px 34px #d93d668c!important}
+html:root body #page-mensagens#page-mensagens .empty-state .btn-primary{align-self:stretch;min-height:56px;border-radius:999px!important;margin:0}
+html:root body #page-mensagens#page-mensagens .ma-ways{display:flex;flex-direction:column;gap:14px;min-width:0}
+html:root body #page-mensagens#page-mensagens .ma-ways h2{font-size:1.4rem;margin:0}
+html:root body #page-mensagens#page-mensagens .ma-way{background:#24101a!important;border:1px solid #7d4a58!important;border-radius:24px;padding:18px;display:flex;gap:14px}
+html:root body #page-mensagens#page-mensagens .ma-way.hot{background:linear-gradient(135deg,#4f1a33,#24101a)!important;border-color:#ff8fa8!important}
+html:root body #page-mensagens#page-mensagens .ma-way > div{flex:1}
+html:root body #page-mensagens#page-mensagens .ma-ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:18px;background:linear-gradient(145deg,#ffe3dc,#e8849a);color:#8f1840}
+html:root body #page-mensagens#page-mensagens .ma-ico svg{width:30px;height:30px}
+html:root body #page-mensagens#page-mensagens .ma-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+html:root body #page-mensagens#page-mensagens .ma-row h3{font-size:1.3rem;margin:0}
+html:root body #page-mensagens#page-mensagens .ma-row b{font-size:.75rem;border:1px solid #9a5a6c;border-radius:999px;padding:5px 11px}
+html:root body #page-mensagens#page-mensagens .hot .ma-row b{background:linear-gradient(145deg,#ffe3dc,#e8849a);color:#3a0c1d}
+html:root body #page-mensagens#page-mensagens .ma-way p{margin:6px 0 0;font-size:.85rem;line-height:1.5;color:#e8c3cb}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-list{background:#24101a!important;border:1px solid #7d4a58!important;border-radius:24px!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window{background:radial-gradient(circle at 50% 20%,#7a2247,#210d18 65%)!important;border:1px solid #c98796!important;border-radius:30px!important;box-shadow:0 0 0 6px #ff8fa81f,0 30px 80px #d93d664d!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-list .wallet-bar{background:linear-gradient(135deg,#e0527a,#8f1840 70%,#5a1030)!important;border:1px solid #ffb3c2!important;border-radius:24px!important;box-shadow:0 16px 36px #d93d6666!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-list .wallet-bar button{background:#fff0ee!important;color:#8f1840!important;border-radius:999px!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-list .chat-list-title .count{background:linear-gradient(135deg,#ffd9d6,#e08a9a)!important;color:#3a0c1d!important}
+html:root body #page-mensagens#page-mensagens .sound-toggle{background:#3a1826!important;border:1px solid #9a5a6c!important;color:#ffb8c2!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-list .chat-item,html:root body #page-mensagens#page-mensagens #messages-content #chat-list .chat-item:hover{border:1px solid #7d4a58!important;border-radius:20px!important;background:#2e1421!important;box-shadow:none!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-list .chat-item.active{background:linear-gradient(135deg,#4f1a33,#24101a)!important;border-color:#c98796!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-list .chat-item .chat-avatar img{border:3px solid #ffd9d6!important;box-shadow:0 0 0 4px #ff8fa838!important}
+html:root body #page-mensagens#page-mensagens .chat-placeholder{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath fill='%23d93d66' fill-opacity='.16' d='M0 90C110 20 200 150 330 100S500 30 600 80V200H0Z'/%3E%3Cpath fill='%23ff8fa8' fill-opacity='.13' d='M0 140C130 90 230 190 370 140S520 100 600 130V200H0Z'/%3E%3C/svg%3E") bottom/100% 45% no-repeat;height:100%;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px}
+html:root body #page-mensagens#page-mensagens .chat-placeholder h2{font-size:2.1rem;margin:0}
+html:root body #page-mensagens#page-mensagens .chat-placeholder .empty-ico{display:grid!important;place-items:center;width:110px!important;height:110px!important;border-radius:36px;border:1px solid #ffd9d6!important;background:linear-gradient(145deg,#ff8fa8,#b01e50)!important;color:#fff!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header,html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-form{background:#24101a!important;border-color:#7d4a58!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-thread .bubble.me:not(.has-image){background:linear-gradient(135deg,#d93d66,#8f1840)!important;color:#fff!important}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-thread .bubble.them:not(.has-image){background:#3a1826!important;color:#fff!important}
+@media(min-width:901px){
+html:root body main #page-mensagens#page-mensagens:not([style*='none']):has(.empty-state){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:20px 48px;align-items:start;align-content:start;max-width:1040px;margin:0 auto}
+html:root body main #page-mensagens#page-mensagens:not([style*='none']):has(.empty-state) #messages-content{display:contents!important}
+html:root body main #page-mensagens#page-mensagens:not([style*='none']):has(.empty-state) .page-head{grid-area:1/1}
+html:root body main #page-mensagens#page-mensagens:not([style*='none']):has(.empty-state) .ma-ways{grid-area:2/1}
+html:root body main #page-mensagens#page-mensagens:not([style*='none']):has(.empty-state) .empty-state{grid-area:1/2/3/3}
+}
+@media(max-width:900px){
+html:root body #page-mensagens#page-mensagens .empty-state ~ .ma-ways{margin-top:20px}
+}
+html:root body #page-mensagens#page-mensagens .ma-ico svg circle,html:root body #page-mensagens#page-mensagens .empty-ico svg circle{fill-opacity:1}
+html:root body #page-mensagens#page-mensagens .chat-placeholder{width:100%;align-self:stretch;box-sizing:border-box;flex:1}
+html:root body #page-mensagens#page-mensagens .chat-placeholder h2{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+html:root body #page-mensagens#page-mensagens .chat-placeholder::before,html:root body #page-mensagens#page-mensagens .chat-placeholder::after{content:'•••';position:absolute;left:8%;top:28%;width:76px;height:44px;line-height:40px;letter-spacing:3px;border-radius:18px 18px 18px 4px;border:1px solid #ffb8c24d;background:#ffb8c21f;color:#ffb8c2;transform:rotate(-9deg)}
+html:root body #page-mensagens#page-mensagens .chat-placeholder::after{left:auto;right:8%;top:22%;border-radius:18px 18px 4px 18px;transform:rotate(8deg)}
+html:root body #page-mensagens#page-mensagens .ma-cta{min-height:52px;padding:0 28px;border-radius:999px;border:1px solid #ffb3c2;background:linear-gradient(135deg,#ff6f91,#c22a58 55%,#8f1840);box-shadow:0 14px 34px #d93d668c;color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer}
