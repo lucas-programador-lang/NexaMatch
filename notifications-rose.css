@@ -86,3 +86,25 @@
     #notifications-content .nt-item { animation: none; }
     #notifications-content .nt-avatar, #notifications-content .nt-tab, #notifications-content .nt-primary::after { transition: none; }
 }
+
+/* ===== complemento: usa o novo renderItem do script.js ===== */
+#notifications-content .nt-day-row { display: none; }
+#notifications-content .nt-group + .nt-group { margin-top: 1.2rem; }
+
+/* nome dentro da polaroid */
+#notifications-content .nt-avatar { height: auto; padding: .6rem .6rem .5rem; }
+#notifications-content .nt-item .nt-avatar img { height: 9.2rem; }
+#notifications-content .nt-name { display: block; margin-top: .45rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #2a0d1b; font-family: 'DM Serif Display', serif; font-size: 1.05rem; line-height: 1.3; }
+
+#notifications-content .nt-sub { margin: 0; color: #e5bcc9; font-size: .92rem; }
+#notifications-content .nt-kind { gap: .35rem; }
+#notifications-content .nt-item .nt-kind svg { width: .8rem; height: .8rem; fill: currentColor; stroke: none; }
+#notifications-content .nt-btn { gap: .55rem; }
+#notifications-content .nt-btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
+
+/* ícones dos filtros */
+#notifications-content .nt-tab::before { content: ""; width: 1rem; height: 1rem; flex: none; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+#notifications-content .nt-tab:nth-child(1) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a6 6 0 0 0-6 6v7l-2 3h16l-2-3V8a6 6 0 0 0-6-6zM10 20h4a2 2 0 0 1-4 0z'/%3E%3C/svg%3E"); }
+#notifications-content .nt-tab:nth-child(2) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 4l2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/%3E%3C/svg%3E"); }
+#notifications-content .nt-tab:nth-child(3) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15.5 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z'/%3E%3C/svg%3E"); }
+#notifications-content .nt-tab:nth-child(4) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 20S4 15 4 9a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'/%3E%3C/svg%3E"); }
