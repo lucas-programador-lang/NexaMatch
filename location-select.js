@@ -3,6 +3,16 @@
     const chevron = '<svg class="cf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
     const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+    // bandeira só no seletor de estado (arquivos em flags-uf/)
+    const flag = (id, uf) => {
+        if (id !== 'state-filter' || uf === 'all') return '';
+        const img = document.createElement('img');
+        img.className = 'uf-flag';
+        img.src = `flags-uf/${uf.toLowerCase()}.svg`;
+        img.alt = '';
+        return img;
+    };
+
     ['state-filter', 'city-filter'].forEach(id => {
         const select = document.getElementById(id);
         if (!select) return;
@@ -29,6 +39,7 @@
                 b.setAttribute('aria-selected', on);
                 b.dataset.value = o.value;
                 b.textContent = o.text;
+                b.prepend(flag(id, o.value));
                 li.appendChild(b);
                 return li;
             }));
@@ -41,6 +52,8 @@
         const sync = () => {
             const text = select.selectedOptions[0]?.text || '';
             root.querySelector('.cf-name').textContent = text;
+            root.querySelector('.cf-cur .uf-flag')?.remove();
+            root.querySelector('.cf-cur').prepend(flag(id, select.value));
             btn.setAttribute('aria-label', `Filtrar por ${label}: ${text}`);
             btn.disabled = select.disabled;
             if (select.disabled) close();
