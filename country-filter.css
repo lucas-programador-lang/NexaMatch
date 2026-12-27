@@ -121,3 +121,4 @@ main .page-head .cf.is-active .cf-btn { border-color: rgba(255, 79, 163, 0.55); 
 .location-filters .lf .cf { position: static; }
 .location-filters .lf { position: relative; }
 .location-filters .lf .cf-pop { left: 0; right: 0; width: auto !important; max-width: none; }
+.uf-flag { width: 1.6rem; height: 1.1rem; flex: none; margin-right: 0.55rem; object-fit: contain; border-radius: 2px; }
