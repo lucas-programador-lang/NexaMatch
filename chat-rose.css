@@ -1,0 +1,541 @@
+/* ==========================================================
+   NexaMatch — chat-rose.css (Conversa · visual "Claro romântico")
+   Vem POR ÚLTIMO (depois do messages-a.css). Só muda o visual da
+   conversa aberta: nenhum script ou função do site foi alterado.
+   Para voltar ao visual antigo, tire a linha deste arquivo do
+   index.html.
+   ========================================================== */
+
+/* ---------- fundo da conversa ---------- */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window {
+    background: radial-gradient(ellipse at 15% 35%, #48152f 0%, #2a0c1c 55%, #1f0914 100%) !important;
+    border: 1px solid #5c2540 !important;
+    box-shadow: 0 24px 56px -28px #000c !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread {
+    background: transparent !important;
+    padding: 1.4rem 1.5rem !important;
+}
+
+/* ---------- cabeçalho: cartão rosa ---------- */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.95rem !important;
+    margin: 12px 12px 4px !important;
+    padding: 1rem 1.05rem !important;
+    position: relative !important;
+    z-index: 20 !important;
+    overflow: visible !important;
+    background: radial-gradient(circle at 0% 0%, #ffffff 0%, #fde6ed 35%, #f3bccf 100%) !important;
+    border: 1px solid #fff !important;
+    border-radius: 2.3rem !important;
+    box-shadow: inset 0 -3px 8px rgba(163,21,79,0.10), 0 16px 34px -10px rgba(0,0,0,0.55) !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-back {
+    flex: none !important;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    background-color: #fff !important;
+    border: 1px solid #f3bccf !important;
+    color: #8f1247 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-avatar {
+    position: relative !important;
+    flex: none !important;
+    width: 5.4rem !important;
+    height: 5.4rem !important;
+    padding: 3px !important;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    background: linear-gradient(145deg, #a3154f, #ff8fb1) !important;
+    box-shadow: 0 8px 18px rgba(163,21,79,0.30) !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-avatar img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    border: 3px solid #fff !important;
+    box-shadow: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-avatar::after {
+    content: '' !important;
+    position: absolute !important;
+    top: -4px !important;
+    right: -6px !important;
+    width: 1.9rem !important;
+    height: 1.9rem !important;
+    border-radius: 50% !important;
+    background: #fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ff7aa8%27%2F%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23e82c6f%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a30d47%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M12%2021.3c-.4%200-.8-.1-1.100-.3C6.300%2018.100%201.800%2013.900%201.800%208.900%201.800%205.500%204.300%203%207.400%203c2%200%203.700%201%204.600%202.600C12.900%204%2014.600%203%2016.600%203c3.100%200%205.600%202.500%205.600%205.900%200%205-4.500%209.200-9.100%2012.100-.3.2-.7.300-1.100.3z%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cellipse%20cx%3D%277.200%27%20cy%3D%277.600%27%20rx%3D%272.700%27%20ry%3D%271.700%27%20transform%3D%27rotate%28-38%207.200%207.600%29%27%20fill%3D%27%23fff%27%20opacity%3D%27.75%27%2F%3E%3C%2Fsvg%3E") center / 66% no-repeat !important;
+    box-shadow: 0 3px 9px rgba(61,11,34,0.28) !important;
+    pointer-events: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .presence-dot {
+    right: 1px !important;
+    bottom: 1px !important;
+    width: 1.15rem !important;
+    height: 1.15rem !important;
+    box-sizing: border-box !important;
+    border: 3px solid #fff !important;
+    z-index: 1 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .presence-dot:not(.on) {
+    background: #948b9d !important;
+    display: block !important;
+}
+
+/* ---------- nome e etiquetas ---------- */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.4rem !important;
+    text-align: left !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-name-row strong {
+    display: block !important;
+    font-family: 'DM Serif Display', Georgia, serif !important;
+    font-weight: 400 !important;
+    font-size: 1.6rem !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0 !important;
+    color: #3d0b22 !important;
+    -webkit-text-fill-color: #3d0b22 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.35rem !important;
+    width: 100% !important;
+    overflow: visible !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state {
+    display: block !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0.22rem 0.75rem 0.22rem 1.8rem !important;
+    border-radius: 99px !important;
+    border: 1px solid #fff !important;
+    background-color: rgba(255,255,255,0.75) !important;
+    background-repeat: no-repeat !important;
+    background-position: 4px center !important;
+    background-size: 1.2rem !important;
+    box-shadow: 0 2px 6px rgba(122,15,59,0.10) !important;
+    font-size: 0.76rem !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: #4d1029 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%2712%27%20fill%3D%27%23b81d5b%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%277%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M12%208v4l2.700%201.700%27%20fill%3D%27none%27%20stroke%3D%27%23a3154f%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state[hidden] {
+    display: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state::first-letter {
+    text-transform: uppercase !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state.typing {
+    color: #b0104f !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub {
+    display: block !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0.22rem 0.75rem 0.22rem 1.8rem !important;
+    border-radius: 99px !important;
+    border: 1px solid #fff !important;
+    background-color: rgba(255,255,255,0.75) !important;
+    background-repeat: no-repeat !important;
+    background-position: 4px center !important;
+    background-size: 1.2rem !important;
+    box-shadow: 0 2px 6px rgba(122,15,59,0.10) !important;
+    font-size: 0.76rem !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: #4d1029 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%2712%27%20fill%3D%27%23b81d5b%27%2F%3E%3Cpath%20d%3D%27M12%2019.500s-5.500-4.700-5.500-8.800a5.500%205.500%200%200%201%2011%200c0%204.100-5.500%208.800-5.500%208.800z%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2710.600%27%20r%3D%272.200%27%20fill%3D%27%23b81d5b%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub:empty {
+    display: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state::before,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub::before,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city::before {
+    content: none !important;
+    display: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.3rem !important;
+    max-width: 100% !important;
+    font-size: inherit !important;
+    color: inherit !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city .place-text,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city .place-country {
+    color: #4d1029 !important;
+    font-size: inherit !important;
+}
+
+/* ---------- menu de três pontinhos (agora também no computador) ---------- */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .btn-view,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-block-btn {
+    display: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu-wrap {
+    display: block !important;
+    position: relative !important;
+    flex: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu-btn {
+    display: grid !important;
+    place-items: center !important;
+    width: 3rem !important;
+    height: 3rem !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 2px solid #fff !important;
+    background: linear-gradient(150deg, #e23a78, #9c1149) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 16px rgba(163,21,79,0.35) !important;
+    cursor: pointer !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu-btn svg {
+    width: 1.4rem !important;
+    height: 1.4rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu-btn svg circle {
+    r: 2.200px !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu {
+    position: absolute !important;
+    top: calc(100% + 1.6rem) !important;
+    right: -0.4rem !important;
+    left: auto !important;
+    z-index: 40 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.3rem !important;
+    width: min(18.5rem, calc(100vw - 3rem)) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 0.5rem !important;
+    background: linear-gradient(160deg, #ffffff, #fde8ef) !important;
+    border: 1px solid #fff !important;
+    border-radius: 1.9rem !important;
+    box-shadow: 0 0 0 4px rgba(246,198,213,0.22), 0 24px 44px -8px rgba(0,0,0,0.6) !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu[hidden] {
+    display: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu::before {
+    display: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu button {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.8rem !important;
+    width: 100% !important;
+    min-height: 4.5rem !important;
+    margin: 0 !important;
+    padding: 0.6rem 0.85rem 0.6rem 0.75rem !important;
+    text-align: left !important;
+    color: #3d0b22 !important;
+    background: linear-gradient(180deg, #ffffff, #fff6f9) !important;
+    border: 1px solid #f6d3df !important;
+    border-radius: 1.4rem !important;
+    box-shadow: 0 3px 8px rgba(122,15,59,0.07) !important;
+    cursor: pointer !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu button:hover {
+    background: #fff0f5 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu button + button::before {
+    content: none !important;
+    display: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu button::after {
+    content: '' !important;
+    flex: none !important;
+    width: 1.75rem !important;
+    height: 1.75rem !important;
+    border-radius: 50% !important;
+    background: #fde7ee url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M9.500%205.500L16%2012l-6.500%206.500%27%20fill%3D%27none%27%20stroke%3D%27%233d0b22%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / 55% no-repeat !important;
+    font-size: 0 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu button.danger::after {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M9.500%205.500L16%2012l-6.500%206.500%27%20fill%3D%27none%27%20stroke%3D%27%23a3154f%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu .mi-ico {
+    flex: none !important;
+    display: block !important;
+    width: 2.9rem !important;
+    height: 2.9rem !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2710.500%27%20cy%3D%277.800%27%20r%3D%274.300%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M2.800%2020.500c0-4.300%203.400-6.900%207.700-6.900s7.700%202.600%207.700%206.900q0%20.9-.9.9H3.700q-.9%200-.9-.9z%27%20fill%3D%27%23fff%27%20opacity%3D%27.88%27%2F%3E%3Cpath%20d%3D%27M18.400%2011.200c-1.300-.8-3.200-2.200-3.200-4a1.800%201.800%200%200%201%203.200-1.100%201.800%201.800%200%200%201%203.200%201.100c0%201.800-1.900%203.200-3.200%204z%27%20fill%3D%27%23ffd9a0%27%2F%3E%3C%2Fsvg%3E") center / 58% no-repeat, linear-gradient(150deg, #e23a78, #9c1149) !important;
+    box-shadow: 0 5px 12px rgba(163,21,79,0.30) !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu button.danger .mi-ico {
+    border: 1px solid #f6cbd9 !important;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%202.500l8%203v5.700c0%205-3.300%208.600-8%2010.300-4.700-1.700-8-5.300-8-10.300V5.500z%27%20fill%3D%27%23f7bfd2%27%20stroke%3D%27%23a3154f%27%20stroke-width%3D%271.800%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M9%209l6%206M15%209l-6%206%27%20stroke%3D%27%23a3154f%27%20stroke-width%3D%272.300%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / 58% no-repeat, linear-gradient(#fbe3eb, #fbe3eb) !important;
+    box-shadow: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu .mi-ico svg {
+    display: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu .mi-text {
+    flex: 1 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu .mi-text b {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: #3d0b22 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu .mi-text small {
+    font-size: 0.76rem !important;
+    color: #6d2745 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu button.danger .mi-text b,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu button.danger .mi-text small {
+    color: #a3154f !important;
+}
+
+/* ---------- fotos: estilo polaroid com coração ---------- */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image {
+    position: relative !important;
+    overflow: visible !important;
+    width: min(72%, 19rem) !important;
+    box-sizing: border-box !important;
+    margin-top: 1.1rem !important;
+    margin-bottom: 0.6rem !important;
+    padding: 0.65rem 0.65rem 0.45rem !important;
+    background: linear-gradient(170deg, #ffffff, #fff1f5) !important;
+    border: 0 !important;
+    border-radius: 1.7rem !important;
+    box-shadow: 0 0 0 4px rgba(246,198,213,0.20), 0 22px 36px -10px rgba(0,0,0,0.65) !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image.me {
+    transform: rotate(-2deg) !important;
+    margin-right: 0.5rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image.them {
+    transform: rotate(2deg) !important;
+    margin-left: 0.5rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image::before {
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    z-index: 2 !important;
+    top: -1rem !important;
+    left: -0.9rem !important;
+    width: 2.6rem !important;
+    height: 2.6rem !important;
+    border-radius: 50% !important;
+    background: #fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ff7aa8%27%2F%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23e82c6f%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a30d47%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M12%2021.3c-.4%200-.8-.1-1.100-.3C6.300%2018.100%201.800%2013.900%201.800%208.900%201.800%205.500%204.300%203%207.400%203c2%200%203.700%201%204.600%202.600C12.900%204%2014.600%203%2016.600%203c3.100%200%205.600%202.500%205.600%205.900%200%205-4.500%209.200-9.100%2012.100-.3.2-.7.300-1.100.3z%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cellipse%20cx%3D%277.200%27%20cy%3D%277.600%27%20rx%3D%272.700%27%20ry%3D%271.700%27%20transform%3D%27rotate%28-38%207.200%207.600%29%27%20fill%3D%27%23fff%27%20opacity%3D%27.75%27%2F%3E%3C%2Fsvg%3E") center / 68% no-repeat !important;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.35) !important;
+    pointer-events: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image.them::before {
+    left: auto !important;
+    right: -0.9rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image .bubble-img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 1.15rem !important;
+    cursor: pointer !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image > span {
+    display: block !important;
+    padding: 0.55rem 0.3rem 0 !important;
+    color: #3d0b22 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image small {
+    position: static !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    margin: 0 !important;
+    padding: 0.45rem 0.3rem 0.05rem !important;
+    background: none !important;
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    color: #3d0b22 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image small::before {
+    content: '' !important;
+    width: 1rem !important;
+    height: 1rem !important;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ff7aa8%27%2F%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23e82c6f%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a30d47%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M12%2021.3c-.4%200-.8-.1-1.100-.3C6.300%2018.100%201.800%2013.900%201.800%208.900%201.800%205.500%204.300%203%207.400%203c2%200%203.700%201%204.600%202.600C12.900%204%2014.600%203%2016.600%203c3.100%200%205.600%202.500%205.600%205.900%200%205-4.500%209.200-9.100%2012.100-.3.2-.7.300-1.100.3z%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cellipse%20cx%3D%277.200%27%20cy%3D%277.600%27%20rx%3D%272.700%27%20ry%3D%271.700%27%20transform%3D%27rotate%28-38%207.200%207.600%29%27%20fill%3D%27%23fff%27%20opacity%3D%27.75%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image small .tick {
+    color: #d62c6b !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.has-image .bubble-price {
+    color: #8f1247 !important;
+}
+
+/* ---------- mensagens de texto e data ---------- */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.them:not(.has-image) {
+    background: linear-gradient(170deg, #ffffff, #fde8ef) !important;
+    border: 1px solid #fff !important;
+    color: #3d0b22 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.them:not(.has-image) small {
+    color: #7a3a55 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .bubble.me:not(.has-image) {
+    background: linear-gradient(150deg, #d93470, #9c1149) !important;
+    border: 1px solid #ff8fb166 !important;
+    color: #fff !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread .thread-day span {
+    background: #ffe6ee1f !important;
+    border: 1px solid #ffd5e026 !important;
+    color: #f7d3df !important;
+}
+
+/* ---------- campo de mensagem ---------- */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-form {
+    margin: 0 12px 12px !important;
+    padding: 6px !important;
+    background: #fff8fa !important;
+    border: 1px solid #fff !important;
+    border-radius: 99px !important;
+    box-shadow: 0 12px 28px -10px rgba(0,0,0,0.6) !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-form:focus-within {
+    box-shadow: 0 0 0 3px #ff8fb166 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-form #chat-input {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #3d0b22 !important;
+    -webkit-text-fill-color: #3d0b22 !important;
+    caret-color: #a3154f !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-form #chat-input::placeholder {
+    color: #8a5a6e !important;
+    -webkit-text-fill-color: #8a5a6e !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-form .chat-attach,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-form .chat-emoji-btn {
+    background: #fbe3eb !important;
+    color: #a3154f !important;
+    box-shadow: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-form-locked {
+    color: #6d2745 !important;
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 600px) {
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header {
+    gap: 0.6rem !important;
+    margin: 8px 8px 4px !important;
+    padding: 0.8rem 0.7rem !important;
+    border-radius: 1.9rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-back {
+    width: 2.2rem !important;
+    height: 2.2rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-avatar {
+    width: 4rem !important;
+    height: 4rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-avatar::after {
+    width: 1.55rem !important;
+    height: 1.55rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .presence-dot {
+    width: 0.95rem !important;
+    height: 0.95rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-name-row strong {
+    font-size: 1.2rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub {
+    font-size: 0.7rem !important;
+    padding: 0.2rem 0.55rem 0.2rem 1.6rem !important;
+    background-size: 1.05rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu-btn {
+    width: 2.7rem !important;
+    height: 2.7rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu {
+    top: calc(100% + 1.2rem) !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-thread {
+    padding: 1.1rem 0.9rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-form {
+    margin: 0 8px 8px !important;
+}
+}
+
+/* ---------- celulares estreitos ---------- */
+@media (max-width: 360px) {
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header {
+    gap: 0.4rem !important;
+    padding: 0.65rem 0.5rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-back {
+    width: 1.9rem !important;
+    height: 1.9rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-avatar {
+    width: 3rem !important;
+    height: 3rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-avatar::after {
+    width: 1.3rem !important;
+    height: 1.3rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-menu-btn {
+    width: 2.3rem !important;
+    height: 2.3rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-name-row strong {
+    font-size: 1.05rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub {
+    font-size: 0.66rem !important;
+    padding: 0.18rem 0.4rem 0.18rem 1.3rem !important;
+    background-size: 0.9rem !important;
+    background-position: 3px center !important;
+}
+}
