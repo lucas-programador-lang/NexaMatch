@@ -174,7 +174,7 @@ body .nx-me .nx-tab.active { background: linear-gradient(135deg,#8e2a4c,#4a0b22)
 .nx-me .nx-prox { width: 224px; border: 1.5px solid #e3a3b6; background: #fff; color: #5c0f2a; box-shadow: 0 4px 12px rgba(92,15,42,.1); }
 .nx-prox i { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #fbe0e7; font-style: normal; }
 body .nx-me .nx-salvar { width: 184px; border: 0; background: linear-gradient(135deg,#b8506f,#4a0b22); color: #fff; box-shadow: 0 10px 22px rgba(92,15,42,.38); }
-.nx-salvar svg { fill: #fff; width: 20px; height: 20px; }
+.nx-me .nx-salvar svg { width: 22px; height: 22px; }
 .nx-me:not([data-tab="me-step-1"]) .nx-salvo { display: none; }
 .nx-me:not([data-tab="me-step-1"]) .nx-voltar { display: block; }
 .nx-me[data-tab="me-account"] .nx-rodape { display: none; }
