@@ -2375,6 +2375,10 @@ function updateThread() {
 
     updateChatBanner();
 
+    // minha foto para a bolha "Você" da tela de match (usada pelo messages-a.js)
+    const box = document.getElementById('messages-content');
+    if (box) box.dataset.myPhoto = myProfile.photo || '';
+
     let empty = '';
     if (!currentThread.length) {
         const price = priceFor(profile.id);
