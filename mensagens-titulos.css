@@ -1,0 +1,17 @@
+/* NexaMatch — títulos com traço de pincel, novos matches e acabamento da tela Mensagens */
+#page-mensagens .page-head h1,#page-mensagens .chat-list-title strong,#page-mensagens .nm-titulo{
+ display:inline-block;position:relative;padding-bottom:10px;font-family:'Playfair Display',serif;font-style:italic;font-weight:800;color:#fff!important;text-transform:none;letter-spacing:0}
+#page-mensagens .page-head h1::after,#page-mensagens .chat-list-title strong::after,#page-mensagens .nm-titulo::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;height:9px;transform:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath fill='%23ff5f98' d='M2 9C50 3 130 1 197 3c3 0 3 3 0 3C130 5 60 7 3 11c-3 0-3-2-1-2z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#page-mensagens .chat-list-title strong{font-size:23px!important}
+#page-mensagens .nm-box{flex:none;padding:12px 8px 4px}
+#page-mensagens .nm-titulo{font-size:23px;margin:0}
+#page-mensagens .nm-titulo b{margin-left:8px;padding:2px 9px;border-radius:12px;background:#ffe3ec;color:#8d1242;font:700 12px system-ui,sans-serif;vertical-align:middle}
+#page-mensagens .nm-fila{display:flex;gap:14px;overflow-x:auto;padding:12px 6px 4px}
+#page-mensagens .nm-item{flex:none;width:74px;background:none;border:0;padding:0;color:#ffe3ec;font:13px system-ui,sans-serif;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-mensagens .nm-item img{display:block;width:64px;height:64px;margin:4px auto 10px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 3px #ff5f98,0 0 0 5px #ffc58a}
+#page-mensagens .wallet-bar{border:2px solid #fff!important;border-radius:42px!important;box-shadow:0 8px 24px #ff2f7d44!important}
+#page-mensagens .chat-item{border:2px solid #fff!important;border-radius:42px!important;box-shadow:0 6px 14px #0005!important}
+#page-mensagens .chat-item.has-unread{box-shadow:0 0 0 3px #ff6a9e66,0 8px 20px #ff2f7d55!important}
+#page-mensagens .chat-item .chat-avatar img{border:2px solid #fff;box-shadow:0 0 0 2px #ff6a9e}
