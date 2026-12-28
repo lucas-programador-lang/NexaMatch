@@ -3681,7 +3681,37 @@ async function handlePhotoUpload(event) {
 
     draftPhoto = url;
     renderMyAvatar();
-    showToast('Foto pronta. Clique em Salvar perfil.');
+    showNewPhotoDialog(url);
+}
+
+// Janela de confirmação da foto nova: nada é publicado sem salvar o perfil
+function showNewPhotoDialog(url) {
+    document.querySelector('.nx-foto-dialog')?.remove();
+    const dialog = document.createElement('dialog');
+    dialog.className = 'nx-foto-dialog';
+    dialog.setAttribute('aria-labelledby', 'nx-foto-titulo');
+    dialog.innerHTML = `
+        <div class="nx-foto-faixa"></div>
+        <div class="nx-foto-quadro">
+            <img src="${escapeHtml(url)}" alt="Sua nova foto">
+            <span aria-hidden="true">${meIcon('camera')}</span>
+        </div>
+        <div class="nx-foto-corpo">
+            <h2 id="nx-foto-titulo">Sua nova foto</h2>
+            <p>Os outros só vão vê-la<br>depois que você salvar.</p>
+            <button type="button" class="nx-foto-salvar">Salvar perfil</button>
+            <button type="button" class="nx-foto-depois">Agora não</button>
+        </div>`;
+    dialog.querySelector('.nx-foto-salvar').onclick = () => {
+        dialog.close();
+        saveProfileForm();
+    };
+    dialog.querySelector('.nx-foto-depois').onclick = () => dialog.close();
+    dialog.addEventListener('close', () => dialog.remove());
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    dialog.tabIndex = -1;
+    dialog.focus(); // sem contorno de foco num botão ao abrir
 }
 
 // Fotos extras: lado maior até 1080px, com a melhor qualidade que cabe em ~130 mil caracteres cada
