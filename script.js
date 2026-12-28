@@ -736,6 +736,15 @@ function updateTypingBubble() {
     }
 }
 
+// Cabeçalho da conversa: o selo acompanha a última palavra do nome (não quebra sozinho)
+function chatNameHtml(profile) {
+    if (!profile.verified) return profile.name;
+    const words = String(profile.name).trim().split(' ');
+    const last = words.pop();
+    const seal = '<span class="chat-name-seal" role="img" aria-label="Localização confirmada" title="Localização confirmada"></span>';
+    return `${words.join(' ')} <span class="chat-name-end">${last}${seal}</span>`;
+}
+
 const cityLabelHtml = profile => profile.location ? `<b class="cs-city">${placeHtml(profile)}</b>` : '';
 
 // Cabeçalho da conversa: selo Online/Offline, bolinha na foto e "visto por último"
@@ -2309,7 +2318,7 @@ function renderChatWindow() {
             </span>
             <div class="chat-header-info">
                 <div class="chat-name-row">
-                    <strong>${profile.name}</strong>
+                    <strong>${chatNameHtml(profile)}</strong>
                 </div>
                 <div class="chat-status">
                     <em class="cs-state" id="chat-presence" hidden></em>

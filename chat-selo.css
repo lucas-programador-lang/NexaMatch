@@ -1,0 +1,27 @@
+/* NexaMatch — chat-selo.css: selo ao lado do nome e novos ícones do cabeçalho da conversa.
+   Vem depois do chat-rose.css. */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-2%20-2%2028%2028%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2213.5%22%20fill%3D%22%23e83e82%22%20opacity%3D%22.25%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2211.3%22%20fill%3D%22%23d6336c%22%20stroke%3D%22%23ff9cc0%22%20stroke-width%3D%221.2%22/%3E%3Cg%20transform%3D%22translate%283.6%203.6%29%20scale%28.7%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.062%2012.348a1%201%200%200%201%200-.696%2010.75%2010.75%200%200%201%2019.876%200%201%201%200%200%201%200%20.696%2010.75%2010.75%200%200%201-19.876%200%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-size: 1.35rem !important;
+    background-position: 3px center !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-2%20-2%2028%2028%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2213.5%22%20fill%3D%22%23e83e82%22%20opacity%3D%22.25%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2211.3%22%20fill%3D%22%23d6336c%22%20stroke%3D%22%23ff9cc0%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M12%2019.2s-5.4-4.7-5.4-8.9a5.4%205.4%200%200%201%2010.8%200c0%204.2-5.4%208.9-5.4%208.9Z%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210.3%22%20r%3D%222.2%22%20fill%3D%22%23b81f5c%22/%3E%3C/svg%3E") !important;
+    background-size: 1.35rem !important;
+    background-position: 3px center !important;
+}
+/* o selo saiu da pílula da cidade e foi para o nome */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .loc-verified { display: none !important; }
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-name-row .chat-name-end {
+    display: inline !important; white-space: nowrap;
+    font: inherit !important; color: inherit !important; -webkit-text-fill-color: inherit !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-name-row .chat-name-seal {
+    display: inline-block !important;
+    width: 1.45rem;
+    height: 1.45rem;
+    margin-left: 0.3rem;
+    vertical-align: -0.22rem;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-2%20-2%2028%2028%22%3E%3Cpath%20fill%3D%22%23d6336c%22%20stroke%3D%22%23ff9cc0%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%20d%3D%22M3.85%208.62a4%204%200%200%201%204.78-4.77%204%204%200%200%201%206.74%200%204%204%200%200%201%204.78%204.78%204%204%200%200%201%200%206.74%204%204%200%200%201-4.77%204.78%204%204%200%200%201-6.75%200%204%204%200%200%201-4.78-4.77%204%204%200%200%201%200-6.76Z%22/%3E%3Cpath%20d%3D%22m8.3%2012.2%202.5%202.5%204.9-5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 0 5px rgba(232,62,130,0.65));
+}
