@@ -1,0 +1,25 @@
+/* Janela "Desfazer match" */
+html body .modal-overlay .modal.unmatch {
+    position: relative; overflow: visible; box-sizing: border-box;
+    width: min(390px, calc(100% - 20px)); max-width: 390px;
+    margin: 0 auto calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 64px 20px 20px; text-align: center;
+    background: #fff8f9; color: #5a0f2c;
+    border: 2px solid #ffb3c7; border-radius: 40px;
+    outline: 1px solid #ff8fb1; outline-offset: 4px;
+}
+html body .modal.unmatch::before, html body .modal.unmatch::after { display: none; }
+html body .modal.unmatch .modal-icon {
+    position: absolute; left: 50%; top: -50px; margin: 0; transform: translateX(-50%);
+    width: 96px; height: 96px; box-sizing: border-box; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #c21f5b; border: 7px solid #fff0f3; color: #fff; box-shadow: none;
+}
+html body .modal.unmatch .modal-icon svg { width: 52px; height: 52px; }
+html body .modal.unmatch h3 { margin: 0; color: #5a0f2c; font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15; overflow-wrap: anywhere; }
+html body .modal.unmatch p { margin: 12px 0 14px; color: #7d3f55; font-size: 15px; line-height: 1.5; }
+html body .modal.unmatch .modal-warning { margin: 0 0 16px; padding: 12px; background: #fff0f3; border: 1px dashed #d9577f; border-radius: 999px; color: #8a1238; font-size: 14px; font-weight: 700; }
+html body .modal.unmatch .modal-actions { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+html body .modal.unmatch .modal-actions button { width: 100%; flex: none; margin: 0; border-radius: 999px; font-family: inherit; font-weight: 700; }
+html body .modal.unmatch .modal-cancel { min-height: 58px; font-size: 17px; background: #b01850; border: 2px solid #ffb3c7; color: #fff; box-shadow: 0 8px 20px rgba(194, 31, 91, .4); }
+html body .modal.unmatch .modal-ok { min-height: 52px; font-size: 15px; background: transparent; border: 2px solid #e8a0b6; color: #a3123f; box-shadow: none; }

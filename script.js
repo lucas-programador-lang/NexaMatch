@@ -1515,11 +1515,13 @@ async function removeLike(id) {
     if (matchByUser.has(id)) {
         const name = profile ? decodeHtml(profile.name) : 'essa pessoa';
         const ok = await askConfirm({
-            title: `Desfazer match com ${name}?`,
-            message: `Todas as mensagens e fotos dessa conversa serão apagadas para você e para ${name}. Não dá para desfazer.`,
+            title: `Quer mesmo se despedir de ${name}?`,
+            message: 'Se você desfizer o match, as mensagens e fotos da conversa somem para vocês dois.',
+            warning: 'Essa ação não pode ser desfeita',
             confirmText: 'Desfazer match',
-            cancelText: 'Manter match',
-            danger: true
+            cancelText: 'Continuar com o match',
+            danger: true,
+            variant: 'unmatch'
         });
         if (!ok) return;
     }
@@ -4394,20 +4396,23 @@ function renderBlockedList() {
         }).join('');
 }
 
-function askConfirm({ title, message, items = [], image = '', confirmText = 'Confirmar', cancelText = 'Cancelar', danger = false }) {
+const BROKEN_HEART_ICON = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 40C12 33.5 6 27 6 18.5 6 13 10 9 15.5 9c3.8 0 6.8 2 8.5 5l-4 8 6 5-5 13Z"/><path d="M28 40c9-6.5 14-13 14-21.5C42 13 38 9 32.5 9c-2 0-3.8.6-5.3 1.7L25 16l6 8-5 5.5Z"/></svg>';
+
+function askConfirm({ title, message, items = [], image = '', confirmText = 'Confirmar', cancelText = 'Cancelar', danger = false, warning = '', variant = '' }) {
     return new Promise(resolve => {
         const previousFocus = document.activeElement;
 
         const overlay = document.createElement('div');
         overlay.className = 'modal-overlay';
         overlay.innerHTML = `
-            <div class="modal ${danger ? 'danger' : ''}" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+            <div class="modal ${danger ? 'danger' : ''} ${variant}" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
                 ${image && safeChatImage(image)
                     ? `<img class="modal-photo" src="${image}" alt="Prévia da foto">`
-                    : `<div class="modal-icon">${meIcon(danger ? 'trash' : 'check')}</div>`}
+                    : `<div class="modal-icon">${variant === 'unmatch' ? BROKEN_HEART_ICON : meIcon(danger ? 'trash' : 'check')}</div>`}
                 <h3 id="modal-title">${escapeHtml(title)}</h3>
                 <p id="modal-text">${escapeHtml(message)}</p>
                 ${items.length ? `<ul class="modal-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : ''}
+                ${warning ? `<p class="modal-warning">${escapeHtml(warning)}</p>` : ''}
                 <div class="modal-actions">
                     <button type="button" class="modal-cancel">${escapeHtml(cancelText)}</button>
                     <button type="button" class="modal-ok">${escapeHtml(confirmText)}</button>
