@@ -23,24 +23,46 @@
             '<path fill="url(#' + id + ')" d="M12 21C7 17.500 2.500 13.800 2.500 9.200 2.500 6.200 4.800 4 7.600 4c1.900 0 3.500 1 4.400 2.600C12.900 5 14.500 4 16.400 4c2.800 0 5.100 2.200 5.100 5.200 0 4.600-4.500 8.300-9.500 11.800z"/><ellipse cx="7.200" cy="7.600" rx="2.300" ry="1.400" transform="rotate(-35 7.200 7.600)" fill="#fff" opacity=".8"/></svg></span>';
     }
 
+    // Coração lapidado (o mesmo do aviso de match)
+    function gem() {
+        var H = 'M50 88C38 82 7 60 7 33C7 18 17 9 30 9C39 9 46 14 50 22C54 14 61 9 70 9C83 9 93 18 93 33C93 60 62 82 50 88Z';
+        var f = [['#d3155c','0,0 100,0 100,100 0,100'],['#ffd3e0','0,0 30,0 30,26 0,40'],['#ff8fb1','30,0 50,22 30,26'],['#ff9dbb','30,26 50,22 70,26 74,47 50,54 26,47'],
+            ['#ffb6cc','30,26 50,22 50,54 26,47'],['#ffc4d6','50,22 70,0 70,26'],['#f2477f','70,0 100,0 100,40 70,26'],['#ef3a77','0,40 30,26 26,47'],
+            ['#c70f52','100,40 70,26 74,47'],['#f4447f','26,47 50,54 50,95'],['#c30d50','50,54 74,47 50,95'],['#9d0640','74,47 100,40 100,100 50,95']];
+        return '<span class="ma-gem"><svg viewBox="-6 -8 112 108" aria-hidden="true"><defs><clipPath id="ma-gem-clip"><path d="' + H + '"/></clipPath></defs><g clip-path="url(#ma-gem-clip)">' +
+            f.map(function (p) { return '<polygon fill="' + p[0] + '" points="' + p[1] + '"/>'; }).join('') +
+            '</g><path d="' + H + '" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M86 -6Q88 8 101 10Q88 12 86 26Q84 12 71 10Q84 8 86 -6Z" fill="#fff"/></svg></span>';
+    }
+
+    // Bolha com anel de cristal; sem foto, mostra o texto
+    function bubble(src, fallback) {
+        var av = document.createElement('span');
+        av.className = 'ma-av';
+        var inner = document.createElement('span');
+        inner.textContent = fallback;
+        if (src) {
+            var img = document.createElement('img');
+            img.alt = '';
+            img.onerror = function () { inner.textContent = fallback; };
+            img.src = src;
+            inner.textContent = '';
+            inner.appendChild(img);
+        }
+        av.appendChild(inner);
+        return av;
+    }
+
     // Conversa nova com match: "Você ♥ foto" e o título "É um match!"
     function decorateMatch() {
         var p = target.querySelector('.thread-empty:not(.ma-done)');
         if (!p || p.textContent.indexOf('deram match') < 0) return;
         p.classList.add('ma-done', 'ma-match');
         var photo = target.querySelector('.chat-header .chat-avatar img');
-        var other = document.createElement('span');
-        other.className = 'ma-av';
-        if (photo) {
-            var img = document.createElement('img');
-            img.src = photo.src;
-            img.alt = '';
-            other.appendChild(img);
-        }
         var pair = document.createElement('span');
         pair.className = 'ma-pair';
-        pair.innerHTML = '<span class="ma-av">Você</span>' + heart3d();
-        pair.appendChild(other);
+        pair.innerHTML = gem();
+        pair.insertBefore(bubble(target.dataset.myPhoto, 'Você'), pair.firstChild);
+        pair.appendChild(bubble(photo && photo.src, '♥'));
         var title = document.createElement('strong');
         title.innerHTML = 'É um <em>match!</em>';
         p.insertBefore(title, p.firstChild);
