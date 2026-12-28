@@ -1,16 +1,11 @@
 /* Meu Perfil — rosé e vinho. No computador (900px+) as posições são as do desenho 1420 x 760
    (menos os 64px do topo). No celular as partes ficam empilhadas. */
 
-/* ----- página e topo ----- */
+/* ----- página (o topo e o menu ficam no menu-vidro.css) ----- */
 body.nx-perfil { background: linear-gradient(160deg,#f7e1e2,#e9bcc4) fixed !important; }
 body.nx-perfil::before, body.nx-perfil::after { display: none !important; }
 body.nx-perfil main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
 body.nx-perfil #page-perfil > h1 { display: none; }
-body.nx-perfil header { background: linear-gradient(90deg,#35071a,#6b1232) !important; border: 0 !important; border-bottom: 2px solid #d99a8f !important; }
-body.nx-perfil .logo-word { filter: brightness(0) invert(1); }
-body.nx-perfil nav a.active { background: #f4b6b0 !important; color: #3b0d20 !important; }
-body.nx-perfil nav a.active * , body.nx-perfil nav a.active::before { color: #3b0d20 !important; }
-body.nx-perfil nav .nx-ind, body.nx-perfil nav .nx-spot { display: none !important; }
 
 /* ----- base ----- */
 .nx-me { font: 400 14px/1.35 Figtree, sans-serif; color: #3b0d20; text-align: left; }
