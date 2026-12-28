@@ -1,5 +1,5 @@
 // Descobrir: um card por vez.
-// Arrastar para a DIREITA = curtir · para a ESQUERDA = não curtir (passa para a próxima pessoa).
+// Arrastar para a ESQUERDA = curtir · para a DIREITA = não curtir (passa para a próxima pessoa).
 (function () {
     const grid = document.getElementById('profiles-grid');
     if (!grid || grid.parentNode.classList.contains('swipe-wrap')) return;
@@ -12,14 +12,14 @@
     const bar = document.createElement('div');
     bar.className = 'swipe-bar';
     bar.innerHTML =
-        '<button type="button" class="swipe-act pass" aria-label="Não curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-x" d="M14 14l20 20M34 14L14 34"/></svg></button>' +
+        '<button type="button" class="swipe-act pass" aria-label="Não curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-xf" fill="#a8143f" d="M10.5 16.500a4.200 4.200 0 0 1 6-6L24 18l7.500-7.500a4.200 4.200 0 0 1 6 6L30 24l7.500 7.500a4.200 4.200 0 0 1-6 6L24 30l-7.500 7.500a4.200 4.200 0 0 1-6-6L18 24z"/></svg></button>' +
         '<button type="button" class="swipe-act chat" aria-label="Enviar mensagem"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-bubble" d="M24 6C12.5 6 4 13.5 4 23c0 4.5 2 8.5 5.3 11.5L7 43l10-4.2c2.2.8 4.5 1.2 7 1.2 11.5 0 20-7.5 20-17S35.5 6 24 6z"/><path class="i-in" d="M24 32c-6-4-9-7.2-9-11 0-2.8 2.1-5 4.7-5 1.8 0 3.3 1 4.3 2.6 1-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.2 4.7 5 0 3.8-3 7-9 11z"/></svg></button>' +
-        '<button type="button" class="swipe-act like" aria-label="Curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-heart" d="M24 41C12 33 6 26 6 18c0-6 4.5-10 10-10 3.5 0 6.5 2 8 5 1.5-3 4.5-5 8-5 5.500 0 10 4 10 10 0 8-6 15-18 23z"/><path class="i-spark" d="M40 3l1.5 4.5L46 9l-4.500 1.5L40 15l-1.500-4.500L34 9l4.500-1.5z"/></svg></button>';
+        '<button type="button" class="swipe-act like" aria-label="Curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-heart" d="M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z"/><path fill="none" stroke="#ff9fb4" style="stroke:#ff9fb4!important" stroke-width="3" stroke-linecap="round" d="M9.500 17c.3-3.500 2.700-6 6-6.300"/><path class="i-spark" d="M40 3l1.5 4.5L46 9l-4.500 1.5L40 15l-1.500-4.500L34 9l4.500-1.5z"/></svg></button>';
     const count = document.createElement('div');
     count.className = 'swipe-count';
     const hint = document.createElement('div');
     hint.className = 'swipe-hint';
-    hint.innerHTML = '<span class="h-pass"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Passar</span><i></i><span class="h-like">Curtir<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+    hint.innerHTML = '<span class="h-like"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Curtir</span><i></i><span class="h-pass">Passar<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
     const end = document.createElement('div');
     end.className = 'swipe-end';
     end.hidden = true;
@@ -65,6 +65,19 @@
     show(false);
     end.querySelector('button').onclick = () => { skipped.clear(); index = 0; passed = 0; show(true); };
 
+    // Faixa que atravessa o cartão: "Curtido" (arrasto para a esquerda) ou "Passou" (para a direita)
+    function faixa(card, isLike) {
+        let f = card.querySelector('.swipe-stamp.' + (isLike ? 'like' : 'nope'));
+        if (!f) {
+            f = document.createElement('div');
+            f.className = 'swipe-stamp ' + (isLike ? 'like' : 'nope');
+            f.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="' +
+                (isLike ? 'M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z' : 'M10.5 16.500a4.200 4.200 0 0 1 6-6L24 18l7.500-7.500a4.200 4.200 0 0 1 6 6L30 24l7.500 7.500a4.200 4.200 0 0 1-6 6L24 30l-7.500 7.500a4.200 4.200 0 0 1-6-6L18 24z') + '"/></svg><span>' + (isLike ? 'Curtido' : 'Passou') + '</span>';
+            card.appendChild(f);
+        }
+        return f;
+    }
+
     function fly(card, dir, after) {
         busy = true;
         card.style.transition = 'transform .3s ease-in, opacity .3s';
@@ -77,13 +90,15 @@
         const id = idOf(c);
         if (id && !c.querySelector('.btn-like.liked') && typeof window.handleLike === 'function') window.handleLike(id);
         liked++;
-        fly(c, 1, () => { if (id) skipped.add(id); });   // curtida sai do baralho; a próxima assume o lugar
+        faixa(c, true).style.opacity = 1;
+        fly(c, -1, () => { if (id) skipped.add(id); });   // curtida sai do baralho; a próxima assume o lugar
     }
     function pass() {
         const c = cur(); if (!c || busy) return;
         const id = idOf(c);
         passed++;
-        fly(c, -1, () => { if (id) skipped.add(id); });   // a próxima pessoa assume o mesmo lugar
+        faixa(c, false).style.opacity = 1;
+        fly(c, 1, () => { if (id) skipped.add(id); });   // a próxima pessoa assume o mesmo lugar
     }
     likeBtn.onclick = like;
     passBtn.onclick = pass;
@@ -93,8 +108,8 @@
     };
     document.addEventListener('keydown', e => {
         if (!grid.offsetParent || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
-        if (e.key === 'ArrowRight') like();
-        if (e.key === 'ArrowLeft') pass();
+        if (e.key === 'ArrowLeft') like();
+        if (e.key === 'ArrowRight') pass();
     });
 
     // arrastar (mouse e dedo)
@@ -113,15 +128,13 @@
             if (Math.abs(x) < 6) return;
             moved = true; grid.classList.add('is-dragging');
             card.classList.remove('is-enter'); card.style.transition = 'none';
-            sL = document.createElement('div'); sL.className = 'swipe-stamp like'; sL.textContent = 'CURTI';
-            sN = document.createElement('div'); sN.className = 'swipe-stamp nope'; sN.textContent = 'PASSO';
-            card.append(sL, sN);
+            sL = faixa(card, true); sN = faixa(card, false);
         }
         dx = x;
         card.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 22) + 'deg)';
         const k = Math.min(1, Math.abs(dx) / 100);
-        sL.style.opacity = dx > 0 ? k : 0;
-        sN.style.opacity = dx < 0 ? k : 0;
+        sL.style.opacity = dx < 0 ? k : 0;
+        sN.style.opacity = dx > 0 ? k : 0;
     });
     function stop() {
         if (!down) return;
@@ -129,7 +142,7 @@
         if (!moved) return;
         grid.classList.remove('is-dragging');
         const limit = Math.min(110, grid.clientWidth * 0.25);
-        if (Math.abs(dx) > limit) { dx > 0 ? like() : pass(); }
+        if (Math.abs(dx) > limit) { dx < 0 ? like() : pass(); }
         else {
             card.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)'; card.style.transform = '';
             sL && sL.remove(); sN && sN.remove();
