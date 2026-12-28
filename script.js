@@ -1324,15 +1324,15 @@ function renderMatches() {
         return;
     }
 
-    const svg = (d, fill = 'none') => `<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const svg = (d, fill = 'none') => `<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
     const HEART = 'M12 21C5 16 2 13 2 8.8A5.2 5.2 0 0 1 12 7a5.2 5.2 0 0 1 10 1.8C22 13 19 16 12 21Z';
     const heart = svg(`<path d="${HEART}"/>`, 'currentColor');
-    const chat = svg('<path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5ZM8 11.5h.01M12.5 11.5h.01M17 11.5h.01"/>');
-    const user = svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>');
+    const chat = svg('<path d="M20.5 3.5 3.2 10c-.8.3-.8 1.4 0 1.7L10 14l2.3 6.8c.3.8 1.4.8 1.7 0ZM10 14 20.5 3.5"/>');
+    const user = svg('<circle cx="10" cy="8" r="4.2"/><path d="M2.5 20.5c.6-4.2 3.6-6.3 7.5-6.3s6.9 2.1 7.5 6.3"/><path fill="currentColor" d="M18.5 11.2c-2.1-1.4-3.2-2.6-3.2-4a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 1.4-1.1 2.6-3.2 4Z"/>');
     const go = svg('<path d="m9 5 7 7-7 7"/>');
-    const pin = svg('<path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0ZM12 10h.01"/>');
-    const clock = svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
-    const broken = svg('<path d="M10.5 20.5C5 16.5 2 13 2 9a5.2 5.2 0 0 1 9.3-3.2L9 10.5l3.5 3Z"/><path d="M13.6 20.4l1.4-7.6-3.3-2.9 1.8-4.4A5.2 5.2 0 0 1 22 9c0 4-3 7.5-8.4 11.4Z"/>', 'currentColor');
+    const pin = svg('<path d="M12 18C8 14.4 6 11.5 6 8.8a6 6 0 0 1 12 0c0 2.7-2 5.6-6 9.2Z"/><circle cx="12" cy="8.8" r="2.2"/><path d="M7.5 18.6C5.9 19 5 19.6 5 20.3c0 1 3.1 1.8 7 1.8s7-.8 7-1.8c0-.7-.9-1.3-2.5-1.7"/>');
+    const clock = svg('<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4M3.5 3.8v4.6h4.6M12 7.5V12l3.2 2"/>');
+    const broken = svg('<path d="M10.5 19.8C5.5 16.5 2.5 13 2.5 9.2A4.7 4.7 0 0 1 11 6.8L8.8 11.2l3.7 3Z"/><path d="M13.8 19.8c4.8-3.3 7.7-6.8 7.7-10.6a4.7 4.7 0 0 0-7.8-3.5L11.6 10.6l3.8 3.2Z"/>');
     const icons = {
         match: svg('<path fill="currentColor" fill-opacity=".25" d="M9.5 19C4 15.5 2 12.5 2 9a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 17 9c0 3.5-2 6.5-7.5 10Z"/><path fill="currentColor" d="M16 21c-4-2.6-5.5-4.8-5.5-7.3a3 3 0 0 1 5.5-1.7 3 3 0 0 1 5.5 1.7c0 2.5-1.5 4.7-5.5 7.3Z"/>'),
         wait: svg('<circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity=".2"/><path d="M12 6.5V12l3.5 2.5"/>'),
