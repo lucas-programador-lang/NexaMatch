@@ -1,0 +1,17 @@
+/* Descobrir: faixas, botões e rótulos. Carregar DEPOIS do discover-h.css. */
+html:root body #page-descobrir#page-descobrir #profiles-grid > .card.dc > .swipe-stamp {
+  left:12px; right:12px; top:14px; height:auto; min-height:80px; padding:10px 14px; gap:12px; justify-content:flex-start;
+  transform:none; border:1px solid #ffffff80; border-radius:999px; box-shadow:inset 0 2px 0 #ffffff55,0 10px 20px #0006;
+  & i { flex:none; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:linear-gradient(#fff,#f8dbe4); box-shadow:0 0 0 5px #ffffff33; }
+  & i svg { width:34px; height:34px; }
+  & span { display:flex; flex-direction:column; line-height:1.2; text-align:left; }
+  & b { font:400 24px 'DM Serif Display',Georgia,serif; }
+  & small { font:700 13px Figtree,sans-serif; }
+  &.like { padding-left:14px; color:#fff; background:linear-gradient(100deg,#d9246a,#a80f47); }
+  &.nope { padding-right:14px; color:#5c0c2b; background:#fde4ea; }
+}
+html:root body #page-descobrir#page-descobrir .swipe-wrap .swipe-bar .swipe-act::after {
+  min-width:66px; padding:5px 12px; border-radius:999px; background:#3d1422; box-shadow:inset 0 1px 0 #ffffff33,0 4px 10px #0005; font-size:14px; text-align:center;
+}
+html:root body #page-descobrir#page-descobrir .swipe-wrap .swipe-bar .swipe-act.like::after { background:#c81e57; }
+html:root body #page-descobrir#page-descobrir .swipe-wrap .swipe-count { margin-top:46px !important; }

@@ -12,9 +12,9 @@
     const bar = document.createElement('div');
     bar.className = 'swipe-bar';
     bar.innerHTML =
-        '<button type="button" class="swipe-act pass" aria-label="Não curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-xf" fill="#a8143f" d="M10.5 16.500a4.200 4.200 0 0 1 6-6L24 18l7.500-7.500a4.200 4.200 0 0 1 6 6L30 24l7.500 7.500a4.200 4.200 0 0 1-6 6L24 30l-7.500 7.500a4.200 4.200 0 0 1-6-6L18 24z"/></svg></button>' +
-        '<button type="button" class="swipe-act chat" aria-label="Enviar mensagem"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-bubble" d="M24 6C12.5 6 4 13.5 4 23c0 4.5 2 8.5 5.3 11.5L7 43l10-4.2c2.2.8 4.5 1.2 7 1.2 11.5 0 20-7.5 20-17S35.5 6 24 6z"/><path class="i-in" d="M24 32c-6-4-9-7.2-9-11 0-2.8 2.1-5 4.7-5 1.8 0 3.3 1 4.3 2.6 1-1.6 2.5-2.6 4.3-2.6 2.6 0 4.7 2.2 4.7 5 0 3.8-3 7-9 11z"/></svg></button>' +
-        '<button type="button" class="swipe-act like" aria-label="Curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-heart" d="M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z"/><path fill="none" stroke="#ff9fb4" style="stroke:#ff9fb4!important" stroke-width="3" stroke-linecap="round" d="M9.500 17c.3-3.500 2.700-6 6-6.300"/><path class="i-spark" d="M40 3l1.5 4.5L46 9l-4.500 1.5L40 15l-1.500-4.500L34 9l4.500-1.5z"/></svg></button>';
+        '<button type="button" class="swipe-act pass" aria-label="Não curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12l12 12-12 12M26 12l12 12-12 12" stroke="#8f0c3c" stroke-width="9"/><path d="M11 12l12 12-12 12M26 12l12 12-12 12" stroke="#e62e6b" stroke-width="6"/></g></svg></button>' +
+        '<button type="button" class="swipe-act chat" aria-label="Enviar mensagem"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ff8fb1" d="M22 3h18a7 7 0 0 1 7 7v10a7 7 0 0 1-3 6l1 8-8-6H22a7 7 0 0 1-7-7v-11a7 7 0 0 1 7-7z"/><path fill="#fff" stroke="#8f0c3c" stroke-width="2" d="M8 15h20a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H18L6 47l2-10a7 7 0 0 1-7-7v-8a7 7 0 0 1 7-7z"/><path fill="#e62e6b" d="M18 34l-7-7a4.5 4.5 0 0 1 7-5.500 4.5 4.5 0 0 1 7 5.500z"/></svg></button>' +
+        '<button type="button" class="swipe-act like" aria-label="Curtir"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z"/><path fill="#e62e6b" transform="translate(10 11) scale(.58)" d="M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z"/><path fill="#ffd978" d="M41 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></button>';
     const count = document.createElement('div');
     count.className = 'swipe-count';
     const hint = document.createElement('div');
@@ -71,8 +71,11 @@
         if (!f) {
             f = document.createElement('div');
             f.className = 'swipe-stamp ' + (isLike ? 'like' : 'nope');
-            f.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="' +
-                (isLike ? 'M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z' : 'M10.5 16.500a4.200 4.200 0 0 1 6-6L24 18l7.500-7.500a4.200 4.200 0 0 1 6 6L30 24l7.500 7.500a4.200 4.200 0 0 1-6 6L24 30l-7.500 7.500a4.200 4.200 0 0 1-6-6L18 24z') + '"/></svg><span>' + (isLike ? 'Curtido' : 'Passou') + '</span>';
+            const icone = isLike
+                ? '<path fill="#e62e6b" d="M24 42C11 34 4 26.5 4 17.5C4 11 9 6 15 6c4 0 7 2 9 5.5C26 8 29 6 33 6c6 0 11 5 11 11.5C44 26.5 37 34 24 42z"/>'
+                : '<path fill="none" stroke="#c81e57" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M11 12l12 12-12 12M26 12l12 12-12 12"/>';
+            f.innerHTML = '<i><svg viewBox="0 0 48 48" aria-hidden="true">' + icone + '</svg></i><span>' +
+                (isLike ? '<b>Você curtiu!</b><small>Agora é torcer pelo match</small>' : '<b>Você passou</b><small>Tem mais gente esperando você</small>') + '</span>';
             card.appendChild(f);
         }
         return f;
