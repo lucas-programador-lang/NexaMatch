@@ -4195,20 +4195,31 @@ window.addEventListener('pagehide', writeDraftNow);
 
 // ----- Janela "alterações não salvas" (visual do app, com 3 opções) -----
 // Devolve 'save', 'discard' ou 'stay'
-function askUnsaved({ title, message, saveText = 'Salvar e continuar', discardText = 'Descartar alterações', stayText = 'Continuar editando' }) {
+const LOGOUT_ICONS = {
+    door: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+    save: 'M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2ZM17 21v-8H7v8M7 3v5h8',
+    pencil: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z',
+    alert: 'M12 8v5M12 17h.01M10.3 4 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0Z'
+};
+const lineIcon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+function askUnsaved({ title, message, saveText = 'Salvar e continuar', discardText = 'Descartar alterações', stayText = 'Continuar editando', variant = '' }) {
+    const logout = variant === 'logout';
+    const icon = name => logout ? lineIcon(LOGOUT_ICONS[name]) : '';
     return new Promise(resolve => {
         const previousFocus = document.activeElement;
         const overlay = document.createElement('div');
         overlay.className = 'modal-overlay';
         overlay.innerHTML = `
-            <div class="modal unsaved" role="alertdialog" aria-modal="true" aria-labelledby="unsaved-title" aria-describedby="unsaved-text">
-                <div class="modal-icon">${meIcon('alert')}</div>
+            <div class="modal unsaved ${variant}" role="alertdialog" aria-modal="true" aria-labelledby="unsaved-title" aria-describedby="unsaved-text">
+                <div class="modal-icon">${logout ? lineIcon(LOGOUT_ICONS.door) : meIcon('alert')}</div>
                 <h3 id="unsaved-title">${escapeHtml(title)}</h3>
                 <p id="unsaved-text">${escapeHtml(message)}</p>
+                ${logout ? `<div class="modal-pending"><span>${lineIcon(LOGOUT_ICONS.alert)}</span><div><b>Ainda não salvo</b><small>Se sair agora, elas não entram no perfil.</small></div></div>` : ''}
                 <div class="modal-actions">
-                    <button type="button" class="modal-ok" data-choice="save">${escapeHtml(saveText)}</button>
-                    <button type="button" class="modal-cancel" data-choice="stay">${escapeHtml(stayText)}</button>
-                    <button type="button" class="modal-discard" data-choice="discard">${escapeHtml(discardText)}</button>
+                    <button type="button" class="modal-ok" data-choice="save">${icon('save')}${escapeHtml(saveText)}</button>
+                    <button type="button" class="modal-cancel" data-choice="stay">${icon('pencil')}${escapeHtml(stayText)}</button>
+                    <button type="button" class="modal-discard" data-choice="discard">${icon('door')}${escapeHtml(discardText)}</button>
                 </div>
             </div>`;
 
@@ -4302,10 +4313,11 @@ window.addEventListener('popstate', () => {
 // ----- Sair da conta -----
 function logoutUser() {
     runWithUnsavedGuard({
-        title: 'Sair da conta?',
-        message: 'Você mudou algo no seu perfil e ainda não salvou.',
+        title: 'Antes de você ir…',
+        message: 'Seu perfil tem mudanças novas. Quer guardar antes de sair da conta?',
         saveText: 'Salvar e sair',
-        discardText: 'Sair sem salvar'
+        discardText: 'Sair sem salvar',
+        variant: 'logout'
     }, () => { skipUnloadWarning = true; doLogout(); });
 }
 
