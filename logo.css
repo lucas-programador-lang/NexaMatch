@@ -146,3 +146,28 @@ header .logo::after {
 /* a faísca agora faz parte do desenho do ícone, então a estrelinha que piscava no canto sai */
 .logo::after,
 header .logo::after { display: none; animation: none; }
+
+/* ----- v6: corações unidos + nome em Playfair Display Itálico ----- */
+.logo, header .logo { gap: 0.4em; }
+.logo::before, header .logo::before,
+.logo:hover::before, header .logo:hover::before {
+    width: 1.75em;
+    height: 1.6em;
+    border-radius: 0;
+    background: url("logo-icone.svg?v=1") center / contain no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(0 0.1em 0.35em rgba(255, 61, 120, 0.55));
+}
+.logo-word, header .logo-word {
+    height: 1.4em;
+    aspect-ratio: 5.255;
+    filter: drop-shadow(0 2px 1px rgba(40, 0, 15, 0.6)) drop-shadow(0 0 9px rgba(255, 120, 165, 0.3));
+}
+.logo-word::after {
+    -webkit-mask-image: url("logo-wordmark.svg?v=30");
+    mask-image: url("logo-wordmark.svg?v=30");
+}
+/* o menu-vidro.css deixava o nome todo branco: aqui as cores voltam */
+html:root body:not(#_):not(#_):not(#_):not(#_) header .logo-word { filter: drop-shadow(0 2px 1px rgba(40, 0, 15, 0.6)) drop-shadow(0 0 9px rgba(255, 120, 165, 0.3)) !important; }
+@media (max-width: 860px) { header .logo-word { height: 1.15em; } }
+@media (min-width: 390px) and (max-width: 860px) { header .logo-word { height: 1.25em; } }
