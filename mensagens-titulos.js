@@ -3,6 +3,10 @@
     'use strict';
     var alvo = document.getElementById('messages-content');
     if (!alvo) return;
+    var h1 = document.querySelector('#page-mensagens .page-head h1');
+    var sub = document.querySelector('#page-mensagens .page-head p');
+    if (h1) h1.innerHTML = 'Men<span>sagens</span>';
+    if (sub) sub.innerHTML = 'Suas conversas, seus <b>matches</b> ♥';
     function decorar() {
         var lista = document.getElementById('chat-list');
         if (!lista) return;
