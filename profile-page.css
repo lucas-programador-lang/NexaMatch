@@ -199,3 +199,49 @@
     #profile-detail .pf-side, #profile-detail .pf-main, #profile-detail .pf-round,
     #profile-detail .pf-thumb, #profile-detail .pf-thumb img, #profile-detail .pf-tool { animation: none !important; transition: none !important; }
 }
+
+/* ==========================================================
+   Visual "Vinho com moldura" (só aparência; apague este bloco para voltar)
+   ========================================================== */
+#profile-detail .pf-photo {
+    background: linear-gradient(165deg, #d46d8a, #7a1f45 55%, #35071c);
+    border: 1px solid rgba(255, 220, 215, 0.25);
+}
+#profile-detail .pf-photo::after { background: linear-gradient(to top, rgba(35, 5, 18, 0.94) 0%, rgba(35, 5, 18, 0.55) 26%, rgba(35, 5, 18, 0) 55%); }
+#profile-detail .pf-name { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; color: #fff5f3; }
+#profile-detail .pf-age { font-weight: 400; color: #f4b6b0; }
+#profile-detail .pf-place { padding: 0.35rem 0.8rem; border-radius: 999px; background: rgba(244, 182, 176, 0.18); color: #fff0f1; font-weight: 600; }
+#profile-detail .pf-tool { color: #fff; background: rgba(35, 8, 18, 0.5); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px); }
+#profile-detail .pf-act small { color: #e3ccd0; font-size: 0.84rem; }
+#profile-detail .pf-round { color: #ff9ab5; background: #2e141d; border: 1px solid #9a6b73; }
+#profile-detail .pf-danger { color: #ff9ab5; background: #2e141d; }
+#profile-detail .pf-locked { color: #f4b6b0; background: #2e141d; border: 1.5px dashed #9a6b73; }
+#profile-detail .pf-like,
+#profile-detail .pf-like:hover,
+#profile-detail .pf-like.liked {
+    color: #fff; border: 0; background: linear-gradient(145deg, #f0528a, #a80f4c);
+    box-shadow: 0 0 0 8px rgba(214, 48, 106, 0.18), 0 14px 30px rgba(214, 48, 106, 0.4);
+}
+#profile-detail .pf-liked-check { color: #8e1442; }
+#profile-detail .pf-box { background: rgba(46, 20, 29, 0.88); border-color: rgba(244, 182, 176, 0.18); }
+#profile-detail .pf-label { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.35rem; font-weight: 400; color: #f4b6b0; letter-spacing: 0; text-transform: none; }
+#profile-detail .pf-label small { color: #fff0f1; background: rgba(214, 48, 106, 0.25); }
+#profile-detail .pf-bio { color: #ead4d7; }
+#profile-detail .pf-chip { color: #fff0f1; background: rgba(244, 182, 176, 0.1); border-color: rgba(244, 182, 176, 0.25); }
+#profile-detail .pf-thumb { background: #2e141d; border-color: rgba(244, 182, 176, 0.22); }
+#profile-detail .pf-more { background: rgba(244, 182, 176, 0.08); border-color: rgba(244, 182, 176, 0.28); }
+
+/* computador: foto à esquerda, botões e informações à direita */
+@media (min-width: 861px) {
+    #profile-detail .pf { max-width: 70rem; }
+    #profile-detail .pf-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; column-gap: 2.5rem; align-items: start; }
+    #profile-detail .pf-side { display: contents; }
+    #profile-detail .pf-photo { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: 4 / 5; max-height: 80vh; width: 100%; }
+    #profile-detail .pf-actions { grid-column: 2; grid-row: 1; margin: 0; padding: 0.8rem 0 0; }
+    #profile-detail .pf-main { grid-column: 2; grid-row: 2; }
+}
+/* fundo vinho só enquanto o perfil está aberto */
+#profile-detail::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle at 82% 8%, rgba(214, 48, 106, 0.28), transparent 45%), #14060c;
+}
