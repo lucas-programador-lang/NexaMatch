@@ -538,7 +538,7 @@ function announceMatchChanges(previous, next) {
         if (!profile) return;
 
         if (!previous.has(otherId)) {
-            showToast(`Deu match com ${profile.name}!`, 'Ver matches', goToMatches);
+            showMatchPopup({ name: profile.name, theirPhoto: profile.photo, myPhoto: myProfile.photo, myName: myProfile.name, onSend: () => goToMessages(otherId) });
             return;
         }
 
@@ -1564,9 +1564,8 @@ async function removeLike(id) {
     if (hadIncomingLike) hideIncomingLike(id);
 
     const who = profile ? profile.name : '';
-    showToast(match
-        ? (who ? `Match com ${who} desfeito.` : 'Match desfeito.')
-        : (who ? `Curtida em ${who} desfeita.` : 'Curtida desfeita.'));
+    if (match) showUnmatchPopup({ name: who, theirPhoto: profile ? profile.photo : '' });
+    else showToast(who ? `Curtida em ${who} desfeita.` : 'Curtida desfeita.');
 }
 
 

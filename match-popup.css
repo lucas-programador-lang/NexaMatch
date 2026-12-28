@@ -1,0 +1,24 @@
+/* Aviso "É um match!" */
+.mp-match { width: min(354px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); box-sizing: border-box; margin: auto; padding: 32px 22px 12px; border-radius: 40px; border: 1px solid #ff9dbb80; color: #fff5f7; text-align: center; overflow-y: auto; font-family: Figtree, sans-serif; background: radial-gradient(circle at 50% 20%, #a52a62, #4e123a 45%, #1e0914 85%); box-shadow: 0 24px 60px #000a, inset 0 1px 0 #fff3; }
+.mp-match::backdrop { background: #0d0409d9; }
+.mp-pair { display: flex; justify-content: center; }
+.mp-ring { width: 136px; max-width: 50%; aspect-ratio: 1; padding: 4px; box-sizing: border-box; border-radius: 50%; background: linear-gradient(145deg, #fff0f4, #ff5c93 55%, #ffd9a8); box-shadow: 0 14px 30px #0009; transform: rotate(-6deg); }
+.mp-ring + .mp-ring { transform: rotate(6deg); }
+.mp-ring img, .mp-ring b { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #6b2b47; font-size: 40px; }
+.mp-match .mp-gem { display: block; width: 62px; height: 62px; margin: -38px auto 0; position: relative; overflow: visible; filter: drop-shadow(0 6px 10px #0009) drop-shadow(0 0 16px #ff5c93); }
+.mp-match h2 { margin: 16px 0 0; font: 400 42px 'DM Serif Display', Georgia, serif; color: #fff5f7; }
+.mp-match p { margin: 6px 0 0; font-size: 16px; color: #ffdbe7; overflow-wrap: anywhere; }
+.mp-match button { display: block; width: 100%; border: 0; border-radius: 999px; font: 700 16px Figtree, sans-serif; cursor: pointer; }
+.mp-match .mp-send { height: 56px; margin-top: 22px; background: #fff0f4; color: #8e1350; box-shadow: 0 10px 30px #ff5c9366; }
+.mp-match .mp-later { height: 48px; background: transparent; color: #ffd0df; font-size: 14px; }
+
+/* Aviso "Match desfeito", acima do menu */
+.mp-unmatch { position: fixed; z-index: 10000; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: min(354px, calc(100vw - 32px)); box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 10px 8px 10px 12px; border-radius: 24px; background: #22101a; border: 1px solid #5a3643; box-shadow: 0 12px 26px #000a; color: #fff5f7; font-family: Figtree, sans-serif; }
+.mp-ex { position: relative; flex: none; width: 52px; height: 52px; }
+.mp-ex > img, .mp-ex > b { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #4a2634; filter: grayscale(1); }
+.mp-ex i { position: absolute; right: -4px; bottom: -4px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #12060c; }
+.mp-ex i svg { width: 18px; height: 18px; }
+.mp-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mp-text strong { font-size: 15px; }
+.mp-text small { font-size: 13px; color: #d9b5c2; overflow-wrap: anywhere; }
+.mp-unmatch button { flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: #d9b5c2; font-size: 22px; cursor: pointer; }
