@@ -2957,6 +2957,16 @@ const ME_ICONS = {
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>'
 };
 
+const nxSvg = d => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const NX_LOCK = nxSvg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>');
+const NX_CAL = nxSvg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>');
+const NX_REFRESH = nxSvg('<path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/>');
+const NX_EXTRA = {
+    coffee: nxSvg('<path d="M4 9h13v5a6 6 0 01-13 0zM17 10h1a3 3 0 010 6h-2M8 3v3M12 3v3"/>'),
+    search: nxSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
+    sun: nxSvg('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>')
+};
+
 function meIcon(name) {
     return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ME_ICONS[name] || ''}</svg>`;
 }
@@ -3123,277 +3133,158 @@ function renderMyProfile() {
     const lockClass = value => value ? ' is-locked' : '';
     const hasLocked = Boolean(myProfile.name || myProfile.age || myProfile.username || myProfile.location);
 
+    const lockMark = value => value ? `<span class="nx-lock" title="Não pode ser alterado">${NX_LOCK}</span>` : '';
+    const campo = (cls, icon, label, body, value) => `
+        <label class="nx-campo ${cls}"><span class="nx-ico">${icon}</span><span class="nx-txt"><small>${label}</small>${body}</span>${lockMark(value)}</label>`;
+    const tab = (n, icon, label, extra = '') => `
+        <button type="button" class="nx-tab me-tab" data-target="${n}" onclick="meJump('${n}')">${meIcon(icon)}<span>${label}</span>${extra}</button>`;
+    const sug = [
+        ['Café e música', 'Seus gostos', 'Curto café, música e uma boa conversa.', 'coffee'],
+        ['O que eu procuro', 'Sua intenção', 'Procuro alguém para rir junto e sair sem pressa.', 'search'],
+        ['Meu fim de semana', 'Sua rotina', 'Meu fim de semana perfeito tem ', 'sun']
+    ];
+
     root.innerHTML = `
-        <div class="me-page">
-            <div class="me-layout">
-
-            <!-- ===== Lateral: resumo do perfil + menu das seções ===== -->
-            <aside class="me-side">
-                <section class="mp-card">
-                    <div class="mp-avatar-wrap">
-                        <div class="mp-avatar" id="me-avatar"></div>
-                        <label class="mp-avatar-edit" title="Trocar foto">
-                            ${meIcon('camera')}
-                            <input type="file" accept="image/*" hidden onchange="handlePhotoUpload(event)">
-                        </label>
+        <div class="nx-me" data-tab="${meTab}">
+        <div class="nx-tela">
+            <aside class="nx-capa">
+                <p class="nx-previa-titulo">Prévia ao vivo</p>
+                <div id="me-preview"></div>
+                <div class="nx-prog">
+                    <div class="nx-anel" id="nx-anel"><b id="nx-pct">0%</b></div>
+                    <div class="nx-info">
+                        <strong id="nx-prog-titulo">Seu perfil está quase lá</strong>
+                        <div class="nx-passos">
+                            <button type="button" id="nx-passo-bio" onclick="meJump('me-step-2')">+ Sobre você</button>
+                            <button type="button" id="nx-passo-int" onclick="meJump('me-step-3')">+ Interesses</button>
+                        </div>
                     </div>
-
-                    <div class="mp-id">
-                        <h2 class="mp-name" id="me-name">Seu nome</h2>
-                        <div class="mp-sub" id="me-sub">Complete seu perfil</div>
-                        <button type="button" class="mp-remove" id="me-remove" onclick="removeMyPhoto()" hidden>${meIcon('trash')}Remover foto</button>
-                    </div>
-
-                    <div class="mp-progress" title="Quanto do seu perfil está preenchido">
-                        <div class="mp-progress-top"><b id="mp-percent-text">0% completo</b></div>
-                        <div class="mp-bar"><i id="mp-bar-fill"></i></div>
-                    </div>
-
-                    <!-- o anel antigo continua aqui (escondido) porque o código ainda atualiza ele -->
-                    <div class="me-ring" aria-hidden="true">
-                        <svg viewBox="0 0 100 100">
-                            <defs>
-                                <linearGradient id="me-ring-grad" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0" stop-color="#ff5fa8"/>
-                                    <stop offset="1" stop-color="#8b5cf6"/>
-                                </linearGradient>
-                            </defs>
-                            <circle class="ring-bg" cx="50" cy="50" r="44"/>
-                            <circle class="ring-fg" id="me-ring-fg" cx="50" cy="50" r="44" transform="rotate(-90 50 50)"/>
-                        </svg>
-                        <b id="me-percent">0%</b>
-                    </div>
-
-                    <div class="mp-stats" id="me-stats"></div>
-                </section>
-
-                <nav class="me-tabs" role="navigation" aria-label="Seções do perfil">
-                    <button type="button" class="me-tab" data-target="me-step-1" onclick="meJump('me-step-1')"><i>${meIcon('user')}</i><span>Básico</span><b class="dot"></b></button>
-                    <button type="button" class="me-tab" data-target="me-step-2" onclick="meJump('me-step-2')"><i>${meIcon('edit')}</i><span>Sobre você</span><b class="dot"></b></button>
-                    <button type="button" class="me-tab" data-target="me-step-3" onclick="meJump('me-step-3')"><i>${meIcon('sparkle')}</i><span>Interesses</span><b class="dot"></b></button>
-                    <button type="button" class="me-tab" data-target="me-step-4" onclick="meJump('me-step-4')"><i>${meIcon('camera')}</i><span>Fotos</span><small class="me-tab-count" id="me-tab-photos-count">${draftPhotos.length}/${MAX_EXTRA_PHOTOS}</small></button>
-                    <button type="button" class="me-tab" data-target="me-account" onclick="meJump('me-account')"><i>${meIcon('mail')}</i><span>Conta</span></button>
-                </nav>
+                </div>
             </aside>
 
-            <!-- ===== Corpo: formulário + prévia ===== -->
-            <div class="me-grid">
-                <div class="me-col">
-                    <form class="me-form" onsubmit="saveProfileForm(event)" oninput="updateMePreview()">
-
-                        <section class="me-step me-step-v2 me-step-basic" id="me-step-1">
-                            <div class="me-step-head">
-                                <i>${meIcon('user')}</i>
-                                <div><h3>Informações básicas</h3><p>Quem você é e de onde fala.</p></div>
-                                <span class="me-step-state" aria-hidden="true">${meIcon('check')}</span>
-                            </div>
-                            ${hasLocked ? '<p class="me-locked-note">Estas informações vieram do seu cadastro e não podem ser alteradas.</p>' : ''}
-
-                            <div class="field-row">
-                                <label class="field">
-                                    <span>Nome</span>
-                                    <div class="input-wrap${lockClass(myProfile.name)}">
-                                        ${meIcon('user')}
-                                        <input id="me-name-input" ${lockOf(myProfile.name)} type="text" maxlength="40" autocomplete="given-name"
-                                               placeholder="Como você quer ser chamado" value="${escapeHtml(myProfile.name)}"
-                                               oninput="renderMyAvatar()">
-                                    </div>
-                                </label>
-                                <label class="field field-small">
-                                    <span>Idade</span>
-                                    <div class="input-wrap no-icon has-suffix${lockClass(myProfile.age)}" id="me-age-wrap">
-                                        <input id="me-age-input" ${lockOf(myProfile.age)} type="number" min="18" max="99" inputmode="numeric"
-                                               placeholder="18+" value="${escapeHtml(myProfile.age)}">
-                                        <em class="input-suffix" aria-hidden="true">anos</em>
-                                    </div>
-                                </label>
-                            </div>
-                            <p class="field-error" id="me-age-error" role="alert" hidden>A idade precisa estar entre 18 e 99 anos.</p>
-
-                            <label class="field">
-                                <span>Username <small>(o seu link no NexaMatch)</small></span>
-                                <div class="input-wrap no-icon me-username-wrap${lockClass(myProfile.username)}">
-                                    <em class="at" aria-hidden="true">@</em>
-                                    <input id="me-username-input" ${lockOf(myProfile.username)} type="text" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false"
-                                           placeholder="seu.username" value="${escapeHtml(myProfile.username || '')}"
-                                           oninput="this.value = this.value.toLowerCase().replace(/[^a-z0-9._@]/g, ''); updateUsernameHint()">
-                                    <button type="button" class="me-copy-link" onclick="copyMyLink()" title="Copiar meu link">${meIcon('link') || 'Copiar'}</button>
-                                </div>
-                                <p class="me-username-hint" id="me-username-hint" aria-live="polite"></p>
-                            </label>
-
-                            <div class="fx-row">
-                                <label class="field">
-                                    <span>País</span>
-                                    <div class="input-wrap country-wrap${lockClass(myProfile.country)}">
-                                        <span class="me-flag" id="me-country-flag">${flagHtml(myCountry() || DEFAULT_COUNTRY)}</span>
-                                        <select id="me-country-input" ${myProfile.country ? 'disabled aria-readonly="true"' : ''} autocomplete="country"
-                                                onchange="updateCountryFlag()">${countryOptionsHtml(myCountry() || DEFAULT_COUNTRY)}</select>
-                                    </div>
-                                </label>
-
-                                <label class="field" id="me-city-text">
-                                    <span>Cidade</span>
-                                    <div class="input-wrap${lockClass(myProfile.location)}">
-                                        ${meIcon('pin')}
-                                        <input id="me-location-input" ${lockOf(myProfile.location)} type="text" maxlength="60" autocomplete="address-level2"
-                                               placeholder="Ex.: Porto Velho, RO" value="${escapeHtml(myProfile.location)}">
-                                    </div>
-                                </label>
-                                ${myProfile.location ? '' : `<div class="field" id="me-city-pick" hidden>
-                                    <span>Cidade</span>
-                                    <div class="me-citypick">
-                                        <select id="me-state-pick" aria-label="Estado"></select>
-                                        <select id="me-city-pickcity" aria-label="Cidade" disabled></select>
-                                    </div>
-                                </div>`}
-                            </div>
-                            <div class="loc-verify" id="me-loc-verify">
-                                <span class="loc-verify-icon" aria-hidden="true">${meIcon('shield')}</span>
-                                <div class="loc-verify-text">
-                                    <b id="me-loc-verify-title"></b>
-                                    <small id="me-loc-verify-sub"></small>
-                                </div>
-                                <button type="button" class="btn-ghost me-geo" id="me-verify-btn" onclick="verifyMyLocation()">${meIcon('pin')}<span id="me-verify-label">Confirmar minha localização</span></button>
-                            </div>
-                            <p class="section-hint" id="me-location-status" aria-live="polite"></p>
-                        </section>
-
-                        <section class="me-step me-step-v2" id="me-step-2">
-                            <div class="me-step-head">
-                                <i>${meIcon('edit')}</i>
-                                <div><h3>Sobre você</h3><p>Uma frase boa vale mais que um texto longo.</p></div>
-                                <span class="me-step-state" aria-hidden="true">${meIcon('check')}</span>
-                            </div>
-
-                            <div class="bio-card">
-                                <label class="bio-label" for="me-bio-input">Sua bio</label>
-                                <textarea id="me-bio-input" rows="4" maxlength="200"
-                                          placeholder="Conte um pouco sobre você"
-                                          oninput="updateBioCount(this)">${escapeHtml(myProfile.bio)}</textarea>
-                                <div class="bio-foot">
-                                    <div class="bio-ideas" role="group" aria-label="Frases para começar">
-                                        ${BIO_IDEAS.slice(0, 3).map((idea, i) => `<button type="button" onclick="useBioIdea(${i})">${escapeHtml(idea.trim().replace(/[:.]$/, ''))}</button>`).join('')}
-                                    </div>
-                                    <div class="bio-counter" id="me-bio-meter" style="--p:${Math.min(100, myProfile.bio.length / 2)}">
-                                        <span class="bio-ring" aria-hidden="true"></span>
-                                        <small id="me-bio-count">${myProfile.bio.length}/200</small>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="bio-tip">${meIcon('sparkle')}<span>Fale do que você curte fazer e do que procura. Duas frases bastam.</span></p>
-                        </section>
-
-                        <section class="me-step me-step-v2" id="me-step-3">
-                            <div class="me-step-head">
-                                <i>${meIcon('sparkle')}</i>
-                                <div><h3>Interesses</h3><p>Escolha até 8 para combinar com quem pensa parecido.</p></div>
-                                <small class="me-count" id="me-int-count">${draftInterests.length}/8</small>
-                                <span class="me-step-state" aria-hidden="true">${meIcon('check')}</span>
-                            </div>
-
-                            <div class="int-field">
-                                <span class="int-hash" aria-hidden="true">#</span>
-                                <input id="me-interest-input" type="text" maxlength="20" placeholder="Digite um interesse e aperte Enter"
-                                       autocomplete="off" onkeydown="interestKey(event)" aria-label="Novo interesse">
-                                <button type="button" class="btn-add" onclick="addInterest()" aria-label="Adicionar interesse">${meIcon('plus')}<span>Adicionar</span></button>
-                            </div>
-
-                            <div class="int-board">
-                                <div class="int-stage" id="me-interests"></div>
-                                <div class="int-progress">
-                                    <div class="int-meter" id="me-int-meter" aria-hidden="true"></div>
-                                    <p class="int-meter-text" id="me-int-meter-text" aria-live="polite"></p>
-                                </div>
-                            </div>
-
-                            <div class="sg-block">
-                                <p class="sg-title">Toque para adicionar</p>
-                                <div class="sg-grid" id="me-suggest"></div>
-                            </div>
-                        </section>
-
-                        <section class="me-step me-step-v2 me-step-photos" id="me-step-4">
-                            <div class="me-step-head">
-                                <i>${meIcon('camera')}</i>
-                                <div><h3>Mais fotos</h3><p>Opcional. Mostre seu jeito: até ${MAX_EXTRA_PHOTOS} fotos além da principal.</p></div>
-                                <small class="me-count" id="me-photos-count">${draftPhotos.length}/${MAX_EXTRA_PHOTOS}</small>
-                            </div>
-                            <div class="ph-gallery" id="me-photos"></div>
-                            <p class="me-photos-hint">As fotos só aparecem para as outras pessoas depois que você tocar em <strong>Salvar perfil</strong>.</p>
-                        </section>
-
-                        <div class="me-save-bar">
-                            <div class="me-save-info">
-                                <span class="me-save-badge" aria-hidden="true"><span class="sv-ok">${meIcon('check')}</span><span class="sv-warn">${meIcon('alert')}</span></span>
-                                <div class="me-save-copy">
-                                    <p class="me-save-status" id="me-save-status" aria-live="polite">Tudo salvo</p>
-                                    <small class="me-save-sub" id="me-save-sub">Seu perfil está atualizado</small>
-                                </div>
-                            </div>
-                            <button type="submit" class="btn-primary btn-save">${meIcon('check')}Salvar perfil</button>
-                        </div>
-                    </form>
-
-                    <section class="me-blocked" id="me-blocked" aria-label="Pessoas bloqueadas">
-                        <h3 class="me-group-title">Pessoas bloqueadas</h3>
-                        <div class="blocked-list" id="blocked-list"></div>
-                    </section>
-
-                    <section class="me-account me-acct" id="me-account" aria-label="Conta">
-                        <div class="ac-head">
-                            <span class="ac-emoji" aria-hidden="true">${meIcon('shield')}</span>
-                            <h3 class="me-group-title">Conta</h3>
-                            <p>Tudo sobre o seu acesso.</p>
-                        </div>
-                        <div class="ac-body">
-                        <article class="ac-hero">
-                            <span class="ac-avatar" aria-hidden="true">${meIcon('mail')}</span>
-                            <div class="ac-who">
-                                <span class="ac-badge"><i></i>Conta conectada</span>
-                                <strong class="ac-email">${escapeHtml(currentUser ? currentUser.email : '')}</strong>
-                                <small>É com este e-mail que você entra no NexaMatch.</small>
-                            </div>
-                            <button type="button" class="ac-row-btn" onclick="logoutUser()">${meIcon('logout')}<span>Sair da conta</span></button>
-                        </article>
-
-                        <article class="ac-danger">
-                            <div class="ac-danger-top">
-                                <span class="ac-danger-ico">${meIcon('alert')}</span>
-                                <div>
-                                    <strong>Apagar minha conta</strong>
-                                    <p>Some tudo de uma vez e não dá para desfazer.</p>
-                                </div>
-                            </div>
-                            <ul class="ac-loses">
-                                <li>${meIcon('image')}<span>Perfil e fotos</span></li>
-                                <li>${meIcon('heart')}<span>Curtidas</span></li>
-                                <li>${meIcon('sparkle')}<span>Matches</span></li>
-                                <li>${meIcon('chat')}<span>Mensagens</span></li>
-                            </ul>
-                            <button type="button" class="ac-danger-btn" onclick="deleteMyAccount()">${meIcon('trash')}<span>Apagar minha conta</span></button>
-                        </article>
-                        </div>
-                    </section>
-                </div>
-
-                <aside class="me-preview-col">
-                    <p class="me-preview-label"><span class="live-dot"></span>Prévia ao vivo<small>Como as outras pessoas veem você</small></p>
-                    <article class="me-preview" id="me-preview"></article>
-
-                    <section class="me-tips" aria-label="Checklist do perfil">
-                        <div class="tips-head">
-                            <h4>Deixe seu perfil mais forte</h4>
-                            <b class="tips-count" id="me-tips-count">0/4</b>
-                        </div>
-                        <div class="tips-bar" aria-hidden="true"><i id="me-tips-bar"></i></div>
-                        <ul id="me-tips"></ul>
-                    </section>
-                </aside>
+            <div class="nx-tabs" role="navigation" aria-label="Seções do perfil">
+                ${tab('me-step-1', 'user', 'Básico', '<i class="nx-mark"></i>')}
+                ${tab('me-step-2', 'edit', 'Sobre você', '<i class="nx-mark"></i>')}
+                ${tab('me-step-3', 'heart', 'Interesses', '<i class="nx-mark"></i>')}
+                <button type="button" class="nx-tab me-tab" data-target="me-step-4" onclick="meJump('me-step-4')">${meIcon('camera')}<span>Fotos <span id="me-tab-photos-count">${draftPhotos.length}/${MAX_EXTRA_PHOTOS}</span></span></button>
+                ${tab('me-account', 'mail', 'Conta')}
             </div>
+
+            <div class="nx-painel">
+                <form id="nx-form" onsubmit="saveProfileForm(event)" oninput="updateMePreview()">
+
+                    <section class="nx-step" id="me-step-1">
+                        <h1>Informações básicas</h1>
+                        <p class="nx-sub">${hasLocked ? 'Estas informações vieram do seu cadastro e não podem ser alteradas.' : 'Quem você é e de onde fala.'}</p>
+
+                        ${campo('c-nome', meIcon('user'), 'Nome', `<input id="me-name-input" ${lockOf(myProfile.name)} type="text" maxlength="40" autocomplete="given-name" placeholder="Como você quer ser chamado" value="${escapeHtml(myProfile.name)}" oninput="renderMyAvatar()">`, myProfile.name)}
+                        ${campo('c-idade', NX_CAL, 'Idade', `<span class="nx-linha" id="me-age-wrap"><input id="me-age-input" ${lockOf(myProfile.age)} type="number" min="18" max="99" inputmode="numeric" placeholder="18+" value="${escapeHtml(myProfile.age)}" style="width:${myProfile.age ? '2.2ch' : '4ch'}"><em>anos</em></span>`, myProfile.age)}
+
+                        <div class="nx-campo c-user">
+                            <span class="nx-ico nx-arroba">@</span>
+                            <span class="nx-txt"><small>Username (o seu link no NexaMatch)</small>
+                                <span class="nx-linha"><em>@</em><input id="me-username-input" ${lockOf(myProfile.username)} type="text" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="seu.username" value="${escapeHtml(myProfile.username || '')}" oninput="this.value = this.value.toLowerCase().replace(/[^a-z0-9._@]/g, ''); updateUsernameHint()"></span>
+                            </span>
+                            <p class="nx-hint" id="me-username-hint" aria-live="polite"></p>
+                            <button type="button" class="nx-copiar" onclick="copyMyLink()" title="Copiar meu link" aria-label="Copiar meu link">${meIcon('link')}</button>
+                            ${lockMark(myProfile.username)}
+                        </div>
+
+                        ${campo('c-pais', `<span id="me-country-flag">${flagHtml(myCountry() || DEFAULT_COUNTRY)}</span>`, 'País', `<select id="me-country-input" ${myProfile.country ? 'disabled aria-readonly="true"' : ''} autocomplete="country" onchange="updateCountryFlag()">${countryOptionsHtml(myCountry() || DEFAULT_COUNTRY)}</select>`, myProfile.country)}
+
+                        <div class="c-cidade-box">
+                            <div id="me-city-text">
+                                ${campo('c-cidade', meIcon('pin'), 'Cidade', `<input id="me-location-input" ${lockOf(myProfile.location)} type="text" maxlength="60" autocomplete="address-level2" placeholder="Ex.: Porto Velho, RO" value="${escapeHtml(myProfile.location)}">`, myProfile.location)}
+                            </div>
+                            ${myProfile.location ? '' : `<div class="nx-campo c-cidade" id="me-city-pick" hidden>
+                                <span class="nx-ico">${meIcon('pin')}</span>
+                                <span class="nx-txt"><small>Cidade</small><span class="nx-linha">
+                                    <select id="me-state-pick" aria-label="Estado"></select>
+                                    <select id="me-city-pickcity" aria-label="Cidade" disabled></select>
+                                </span></span>
+                            </div>`}
+                        </div>
+
+                        <div class="nx-local" id="me-loc-verify">
+                            <div>
+                                <b>${meIcon('shield')}<span id="me-loc-verify-title"></span></b>
+                                <small id="me-loc-verify-sub"></small>
+                            </div>
+                            <button type="button" id="me-verify-btn" onclick="verifyMyLocation()">${NX_REFRESH}<span id="me-verify-label">Confirmar</span></button>
+                        </div>
+                        <p class="nx-aviso" id="me-location-status" aria-live="polite"></p>
+                        <p class="nx-erro" id="me-age-error" role="alert" hidden>A idade precisa estar entre 18 e 99 anos.</p>
+                    </section>
+
+                    <section class="nx-step" id="me-step-2">
+                        <h1>Sobre você</h1>
+                        <p class="nx-sub">É o que as pessoas leem antes de dar match. Conte algo que puxe conversa.</p>
+                        <div class="nx-bio">
+                            <div class="nx-cab"><span class="nx-ico">${meIcon('edit')}</span><span class="nx-txt"><label for="me-bio-input">Sua bio</label><small>Escreva do seu jeito</small></span></div>
+                            <textarea id="me-bio-input" maxlength="200" placeholder="Ex.: Sou de Porto Velho, não dispenso um café da tarde e adoro música ao vivo." oninput="updateBioCount(this)">${escapeHtml(myProfile.bio)}</textarea>
+                            <div class="nx-pe"><span class="nx-barra"><i id="me-bio-bar" style="width:${Math.min(100, myProfile.bio.length / 2)}%"></i></span><span id="me-bio-count">${myProfile.bio.length}/200</span></div>
+                        </div>
+                        <p class="nx-sug-titulo">Sem ideia de como começar? Toque em uma sugestão:</p>
+                        <div class="nx-sugs">
+                            ${sug.map(([t, d, txt, ic]) => `<button type="button" class="nx-sug" onclick="useBioText('${txt}')"><span class="nx-ico">${NX_EXTRA[ic]}</span><span class="nx-txt"><b>${t}</b><small>${d}</small></span><span class="nx-mais">+</span></button>`).join('')}
+                        </div>
+                        <p class="nx-dica">${meIcon('sparkle')}Dica: fale do que você gosta e do que procura. Duas frases já bastam.</p>
+                    </section>
+
+                    <section class="nx-step" id="me-step-3">
+                        <h1>Interesses</h1>
+                        <p class="nx-sub">Escolha até 8 para combinar com quem pensa parecido.</p>
+                        <div class="nx-busca">
+                            <span class="nx-ico">${meIcon('sparkle')}</span>
+                            <input id="me-interest-input" type="text" maxlength="20" placeholder="Digite um interesse e aperte Enter" autocomplete="off" onkeydown="interestKey(event)" aria-label="Novo interesse">
+                        </div>
+                        <button type="button" class="btn-add nx-add" onclick="addInterest()">+ Adicionar</button>
+                        <div class="nx-escolhidos"><div class="nx-lista" id="me-interests" aria-live="polite"></div></div>
+                        <p class="nx-toque"><span>Toque para adicionar</span><span id="me-int-count">${draftInterests.length} de 8</span></p>
+                        <div class="nx-grade" id="me-suggest"></div>
+                    </section>
+
+                    <section class="nx-step" id="me-step-4">
+                        <h1>Mais fotos</h1>
+                        <p class="nx-sub">Opcional. Mostre seu jeito: até ${MAX_EXTRA_PHOTOS} fotos além da principal.</p>
+                        <div id="me-photos"></div>
+                        <div class="nx-dicas"><span>${meIcon('user')}Rosto visível</span><span>${meIcon('sparkle')}Boa iluminação</span><span>${meIcon('check')}Sem filtros</span></div>
+                        <p class="nx-nota">As fotos só aparecem depois que você tocar em <strong>Salvar perfil</strong>.</p>
+                    </section>
+                </form>
+
+                <section class="nx-step" id="me-account">
+                    <h1>Conta</h1>
+                    <p class="nx-sub">Tudo sobre o seu acesso.</p>
+                    <div class="nx-cartoes">
+                        <article class="nx-cartao">
+                            <div class="nx-topo"><span class="nx-ico">${meIcon('mail')}</span><span class="nx-txt"><small>E-mail de acesso</small><b>${escapeHtml(currentUser ? currentUser.email : '')}</b></span></div>
+                            <span class="nx-status">● Conta conectada</span>
+                            <button type="button" class="nx-acao nx-sair" onclick="logoutUser()">${meIcon('logout')}Sair da conta</button>
+                        </article>
+                        <article class="nx-cartao nx-perigo">
+                            <div class="nx-topo"><span class="nx-ico">${meIcon('trash')}</span><span class="nx-txt"><b>Apagar minha conta</b><small>Não dá para desfazer.</small></span></div>
+                            <span class="nx-perde">Você perde perfil, fotos, curtidas, matches e mensagens.</span>
+                            <button type="button" class="nx-acao nx-apagar" onclick="deleteMyAccount()">${meIcon('alert')}Apagar minha conta</button>
+                        </article>
+                    </div>
+                    <div id="me-blocked">
+                        <h2>Pessoas bloqueadas</h2>
+                        <div id="blocked-list"></div>
+                    </div>
+                </section>
+
+                <footer class="nx-rodape">
+                    <button type="button" class="nx-voltar" onclick="meStep(-1)">← Voltar</button>
+                    <div class="nx-salvo"><p id="me-save-status" aria-live="polite">Tudo salvo</p><small id="me-save-sub">Seu perfil está atualizado</small></div>
+                    <button type="button" class="nx-prox" onclick="meStep(1)"><span id="nx-prox-texto"></span><i>→</i></button>
+                    <button type="submit" form="nx-form" class="btn-save nx-salvar">${meIcon('heart')}Salvar perfil</button>
+                </footer>
             </div>
         </div>
+        </div>
     `;
+    meShowTab(meTab);
 
     renderMyAvatar();
     renderMyPhotos();
@@ -3401,7 +3292,6 @@ function renderMyProfile() {
     renderInterestChips();
     updateProfileSummary();
     updateProfileStats();
-    watchMeSections();
     initMeCityPicker();
     updateLocVerifyCard();
 }
@@ -3441,31 +3331,26 @@ function updateMePreview() {
     const bio = val('me-bio-input');
     const initial = escapeHtml((name.trim()[0] || '?').toUpperCase());
 
+    // o arco também serve para trocar a foto principal
     box.innerHTML = `
-        <div class="pv-photo">
-            ${draftPhoto
-                ? fitImg(escapeHtml(draftPhoto), 'Prévia da sua foto')
-                : `<span class="pv-initial">${initial}</span>`}
-            <div class="pv-shade"></div>
-            <div class="pv-title">
-                <h4>${escapeHtml(name)}${age >= 18 ? `<em>, ${age}</em>` : ''}</h4>
-                ${city ? `<p>${countryCode ? flagHtml(countryCode) : meIcon('pin')}${escapeHtml(city)}${countryCode ? ` · ${escapeHtml(countryName(countryCode))}` : ''}${myProfile.locationVerified && city === myProfile.location ? verifiedBadgeHtml() : ''}</p>` : ''}
-            </div>
-        </div>
-        <div class="pv-body">
-            <section>
-                <h5 class="pv-label">${meIcon('edit')}Sobre</h5>
-                <p class="pv-bio ${bio ? '' : 'empty'}">${bio ? escapeHtml(bio) : 'Sua bio aparece aqui.'}</p>
-            </section>
-            <section>
-                <h5 class="pv-label">${meIcon('sparkle')}Interesses</h5>
-                <div class="chips">
-                    ${draftInterests.length
-                        ? draftInterests.map(item => `<span class="chip">${escapeHtml(item)}</span>`).join('')
-                        : '<span class="pv-empty">Seus interesses aparecem aqui</span>'}
-                </div>
-            </section>
-        </div>`;
+        <label class="nx-arco" title="Trocar foto">
+            ${draftPhoto ? `<img src="${escapeHtml(draftPhoto)}" alt="Sua foto">` : `<span>${initial}</span>`}
+            <span class="nx-trocar">${meIcon('camera')}Trocar foto</span>
+            <input type="file" accept="image/*" hidden onchange="handlePhotoUpload(event)">
+        </label>
+        ${draftPhoto ? '<button type="button" class="nx-remover" onclick="removeMyPhoto()">Remover foto</button>' : ''}
+        <h2 class="nx-nome">${escapeHtml(name)}${age >= 18 ? `, ${age}` : ''}</h2>
+        <p class="nx-cidade">${escapeHtml(city)}${city && countryCode ? ` · ${escapeHtml(countryName(countryCode))}` : ''}</p>
+        <p class="nx-previa-bio">${escapeHtml(bio || 'Sua bio aparece aqui.')}</p>`;
+
+    // anel e atalhos de progresso
+    const pct = profileCompletion({ name: val('me-name-input'), age: val('me-age-input'), location: city, bio, interests: draftInterests, photo: draftPhoto });
+    document.getElementById('nx-anel')?.style.setProperty('--p', pct);
+    const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; return el; };
+    set('nx-pct', pct + '%');
+    set('nx-prog-titulo', pct === 100 ? 'Perfil completo' : 'Seu perfil está quase lá');
+    set('nx-passo-bio', (bio ? '✓ ' : '+ ') + 'Sobre você')?.classList.toggle('feito', Boolean(bio));
+    set('nx-passo-int', (draftInterests.length >= 3 ? '✓ ' : '+ ') + 'Interesses')?.classList.toggle('feito', draftInterests.length >= 3);
 
     // Formulário: idade inválida, passos completos e "alterações não salvas"
     const ageRaw = val('me-age-input');
@@ -3492,7 +3377,7 @@ function updateMePreview() {
             [done['me-step-2'], 'Escreva uma bio curta', 'me-step-2'],
             [done['me-step-3'], 'Escolha pelo menos 3 interesses', 'me-step-3']
         ];
-        // cada item que leva a uma aba vira atalho (o profile-tabs.js entende o meJump)
+        // cada item que leva a uma aba vira atalho (meJump troca de aba)
         tips.innerHTML = items
             .map(([ok, text, go]) => `<li class="${ok ? 'ok' : ''}${go ? ' go' : ''}"${go ? ` onclick="meJump('${go}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();meJump('${go}')}"` : ''}><i>${meIcon('check')}</i><span>${text}</span>${go ? `<em aria-hidden="true">${meIcon('chevron')}</em>` : ''}</li>`)
             .join('');
@@ -3581,33 +3466,39 @@ function renderMyAvatar() {
 }
 
 // Topo: nome, idade, cidade e anel de perfil completo
-// Atalhos do topo: rolam até a seção e acompanham a seção visível
-let meSectionObserver = null;
-function meJump(id) {
-    const target = document.getElementById(id);
-    if (!target) return;
-    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-}
-function watchMeSections() {
-    if (meSectionObserver) meSectionObserver.disconnect();
-    if (!('IntersectionObserver' in window)) return;
-    meSectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            document.querySelectorAll('.me-tab').forEach(tab =>
-                tab.classList.toggle('active', tab.dataset.target === entry.target.id));
-        });
-    }, { rootMargin: '-25% 0px -60% 0px' });
-    ['me-step-1', 'me-step-2', 'me-step-3', 'me-step-4', 'me-account'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) meSectionObserver.observe(el);
+// Abas do Meu Perfil
+const ME_TABS = ['me-step-1', 'me-step-2', 'me-step-3', 'me-step-4', 'me-account'];
+const ME_TAB_NAMES = ['Básico', 'Sobre você', 'Interesses', 'Fotos', 'Conta'];
+let meTab = 'me-step-1';
+function meShowTab(id) {
+    const root = document.querySelector('.nx-me');
+    const index = ME_TABS.indexOf(id);
+    if (!root || index < 0) return;
+    meTab = id;
+    root.dataset.tab = id;
+    ME_TABS.forEach(t => document.getElementById(t)?.classList.toggle('on', t === id));
+    root.querySelectorAll('.nx-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.target === id);
+        t.setAttribute('aria-current', t.dataset.target === id ? 'true' : 'false');
     });
+    const next = document.getElementById('nx-prox-texto');
+    if (next) next.textContent = 'Próximo: ' + (ME_TAB_NAMES[index + 1] || '');
+}
+function meJump(id) { meShowTab(id); }
+function meStep(delta) { meShowTab(ME_TABS[ME_TABS.indexOf(meTab) + delta]); }
+
+function useBioText(text) {
+    const area = document.getElementById('me-bio-input');
+    if (!area) return;
+    const base = area.value.trim();
+    area.value = (base ? base + ' ' + text : text).slice(0, 200);
+    area.dispatchEvent(new Event('input', { bubbles: true }));
+    area.focus();
 }
 
 function updateProfileSummary() {
     const name = document.getElementById('me-name');
-    if (!name) return;
+    if (!name) { updateMePreview(); return; }
 
     const details = [myProfile.age ? `${myProfile.age} anos` : '', myProfile.location].filter(Boolean).join(' · ');
     const percent = profileCompletion(myProfile);
@@ -3657,59 +3548,50 @@ function updateProfileStats() {
 }
 
 // ----- Interesses -----
+const NX_INTERESTS = INTEREST_SUGGESTIONS.slice(0, 12);
+
 function renderInterestChips() {
     const box = document.getElementById('me-interests');
     if (!box) return;
+    const n = draftInterests.length;
+    const atLimit = n >= 8;
 
     const counter = document.getElementById('me-int-count');
-    if (counter) {
-        counter.textContent = draftInterests.length + '/8';
-        counter.classList.toggle('full', draftInterests.length >= 8);
-    }
+    if (counter) counter.textContent = n + ' de 8';
 
-    // Limite atingido: o campo fica desativado e explica o motivo
     const input = document.getElementById('me-interest-input');
     const addBtn = document.querySelector('.btn-add');
-    const atLimit = draftInterests.length >= 8;
     if (input) {
         input.disabled = atLimit;
-        input.placeholder = atLimit ? 'Limite de 8 interesses atingido' : 'Digite e aperte Enter';
+        input.placeholder = atLimit ? 'Limite de 8 interesses atingido' : 'Digite um interesse e aperte Enter';
     }
     if (addBtn) addBtn.disabled = atLimit;
 
-    box.innerHTML = draftInterests.length
-        ? draftInterests.map((item, index) => `
-            <span class="int-pill"><b class="int-pill-e" aria-hidden="true">${interestEmoji(item)}</b>${escapeHtml(item)}
-                <button type="button" onclick="removeInterest(${index})" aria-label="Remover ${escapeHtml(item)}">×</button>
-            </span>`).join('')
-        : `<div class="int-empty">${meIcon('sparkle')}<span><strong>Seus interesses aparecem aqui</strong><small>Adicione pelo menos 3 para completar o perfil.</small></span></div>`;
+    box.innerHTML = draftInterests.map((item, index) =>
+        `<button type="button" onclick="removeInterest(${index})" aria-label="Remover ${escapeHtml(item)}">${escapeHtml(item)}  ×</button>`).join('');
 
-    // medidor de 8 segmentos (os 3 primeiros são o mínimo)
-    const meter = document.getElementById('me-int-meter');
-    if (meter) {
-        meter.innerHTML = Array.from({ length: 8 }, (_, i) =>
-            `<i class="${i < draftInterests.length ? 'on' : ''}${i === 2 ? ' goal' : ''}"></i>`).join('');
-    }
-    const meterText = document.getElementById('me-int-meter-text');
-    if (meterText) {
-        const n = draftInterests.length;
-        meterText.textContent = n < 3
-            ? `Faltam ${3 - n} para completar esta parte`
-            : n < 8 ? `Muito bem! Cabem mais ${8 - n}.` : 'Limite de 8 atingido';
-        meterText.classList.toggle('ok', n >= 3);
-    }
-
-    const suggest = document.getElementById('me-suggest');
-    if (suggest) {
+    const grid = document.getElementById('me-suggest');
+    if (grid) {
         const taken = draftInterests.map(item => item.toLowerCase());
-        suggest.innerHTML = draftInterests.length >= 8 ? '' : INTEREST_SUGGESTIONS
-            .filter(item => !taken.includes(item.toLowerCase()))
-            .slice(0, 12)
-            .map(item => `<button type="button" class="sg-tile" onclick="quickInterest('${item}')"><b aria-hidden="true">${interestEmoji(item)}</b><span>${item}</span><i aria-hidden="true">+</i></button>`)
-            .join('');
+        grid.innerHTML = NX_INTERESTS.map(item => {
+            const on = taken.includes(item.toLowerCase());
+            return `<button type="button" class="nx-int" aria-pressed="${on}" ${!on && atLimit ? 'disabled' : ''} onclick="toggleInterest('${item}')"><span>${meInterestIcon(item)}</span>${item}</button>`;
+        }).join('');
     }
 
     updateMePreview();
+}
+
+function toggleInterest(item) {
+    const k = draftInterests.findIndex(x => x.toLowerCase() === item.toLowerCase());
+    if (k >= 0) draftInterests.splice(k, 1);
+    else if (draftInterests.length < 8) draftInterests.push(item);
+    renderInterestChips();
+}
+
+function meInterestIcon(item) {
+    const path = INTEREST_ICONS[item.toLowerCase()] || ME_ICONS.sparkle;
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 }
 
 function addInterest() {
@@ -3811,14 +3693,11 @@ function renderMyPhotos() {
     if (!box) return;
 
     const fileInput = '<input type="file" accept="image/*" multiple hidden onchange="handleExtraPhotos(event)">';
-    box.className = 'ph-gallery';
 
-    // nada ainda: um convite no topo, e as vagas aparecem logo abaixo
-    const invite = draftPhotos.length ? '' : `
-        <label class="ph-drop me-drop" title="Adicionar fotos">
-            <span class="ph-drop-ico">${meIcon('image')}</span>
-            <span class="ph-drop-text"><strong>Adicione suas melhores fotos</strong><small>Toque para escolher ou arraste para cá. Cabem até ${MAX_EXTRA_PHOTOS}.</small></span>
-            <span class="ph-drop-btn">${meIcon('plus')}Escolher fotos</span>
+    const invite = `
+        <label class="nx-foto nx-grande me-drop">
+            <span class="nx-bolha">${meIcon('camera')}</span>
+            <b>Adicione suas melhores fotos</b><small>Toque ou arraste para cá</small>
             ${fileInput}
         </label>`;
 
@@ -3826,21 +3705,19 @@ function renderMyPhotos() {
         const src = draftPhotos[i];
         if (src) {
             return `
-            <div class="ph-tile">
-                ${fitImg(escapeHtml(src), `Foto extra ${i + 1}`)}
-                <span class="ph-n" aria-hidden="true">${i + 1}</span>
-                <button type="button" class="ph-x" onclick="removeExtraPhoto(${i})" aria-label="Remover foto ${i + 1}">${meIcon('trash')}</button>
+            <div class="nx-vaga v${i}">
+                <img src="${escapeHtml(src)}" alt="Foto ${i + 1}">
+                <button type="button" class="nx-tirar" onclick="removeExtraPhoto(${i})" aria-label="Remover foto ${i + 1}">×</button>
             </div>`;
         }
         return `
-            <label class="ph-add" title="Adicionar fotos">
-                <span class="ph-add-ico">${meIcon('plus')}</span>
-                <span class="ph-add-n">${i + 1}</span>
+            <label class="nx-foto nx-vaga v${i} ph-add">
+                <span class="nx-bolha">${meIcon('plus')}</span><small>Foto ${i + 1}</small>
                 ${fileInput}
             </label>`;
     }).join('');
 
-    box.innerHTML = invite + `<div class="ph-grid">${slots}</div>`;
+    box.innerHTML = invite + slots;
 
     // arrastar e soltar imagens
     box.querySelectorAll('.me-drop, .ph-add').forEach(zone => {
@@ -4537,7 +4414,7 @@ function updateLocVerifyCard() {
     if (ok) {
         title.textContent = 'Localização confirmada';
         sub.textContent = [myProfile.location, country ? countryName(country) : ''].filter(Boolean).join(' · ');
-        label.textContent = 'Atualizar localização';
+        label.textContent = 'Atualizar';
     } else {
         title.textContent = 'Localização não confirmada';
         sub.textContent = 'Confirme para ganhar o selo e mostrar que você está mesmo aí.';
@@ -4754,7 +4631,7 @@ async function fillLocation() {
 // Este arquivo é um módulo: as funções chamadas pelos botões do HTML (onclick="...")
 // precisam ser publicadas no window.
 Object.assign(window, {
-    closeChatMenu, toggleChatMenu, addInterest, meJump, backToDiscover, changePage, closeChat, deleteMyAccount, goBack, goToMessages, openPhoto, openTopUp, sendChatPhoto,
+    closeChatMenu, toggleChatMenu, addInterest, meJump, meStep, useBioText, toggleInterest, backToDiscover, changePage, closeChat, deleteMyAccount, goBack, goToMessages, openPhoto, openTopUp, sendChatPhoto,
     fillLocation, verifyMyLocation, updateCountryFlag, setStateFilter, setCityFilter, clearLocationFilter, handleLike, handlePhotoUpload, handleExtraPhotos, removeExtraPhoto, openGallery, interestKey, logoutUser, openChat, quickInterest, removeInterest,
     removeLike, removeMyPhoto, renderMyAvatar, saveProfileForm, selectAllGenders, sendMessage,
     showToast, toggleDiscoverGender, toggleSound, updateMePreview, updateBioCount, viewProfile,
