@@ -200,48 +200,47 @@
     #profile-detail .pf-thumb, #profile-detail .pf-thumb img, #profile-detail .pf-tool { animation: none !important; transition: none !important; }
 }
 
-/* ==========================================================
-   Visual "Vinho com moldura" (só aparência; apague este bloco para voltar)
-   ========================================================== */
-#profile-detail .pf-photo {
-    background: linear-gradient(165deg, #d46d8a, #7a1f45 55%, #35071c);
-    border: 1px solid rgba(255, 220, 215, 0.25);
-}
-#profile-detail .pf-photo::after { background: linear-gradient(to top, rgba(35, 5, 18, 0.94) 0%, rgba(35, 5, 18, 0.55) 26%, rgba(35, 5, 18, 0) 55%); }
-#profile-detail .pf-name { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; color: #fff5f3; }
-#profile-detail .pf-age { font-weight: 400; color: #f4b6b0; }
-#profile-detail .pf-place { padding: 0.35rem 0.8rem; border-radius: 999px; background: rgba(244, 182, 176, 0.18); color: #fff0f1; font-weight: 600; }
-#profile-detail .pf-tool { color: #fff; background: rgba(35, 8, 18, 0.5); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px); }
-#profile-detail .pf-act small { color: #e3ccd0; font-size: 0.84rem; }
-#profile-detail .pf-round { color: #ff9ab5; background: #2e141d; border: 1px solid #9a6b73; }
-#profile-detail .pf-danger { color: #ff9ab5; background: #2e141d; }
+/* ===== Desenho D: vinho com moldura ===== */
+#profile-detail::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 82% 8%, rgba(214,48,106,.28), transparent 45%), radial-gradient(circle at 60% 100%, #3a0b1f, transparent 55%), #14060c; }
+#profile-detail .pf-photo { border-radius: 2rem; background: linear-gradient(165deg,#d46d8a,#7a1f45 55%,#35071c); border: 1px solid rgba(255,220,215,.25); }
+#profile-detail .pf-photo::after { background: linear-gradient(to top, rgba(35,5,18,.55), transparent 30%); }
+#profile-detail .pf-letter::before { content: ""; position: absolute; z-index: 1; left: 20%; right: 20%; top: 20%; bottom: 24%; border: 1px solid rgba(255,236,232,.5); border-radius: 50% 50% 1.5rem 1.5rem / 36% 36% 1.5rem 1.5rem; pointer-events: none; }
+#profile-detail .pf-tool { color: #fff; background: rgba(35,8,18,.5); border: 1px solid rgba(255,255,255,.3); min-width: 2.75rem; height: 2.75rem; }
+#profile-detail .pf-photo .pf-gallery { position: absolute; z-index: 3; left: .9rem; right: .9rem; bottom: .9rem; display: flex; gap: .7rem; overflow-x: auto; }
+#profile-detail .pf-photo .pf-thumb { flex: 0 0 4rem; height: 4rem; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,.55); }
+#profile-detail .pf-main { gap: 0; padding: 2rem; border-radius: 2rem; background: linear-gradient(160deg, rgba(255,215,220,.09), rgba(255,215,220,.03)); border: 1px solid rgba(244,182,176,.18); box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+#profile-detail .pf-name { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(2.8rem, 6vw, 5.5rem); color: #fff5f3; text-shadow: none; }
+#profile-detail .pf-age { font-weight: 400; color: #f4b6b0; opacity: 1; }
+#profile-detail .pf-place { padding: .4rem .9rem; border-radius: 999px; background: rgba(244,182,176,.12); color: #f7dfe1; font-weight: 600; text-shadow: none; }
+#profile-detail .pf-box { margin-top: 1.4rem; padding: 1.3rem 0 0; background: none; border: 0; border-top: 1px solid rgba(168,99,111,.6); border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#profile-detail .pf-label { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 1.8rem; letter-spacing: 0; text-transform: none; color: #f4b6b0; margin-bottom: .4rem; }
+#profile-detail .pf-bio { color: #ead4d7; font-size: 1.18rem; }
+#profile-detail .pf-chip { color: #fff0f1; background: rgba(244,182,176,.1); border-color: rgba(244,182,176,.25); }
+#profile-detail .pf-actions { margin: 1.4rem 0 0; padding: 1.8rem 0 0; border-top: 1px solid rgba(168,99,111,.6); justify-content: space-around; gap: .5rem; }
+#profile-detail .pf-act { flex: 1; min-width: 0; gap: .25rem; text-align: center; }
+#profile-detail .pf-act.pf-small { padding-top: .75rem; }
+#profile-detail .pf-act strong { color: #fff5f3; font-size: 1.05rem; margin-top: .6rem; }
+#profile-detail .pf-act small { color: #e3ccd0; font-size: .86rem; }
+#profile-detail .pf-round, #profile-detail .pf-danger { position: relative; width: 3.75rem; height: 3.75rem; color: #ff9ab5; background: #2e141d; border: 1px solid #9a6b73; }
+#profile-detail .pf-round svg { width: 1.75rem; height: 1.75rem; }
 #profile-detail .pf-locked { color: #f4b6b0; background: #2e141d; border: 1.5px dashed #9a6b73; }
-#profile-detail .pf-like,
-#profile-detail .pf-like:hover,
-#profile-detail .pf-like.liked {
-    color: #fff; border: 0; background: linear-gradient(145deg, #f0528a, #a80f4c);
-    box-shadow: 0 0 0 8px rgba(214, 48, 106, 0.18), 0 14px 30px rgba(214, 48, 106, 0.4);
-}
-#profile-detail .pf-liked-check { color: #8e1442; }
-#profile-detail .pf-box { background: rgba(46, 20, 29, 0.88); border-color: rgba(244, 182, 176, 0.18); }
-#profile-detail .pf-label { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.35rem; font-weight: 400; color: #f4b6b0; letter-spacing: 0; text-transform: none; }
-#profile-detail .pf-label small { color: #fff0f1; background: rgba(214, 48, 106, 0.25); }
-#profile-detail .pf-bio { color: #ead4d7; }
-#profile-detail .pf-chip { color: #fff0f1; background: rgba(244, 182, 176, 0.1); border-color: rgba(244, 182, 176, 0.25); }
-#profile-detail .pf-thumb { background: #2e141d; border-color: rgba(244, 182, 176, 0.22); }
-#profile-detail .pf-more { background: rgba(244, 182, 176, 0.08); border-color: rgba(244, 182, 176, 0.28); }
-
-/* computador: foto à esquerda, botões e informações à direita */
+#profile-detail .pf-lock { position: absolute; right: -.3rem; bottom: -.2rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; background: #f4b6b0; color: #2a0b17; }
+#profile-detail .pf-lock svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; }
+#profile-detail .pf-like, #profile-detail .pf-like:hover, #profile-detail .pf-like.liked { width: 5.25rem; height: 5.25rem; color: #fff; border: 0; background: linear-gradient(145deg,#f0528a,#a80f4c); box-shadow: 0 0 0 10px rgba(214,48,106,.16), 0 12px 30px rgba(214,48,106,.4); }
+#profile-detail .pf-like svg { width: 2.6rem; height: 2.6rem; }
+#profile-detail .pf-more { margin-top: 1.6rem; background: none; border: 0; color: #e3ccd0; }
 @media (min-width: 861px) {
-    #profile-detail .pf { max-width: 70rem; }
-    #profile-detail .pf-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; column-gap: 2.5rem; align-items: start; }
-    #profile-detail .pf-side { display: contents; }
-    #profile-detail .pf-photo { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: 4 / 5; max-height: 80vh; width: 100%; }
-    #profile-detail .pf-actions { grid-column: 2; grid-row: 1; margin: 0; padding: 0.8rem 0 0; }
-    #profile-detail .pf-main { grid-column: 2; grid-row: 2; }
+    #profile-detail .pf { max-width: 75rem; }
+    #profile-detail .pf-grid { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 2rem; align-items: start; }
+    #profile-detail .pf-side { position: sticky; top: 1rem; }
+    #profile-detail .pf-photo { aspect-ratio: auto; height: calc(100vh - 2rem); min-height: 34rem; max-height: 46rem; }
 }
-/* fundo vinho só enquanto o perfil está aberto */
-#profile-detail::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(circle at 82% 8%, rgba(214, 48, 106, 0.28), transparent 45%), #14060c;
+@media (max-width: 860px) {
+    #profile-detail .pf-photo { aspect-ratio: 4 / 4.6; border: 0; border-radius: 0 0 1.75rem 1.75rem; }
+    #profile-detail .pf-main { margin: 0; padding: 1.2rem 1rem 1.5rem; background: none; border: 0; box-shadow: none; }
+    #profile-detail .pf-name { font-size: clamp(2.4rem, 12vw, 3rem); }
+    #profile-detail .pf-act strong { font-size: .94rem; }
+    #profile-detail .pf-act small { font-size: .76rem; }
 }
+#profile-detail .pf-photo .pf-thumb { background: #5c1a35 !important; }
+#profile-detail .pf-name .pf-age { font-family: inherit; }
