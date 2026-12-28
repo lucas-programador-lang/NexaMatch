@@ -247,3 +247,7 @@
 /* sem foto: a letra preenche a moldura inteira, sem faixas */
 #profile-detail .pf-letter .ph-main { object-fit: cover !important; }
 #profile-detail .pf-letter .ph-bg { display: none; }
+/* selo de localização confirmada: cheio, rosa, com o check branco */
+#profile-detail .pf .loc-verified { display: inline-flex; margin-left: .5rem; vertical-align: middle; }
+#profile-detail .pf .loc-verified svg { width: 1.45rem; height: 1.45rem; stroke-width: 2.8; color: #fff; filter: drop-shadow(0 2px 6px rgba(240,82,138,.65)); overflow: visible; }
+#profile-detail .pf .loc-verified .seal { fill: #e63d7c; stroke: #ffc4d4; stroke-width: 1.2; }
