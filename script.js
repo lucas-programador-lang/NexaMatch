@@ -1289,7 +1289,7 @@ function renderProfiles() {
             <div class="dc-photo" onclick="viewProfile('${profile.id}')">
                 ${fitImg(profile.photo, `Foto de ${profile.name}`, 'draggable="false"')}
                 <div class="dc-over">
-                    <h2 class="dc-name">${profile.name}${profile.age ? `<span class="dc-age">, ${profile.age}</span>` : ''}</h2>
+                    <h2 class="dc-name"><span class="dc-nm">${profile.name}</span>${profile.age ? `<span class="dc-age">, ${profile.age}</span>` : ''}</h2>
                     <div class="dc-place">${placeHtml(profile)}</div>
                     ${interestChips || (hasBio ? `<p class="dc-bio">${profile.bio}</p>` : '')}
                     ${hasBio ? `<template class="dc-bio-src">${profile.bio}</template>` : ''}

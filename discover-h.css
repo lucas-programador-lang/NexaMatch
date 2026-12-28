@@ -145,3 +145,17 @@ html:root body:has(#page-descobrir:not([style*="none"])) main #page-descobrir#pa
     & #profiles-grid .dc-over { padding-bottom:54px !important; }
   }
 }
+
+/* celular: nome em uma linha e texto mais baixo, para a foto aparecer */
+@media (max-width:1099px) {
+  html:root body:has(#page-descobrir:not([style*="none"])) main #page-descobrir#page-descobrir {
+    & #profiles-grid .dc-name { display:flex; align-items:baseline; margin:0 !important; font-size:22px !important; white-space:nowrap; }
+    & #profiles-grid .dc-nm { font:inherit !important; color:inherit !important; background:none !important; padding:0 !important; letter-spacing:inherit; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+    & #profiles-grid .dc-age { flex:none; font-size:inherit !important; }
+    & #profiles-grid .dc-over { padding-bottom:46px !important; gap:4px !important; }
+    & #profiles-grid .dc-place { margin:0 !important; font-size:13px !important; }
+    & #profiles-grid .dc-chips { margin-top:2px !important; flex-wrap:nowrap; overflow:hidden; }
+    & #profiles-grid .dc-chip { padding:3px 10px; font-size:12px !important; min-height:0 !important; }
+    & #profiles-grid .dc-photo::after { background:linear-gradient(to top,#12060cf5,#12060cb3 22%,transparent 40%) !important; }
+  }
+}
