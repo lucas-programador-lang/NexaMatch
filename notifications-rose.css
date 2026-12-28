@@ -167,3 +167,17 @@ body:has(#page-notificacoes:not([style*="none"])) > header { background: #1a0a11
 #notifications-content .nt-place .loc-verified { display: inline-flex; margin-left: .5rem; color: #fff; background: none; border: 0; box-shadow: none; }
 #notifications-content .nt-place .loc-verified svg { width: 1.45rem; height: 1.45rem; stroke-width: 2.8; color: #fff; filter: drop-shadow(0 2px 6px rgba(240,82,138,.65)); overflow: visible; }
 #notifications-content .nt-place .loc-verified .seal { fill: #e63d7c; stroke: #ffc4d4; stroke-width: 1.2; }
+
+/* Icones em circulo: idade, cidade e botoes */
+#notifications-content .nt-item .pfi-c { flex: none; width: 1.75rem; height: 1.75rem; padding: 0; margin: 0; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #ffd0df; background: linear-gradient(145deg, #ff8ab3, #c91f63); box-shadow: 0 3px 10px rgba(255,79,140,.45), inset 0 2px 4px rgba(255,255,255,.35); }
+#notifications-content .nt-item .pfi-send,
+#notifications-content .nt-item .pfi-user { width: 2.25rem; height: 2.25rem; border-color: #fff; background: radial-gradient(circle at 35% 25%, #fff 45%, #ffd3e1); }
+#notifications-content .nt-item .pfi-c svg.pfi-nt { width: 76%; height: 76%; fill: none; stroke: none; }
+#notifications-content .nt-item .nt-meta { display: flex; flex-wrap: wrap; gap: .5rem; }
+#notifications-content .nt-item .nt-age,
+#notifications-content .nt-item .nt-place { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.6rem; padding: 0 .7rem 0 .3rem; box-sizing: border-box; font-size: .82rem; white-space: nowrap; border-radius: 999px; }
+#notifications-content .nt-item .nt-place .place-text { display: inline-flex; align-items: center; gap: .35rem; }
+#notifications-content .nt-item .nt-btn { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: 0 .6rem 0 .4rem; white-space: nowrap; }
+#notifications-content .nt-item .nt-actions .nt-btn { font-size: .88rem; gap: .4rem; min-width: 0; }
+#notifications-content .nt-item .nt-actions .pfi-send,
+#notifications-content .nt-item .nt-actions .pfi-user { width: 2.1rem; height: 2.1rem; }
