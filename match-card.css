@@ -26,3 +26,8 @@ html:root body #profile-detail#profile-detail .pf-match .pf-match-text b {
 }
 html:root body #profile-detail#profile-detail .pf-match .pf-match-text em { font: inherit !important; color: #b3124f !important; -webkit-text-fill-color: #b3124f !important; }
 html:root body #profile-detail#profile-detail .pf-match .pf-match-text small { margin-top: 2px; font: 700 0.8rem 'Figtree', sans-serif !important; color: #6d2745 !important; }
+
+/* Novos icones do cartao de match */
+.mr-card i > svg.pfi-mr { width: 1.6rem; height: 1.6rem; fill: none; stroke: none; }
+.mr-card .mr-badge > svg.pfi-mr { width: 72%; height: 72%; fill: none; stroke: none; }
+.mr-card .mr-chips svg.pfi-mr { width: 18px; height: 18px; fill: none; stroke: none; }
