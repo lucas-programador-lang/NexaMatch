@@ -7,12 +7,13 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,900&display=swap">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=30">
   <link rel="stylesheet" href="auth.css?v=20261218b">
   <link rel="stylesheet" href="logo.css?v=30">
+  <link rel="stylesheet" href="login-rose.css?v=1">
 </head>
-<body class="auth-page">
+<body class="auth-page login-rose">
   <div class="auth-bg" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div>
   <div class="auth-frame">
 
@@ -44,7 +45,7 @@
 
       <div class="stage-copy">
         <p class="stage-title">Curta. Combine. Converse.</p>
-        <p class="stage-text">Veja quem curtiu você e converse só quando o interesse for dos dois.</p>
+        <p class="stage-text">Descubra quem curtiu você. A conversa começa quando o interesse é dos dois.</p>
       </div>
     </aside>
 
@@ -55,8 +56,8 @@
           <a href="register.html">Criar conta</a>
         </div>
 
-        <h1>Bem-vindo de volta</h1>
-        <p class="sub">Entre para ver seus matches e mensagens.</p>
+        <h1>Que bom ter você <span>de volta</span></h1>
+        <p class="sub">Entre para ver seus matches e continuar a conversa.</p>
 
         <form id="login-form" novalidate>
           <div class="af-field">
@@ -72,7 +73,7 @@
             <label for="password">Senha</label>
             <div class="af-control">
               <svg class="af-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-              <input type="password" id="password" name="password" placeholder="Sua senha" autocomplete="current-password" required/>
+              <input type="password" id="password" name="password" placeholder="Digite sua senha" autocomplete="current-password" required/>
               <button type="button" class="toggle-pass" aria-label="Mostrar senha" data-toggle="password">
                 <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
@@ -88,7 +89,7 @@
             <button type="button" id="forgot-btn" class="forgot-link">Esqueceu a senha?</button>
           </div>
 
-          <button type="submit" class="btn-primary">Entrar</button>
+          <button type="submit" class="btn-primary">Entrar na minha conta</button>
           <div id="form-message" class="message" role="alert" hidden></div>
           <button type="button" id="resend-btn" class="btn-link" hidden>Reenviar e-mail de confirmação</button>
         </form>
