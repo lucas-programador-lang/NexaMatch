@@ -7,12 +7,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,900&display=swap">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=30">
   <link rel="stylesheet" href="auth.css?v=20261218b">
   <link rel="stylesheet" href="logo.css?v=30">
+  <link rel="stylesheet" href="login-rose.css?v=2">
+  <link rel="stylesheet" href="register-rose.css?v=1">
 </head>
-<body class="auth-page">
+<body class="auth-page login-rose">
   <div class="auth-bg" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div>
   <div class="auth-frame">
 
@@ -44,7 +46,7 @@
 
       <div class="stage-copy">
         <p class="stage-title">Apareça no mural.</p>
-        <p class="stage-text">Crie sua conta, monte seu perfil e comece a conhecer gente nova.</p>
+        <p class="stage-text">Monte seu perfil, curta quem combina com você e comece a conversa.</p>
       </div>
     </aside>
 
@@ -55,8 +57,8 @@
           <a class="is-active" aria-current="page">Criar conta</a>
         </div>
 
-        <h1>Criar conta</h1>
-        <p class="sub">Leva menos de um minuto.</p>
+        <h1>Sua história <span>começa aqui</span></h1>
+        <p class="sub">Crie sua conta em menos de um minuto.</p>
 
         <form id="register-form" novalidate>
           <div class="af-grid">
@@ -136,7 +138,7 @@
             </div>
             <p class="af-error" id="gender-error" hidden></p>
           </div>
-          <p class="af-note af-span"><svg class="af-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>O NexaMatch é só para maiores de 18 anos. Conferimos sua idade pela data de nascimento.</span></p>
+          <p class="af-note af-span"><svg class="af-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Só para maiores de 18 anos. Sua data de nascimento confirma sua idade.</span></p>
           <div class="af-field">
             <label for="password">Senha</label>
             <div class="af-control">
@@ -165,7 +167,7 @@
           </div>
           </div>
 
-          <button type="submit" class="btn-primary">Criar conta</button>
+          <button type="submit" class="btn-primary">Criar minha conta<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
           <div id="form-message" class="message" role="alert" hidden></div>
         </form>
       </section>
