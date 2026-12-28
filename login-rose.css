@@ -38,7 +38,7 @@ body.login-rose{--wine:#8E1843;--rose:#C2185B;--ink:#33071A;--soft:#74394D;--tex
 .login-rose .auth-card .message.success{background:#E5F6EC;color:#14532D;border-color:#9FD5B3}
 .login-rose :focus-visible{outline-color:#C2185B}
 @media (max-width:900px){body.login-rose{background:#FFFAFB}.login-rose .auth-frame{border:0;box-shadow:none}.login-rose .auth-panel{border-radius:28px 28px 0 0;margin-top:-22px;position:relative;z-index:4}}
-html:has(body.login-rose){background:#12060c;color-scheme:light}
-body.login-rose{background:radial-gradient(circle at 50% 46%,#c4667a40,transparent 42%),radial-gradient(circle at 4% 95%,#c4667a30,transparent 24%),#12060c fixed!important}
+html:has(body.login-rose){background:#1D0511;color-scheme:light}
+body.login-rose{background:radial-gradient(ellipse 60% 60% at 10% 6%,rgba(190,28,88,.62),transparent 70%),radial-gradient(ellipse 55% 65% at 94% 94%,rgba(232,72,128,.48),transparent 70%),radial-gradient(ellipse 40% 50% at 90% 8%,rgba(255,140,150,.22),transparent 70%),radial-gradient(ellipse 75% 70% at 50% 50%,rgba(142,24,67,.42),transparent 76%),linear-gradient(150deg,#330A1E,#1D0511 50%,#360A26) fixed!important}
 .login-rose .auth-card h1 span{font:inherit;background:none}
 @media (max-width:900px){body.login-rose{background:#FFFAFB!important}}
