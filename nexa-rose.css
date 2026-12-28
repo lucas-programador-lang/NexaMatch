@@ -1,0 +1,30 @@
+/* Perfil em rosé e vinho. Só muda o visual dentro de #page-perfil; carregar por último. */
+#page-perfil#page-perfil { --vinho:#4a0b22; --vinho2:#8e2a4c; --rose:#b8506f; --linha:#efd3d9; --claro:#fbe6e9; --texto:#3b0d20; --suave:#7a4555; }
+#page-perfil#page-perfil .me-page { background:linear-gradient(160deg,#f7e1e2,#e9bcc4)!important; color:var(--texto)!important; border-radius:28px; padding:16px; font-family:Figtree,sans-serif; }
+#page-perfil#page-perfil .me-page :is(h2,h3,h4,p,label,span,small,strong,b,li,div,em,i,a) { color:inherit!important; -webkit-text-fill-color:currentColor!important; text-shadow:none!important; }
+#page-perfil#page-perfil .me-page h3 { font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:1.7rem; color:var(--vinho)!important; }
+
+/* cartões */
+#page-perfil#page-perfil .me-page :is(.mp-card,.me-tabs,.me-step,.me-account,.me-save-bar) { background:#fffdfc!important; border:1px solid #fff!important; box-shadow:0 14px 34px rgba(92,15,42,.12)!important; border-radius:24px!important; }
+#page-perfil#page-perfil .me-page :is(.bio-card,.int-stage,.int-board,.sg-block,.ph-drop,.ph-tile,.ph-add,.pm-tips>div,.ac-hero,.ac-row-btn,.me-blocked,.blocked-item,.loc-verify,.me-tips) { background:#fff!important; border-color:var(--linha)!important; border-radius:18px!important; }
+
+/* campos */
+#page-perfil#page-perfil .me-page :is(.input-wrap,.int-field) { background:#fff!important; border:1px solid var(--linha)!important; border-radius:18px!important; box-shadow:0 6px 16px rgba(92,15,42,.07)!important; }
+#page-perfil#page-perfil .me-page :is(input,select,textarea) { color:var(--texto)!important; -webkit-text-fill-color:var(--texto)!important; background-color:transparent!important; }
+#page-perfil#page-perfil .me-page option { background:#fff; }
+#page-perfil#page-perfil .me-page ::placeholder { color:var(--suave)!important; -webkit-text-fill-color:var(--suave)!important; }
+#page-perfil#page-perfil .me-page :is(.input-wrap,.int-field):focus-within { border-color:var(--rose)!important; box-shadow:0 0 0 4px rgba(184,80,111,.18)!important; }
+#page-perfil#page-perfil .me-page svg { color:var(--vinho2); }
+
+/* botões e abas */
+#page-perfil#page-perfil .me-page button { border-radius:22px!important; }
+#page-perfil#page-perfil .me-page :is(.me-tab,.me-nav-btn,.btn-ghost,.ac-row-btn,.sg-tile,.me-chip,.chip,.bio-ideas button,.me-copy-link) { background:#fff!important; color:var(--vinho)!important; -webkit-text-fill-color:currentColor!important; border:1px solid var(--linha)!important; }
+#page-perfil#page-perfil .me-page :is(.me-tab.active,.btn-save,.btn-add,.int-pill,.sg-tile.on,.sg-tile.selected,.sg-tile[aria-pressed="true"]) { background:linear-gradient(135deg,var(--vinho2),var(--vinho))!important; border-color:transparent!important; color:#fff!important; }
+#page-perfil#page-perfil .me-page :is(.me-tab.active,.btn-save,.btn-add,.int-pill,.sg-tile.on,.sg-tile.selected,.sg-tile[aria-pressed="true"]) * { color:#fff!important; }
+#page-perfil#page-perfil .me-page :is(.mp-bar,.int-progress) { background:var(--claro)!important; }
+#page-perfil#page-perfil .me-page :is(.mp-bar i,.int-progress i,.pm-segs i.on) { background:linear-gradient(90deg,var(--rose),var(--vinho))!important; }
+
+/* áreas escuras: prévia e apagar conta */
+#page-perfil#page-perfil .me-page :is(.me-preview,.ac-danger) { background:linear-gradient(170deg,#8e2a4c,#4a0b22 60%,#2b0515)!important; border-color:transparent!important; color:#fff!important; border-radius:28px!important; }
+#page-perfil#page-perfil .me-page :is(.me-preview,.ac-danger) svg { color:#fff; }
+#page-perfil#page-perfil .me-page .ac-danger-btn { background:#fff!important; color:#a30f3c!important; -webkit-text-fill-color:#a30f3c!important; }
