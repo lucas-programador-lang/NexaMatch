@@ -1,0 +1,38 @@
+/* NexaMatch — cadastro em rosa e vinho (carregar depois de login-rose.css) */
+.login-rose .auth-stage{background:radial-gradient(ellipse 85% 42% at 50% 44%,rgba(255,82,140,.48),transparent 74%),radial-gradient(circle at 0 0,rgba(190,40,96,.55),transparent 55%),linear-gradient(160deg,#86164A,#560A30 46%,#250312)}
+.login-rose .auth-tabs{background:#F9DCE6}
+.login-rose .auth-tabs a.is-active{background:linear-gradient(105deg,#6D0F33,#B0184F 60%,#D6336C)}
+.login-rose .auth-card h1 span{display:inline;color:#C2185B;-webkit-text-fill-color:#C2185B}
+.login-rose .auth-card .af-label,.login-rose #register-form .af-label,.login-rose .strength span,.login-rose .af-hint{color:#4A0C25}
+.login-rose .af-help{color:#74394D}
+.login-rose .af-at,.login-rose .af-control:focus-within>.af-at{color:#C2185B}
+.login-rose .af-row select,.login-rose .af-country select,.login-rose .af-row select:hover,.login-rose .af-country select:hover{background-color:#fff;color:#33071A;border:1.5px solid #F0D3DC;border-radius:14px;box-shadow:0 10px 20px -16px rgba(92,15,46,.45);color-scheme:light}
+.login-rose .af-row select:hover,.login-rose .af-country select:hover{border-color:#D98BA5}
+.login-rose .af-row select:focus,.login-rose .af-country select:focus{border-color:#C2185B;box-shadow:0 0 0 4px rgba(194,24,91,.16)}
+.login-rose .af-row select option,.login-rose .af-country select option{background:#fff;color:#33071A}
+.login-rose .choice span,.login-rose .choice:hover span{background:#fff;color:#5C0F2E;border:1.5px solid #F0D3DC;border-radius:14px;font-weight:700;box-shadow:0 10px 20px -16px rgba(92,15,46,.45)}
+.login-rose .choice:hover span{border-color:#D98BA5}
+.login-rose .choice input:checked+span{color:#fff;border-color:transparent;background:linear-gradient(105deg,#6D0F33,#B0184F 60%,#D6336C)}
+.login-rose .choice input:focus-visible+span{outline-color:#C2185B}
+.login-rose .af-field.is-invalid .choice span,.login-rose .af-field.is-invalid select{border-color:#B3124A}
+.login-rose .strength i{background:#F0D3DC}
+.login-rose .strength[data-level="1"] i:nth-child(-n+1){background:#D9304F}
+.login-rose .strength[data-level="2"] i:nth-child(-n+2){background:#D98A1F}
+.login-rose .strength[data-level="3"] i:nth-child(-n+3){background:#1E8A5A}
+.login-rose .auth-card .af-note,.login-rose #register-form .af-note{background:#FDE4EC;border:1px solid #F6C9D8;color:#5C0F2E}
+.login-rose .af-note-icon{color:#B0184F}
+.login-rose .af-geo-link{min-height:36px;padding:0 14px;border:1px solid #F0D3DC;border-radius:99px;background:#fff;color:#A8154C;font-weight:700}
+.login-rose .af-geo-link:hover{color:#6D0F33;border-color:#D98BA5}
+.login-rose .auth-card #register-form .btn-primary{position:relative;height:54px;background:linear-gradient(105deg,#6D0F33 0%,#B0184F 52%,#E0407A 100%)}
+.login-rose .btn-arrow{position:absolute;right:7px;top:7px;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(58,6,28,.35)}
+.login-rose .btn-arrow svg{width:20px;height:20px;fill:none;stroke:#A3134B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.login-rose .btn-primary:disabled .btn-arrow{display:none}
+/* computador: formulário em duas colunas, como no design */
+@media (min-width:901px){
+  .login-rose .auth-frame{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);width:min(100%,72rem);max-width:72rem}
+  .login-rose .auth-panel{padding-left:2.5rem;padding-right:2.5rem}
+  .login-rose .auth-card:has(#register-form){max-width:38rem}
+  .login-rose #register-form .af-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .login-rose #register-form .af-grid>.af-span{grid-column:1/-1}
+}
+@media (min-width:901px){.login-rose .deck{scale:.84}.login-rose .pcard-1{--x:-68%}.login-rose .pcard-2{--x:68%}}
