@@ -34,15 +34,18 @@ body.nx-perfil #page-perfil > h1 { display: none; }
 .nx-capa { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 18px; border-radius: 24px; color: #fff; background: linear-gradient(170deg,#a83a60,#5c0f2a 55%,#2b0515); border: 1px solid rgba(240,195,184,.45); box-shadow: 0 18px 40px rgba(92,15,42,.14); }
 .nx-previa-titulo { align-self: flex-start; font-weight: 700; }
 #me-preview { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
-.nx-arco { position: relative; display: block; width: 220px; height: 290px; margin: 10px 0 14px; cursor: pointer; border: 1.5px solid #f0c3b8; outline: 1px solid rgba(240,195,184,.4); outline-offset: 9px; border-radius: 110px 110px 14px 14px; background: rgba(255,255,255,.08); }
-.nx-arco > span:first-child { display: block; text-align: center; font: 400 140px/290px 'DM Serif Display', Georgia, serif; }
-.nx-arco img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
-.nx-trocar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; white-space: nowrap; padding: 5px 12px; border-radius: 14px; background: rgba(44,5,21,.75); font-size: 12px; font-weight: 700; opacity: 0; transition: opacity .15s; }
-.nx-arco:hover .nx-trocar, .nx-arco:focus-within .nx-trocar { opacity: 1; }
-@media (hover: none) { .nx-trocar { opacity: 1; } }
-.nx-me .nx-remover { position: absolute; top: 18px; right: 18px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; background: transparent; color: #fff; font-size: 12px; }
+.nx-polaroid { position: relative; display: block; width: min(270px, 100%); box-sizing: border-box; padding: 11px 11px 40px; margin: 14px 0 16px; cursor: pointer; border-radius: 8px; background: linear-gradient(160deg,#fff,#fdeef2); transform: rotate(-2deg); box-shadow: 0 2px 4px rgba(28,3,13,.33), 0 22px 40px rgba(28,3,13,.5); }
+.nx-polaroid::before { content: ""; position: absolute; left: 50%; top: -11px; width: 88px; height: 24px; margin-left: -44px; transform: rotate(3deg); background: linear-gradient(90deg,rgba(243,196,207,.85),rgba(251,221,227,.85),rgba(243,196,207,.85)); box-shadow: 0 1px 3px rgba(58,10,28,.25); }
+.nx-polaroid img { width: 100%; height: 230px; object-fit: cover; border-radius: 3px; display: block; }
+.nx-polaroid > span { display: block; text-align: center; border-radius: 3px; background: #7a1c42; color: #fff; font: 400 120px/230px 'DM Serif Display', Georgia, serif; }
+.nx-acoes { align-self: stretch; display: flex; gap: 10px; margin-top: 8px; }
+.nx-me .nx-trocar { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 24px; cursor: pointer; background: linear-gradient(180deg,#fff,#ffd9e4); color: #4a1026; font-size: 15px; font-weight: 700; box-shadow: 0 8px 20px rgba(28,3,13,.4); }
+.nx-me .nx-trocar svg { width: 20px; height: 20px; }
+.nx-me .nx-remover { min-height: 48px; padding: 0 20px; border: 1px solid rgba(244,169,189,.5); border-radius: 24px; background: rgba(255,255,255,.08); color: #fff; font-size: 15px; font-weight: 700; }
 .nx-me .nx-nome { align-self: stretch; color: #fff; font: 400 34px/42px 'DM Serif Display', Georgia, serif; overflow-wrap: anywhere; }
+.nx-me .nx-nome em { font: inherit; color: #ff9dbb; }
 .nx-cidade { align-self: stretch; }
+.nx-cidade svg { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; color: #ff9dbb; }
 .nx-previa-bio { align-self: stretch; color: #f1dde1; font-style: italic; font-size: 13px; line-height: 16px; max-height: 32px; overflow: hidden; overflow-wrap: anywhere; }
 .nx-prog { align-self: stretch; display: flex; align-items: center; gap: 14px; min-height: 86px; padding: 10px 16px; border-radius: 24px; background: linear-gradient(135deg,#fffdfc,#fbe6e6); border: 1px solid #f0c3b8; box-shadow: 0 14px 30px rgba(20,0,8,.35); color: #3b0d20; }
 .nx-anel { --p: 0; flex: none; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(closest-side,#fffdfc 76%,transparent 78%), conic-gradient(#8e2a4c calc(var(--p) * 1%), #f1d3d6 0); }
@@ -196,7 +199,9 @@ body.nx-perfil:has(.nx-me:not([data-tab="me-account"])) .nx-unsaved { display: n
     .nx-capa > * { position: absolute; }
     .nx-previa-titulo { left: 26px; top: 22px; }
     #me-preview { position: static; display: block; }
-    .nx-arco { position: absolute; left: 100px; top: 68px; margin: 0; }
+    .nx-polaroid { position: absolute; left: 75px; top: 68px; margin: 0; width: 270px; }
+    .nx-acoes { position: absolute; top: 14px; right: 18px; margin: 0; gap: 8px; }
+    .nx-me .nx-trocar, .nx-me .nx-remover { min-height: 32px; padding: 0 12px; font-size: 12px; white-space: nowrap; box-shadow: none; }
     .nx-me .nx-nome { position: absolute; left: 28px; top: 382px; width: 370px; max-height: 84px; overflow: hidden; }
     .nx-cidade { position: absolute; left: 28px; top: 490px; width: 370px; }
     .nx-previa-bio { position: absolute; left: 28px; top: 518px; width: 370px; height: 32px; }
