@@ -41,3 +41,23 @@
 #page-perfil#page-perfil .me-page .me-save-bar { background:#fffdfc!important; margin-bottom:8px; padding:12px 16px!important; }
 /* prévia: o corpo do celular continua vinho, com texto claro */
 #page-perfil#page-perfil .me-page .me-preview .pv-body { background:#35071a!important; color:#fff!important; }
+
+/* ---- disposição do protótipo (telas largas) ---- */
+@media (min-width:1100px) {
+  #page-perfil#page-perfil .me-page .me-layout { display:grid!important; grid-template-columns:400px minmax(0,1fr)!important; grid-template-rows:auto auto 1fr!important; grid-template-areas:"previa abas" "previa corpo" "progresso corpo"!important; gap:16px 32px!important; padding:24px 32px!important; max-width:1420px; margin:0 auto; align-items:start; }
+  #page-perfil#page-perfil .me-page :is(.me-side,.me-grid) { display:contents!important; }
+  #page-perfil#page-perfil .me-page .me-preview-col { grid-area:previa; position:static!important; width:auto!important; height:auto!important; padding:22px!important; border-radius:28px; border:0!important; text-align:center; background:linear-gradient(165deg,#d46d8a,#7a1f45 55%,#35071c)!important; color:#fff!important; box-shadow:0 24px 50px rgba(92,15,42,.3); }
+  #page-perfil#page-perfil .me-page .me-preview-col svg { color:#fff; }
+  #page-perfil#page-perfil .me-page .me-preview { max-width:300px; margin:14px auto!important; background:transparent!important; box-shadow:none!important; }
+  #page-perfil#page-perfil .me-page .me-preview .pv-photo { border-radius:150px 150px 24px 24px!important; overflow:hidden; border:1.5px solid #f0c3b8; }
+  #page-perfil#page-perfil .me-page .me-preview .pv-photo :is(::before,::after), #page-perfil#page-perfil .me-page .me-preview .pv-photo::before, #page-perfil#page-perfil .me-page .me-preview .pv-photo::after, #page-perfil#page-perfil .me-page .me-preview .pv-shade::before, #page-perfil#page-perfil .me-page .me-preview .pv-shade::after { display:none!important; }
+  #page-perfil#page-perfil .me-page .me-preview .pv-title { padding-bottom:1rem!important; }
+  #page-perfil#page-perfil .me-page .me-preview .pv-body { background:transparent!important; }
+  #page-perfil#page-perfil .me-page .me-side .mp-card { grid-area:progresso; margin:0!important; }
+  #page-perfil#page-perfil .me-page .me-side .me-tabs { grid-area:abas; display:grid!important; grid-template-columns:repeat(5,1fr); gap:4px; margin:0!important; padding:8px!important; background:#fffdfc!important; border-radius:30px!important; box-shadow:0 10px 26px rgba(92,15,42,.1)!important; }
+  #page-perfil#page-perfil .me-page .me-side .me-tabs::before { display:none!important; }
+  #page-perfil#page-perfil .me-page .me-side .me-tab { justify-content:center; gap:8px; margin:0!important; padding:10px 6px!important; border-color:transparent!important; white-space:nowrap; }
+  #page-perfil#page-perfil .me-page :is(.me-col,.me-grid>.me-account) { grid-area:corpo; min-width:0; width:100%; max-width:none!important; margin:0!important; padding:0!important; }
+  #page-perfil#page-perfil .me-page .me-step.me-step-v2 { margin:0!important; padding:28px 40px!important; }
+  #page-perfil#page-perfil .me-page .pm-meta { display:none!important; }
+}
