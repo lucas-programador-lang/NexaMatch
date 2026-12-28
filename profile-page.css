@@ -256,5 +256,8 @@
 #profile-detail .pf-round.pf-danger,
 #profile-detail .pf-round.pf-chat,
 #profile-detail .pf-round.pf-locked { border: 1px solid #fff; background: linear-gradient(160deg, #ffffff, #ffdbe7); box-shadow: 0 0 0 5px rgba(255,143,179,.16), 0 10px 22px rgba(0,0,0,.4); }
-#profile-detail .pf-round > svg.nx-ico { width: 2.5rem; height: 2.5rem; }
-#profile-detail .pf-like > svg.nx-ico { width: 3rem; height: 3rem; }
+#profile-detail .pf-round > svg.pfi-ico { width: 2.5rem; height: 2.5rem; }
+#profile-detail .pf-like > svg.pfi-ico { width: 3rem; height: 3rem; }
+#profile-detail .pf-round.pf-like,
+#profile-detail .pf-round.pf-like:hover,
+#profile-detail .pf-round.pf-like.liked { border: 2px solid #ffd0df; background: linear-gradient(155deg, #f7689b, #d92c6a 55%, #a30f49); box-shadow: 0 0 0 7px rgba(255,143,179,.2), 0 12px 30px rgba(232,68,122,.5), inset 0 3px 8px rgba(255,255,255,.28); }
