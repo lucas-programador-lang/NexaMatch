@@ -1747,6 +1747,7 @@ function changePage(pageId, element) {
 }
 
 function goToPage(pageId, element, fromHistory = false) {
+    if (pageId !== 'perfil') closeSavedCard();
     currentProfileId = null;
     setTimeout(() => syncUnsavedBar(Boolean(document.getElementById('me-name-input')) && isProfileDirty()), 0);
 
@@ -3918,7 +3919,7 @@ async function doSaveProfile(auto) {
     myProfile = { ...next, username: typedUser, locationVerified: myProfile.locationVerified, interestedIn: [...myProfile.interestedIn] };
     renderMatches(); // atualiza a sua foto nos cards de match
     updateUsernameHint();
-    if (!auto) { showToast('Perfil salvo!'); flashSaved(); }
+    if (!auto) { showSavedCard(); flashSaved(); }
     updateProfileSummary();
 }
 
@@ -4006,15 +4007,85 @@ function buildNxToast({ title, text, buttons }) {
     return box;
 }
 
+// ----- Cartão "Falta só salvar" / "Perfil salvo" -----
+const HEART_PATH = 'M12 21S3 15 3 8.8C3 6 5.1 4 7.7 4c1.8 0 3.4 1 4.3 2.5C12.9 5 14.5 4 16.3 4 18.9 4 21 6 21 8.8 21 15 12 21 12 21Z';
+
+function buildProfileCard({ variant, title, text, buttons }) {
+    const icon = variant === 'saved'
+        ? '<path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/>'
+        : `<path fill="currentColor" d="${HEART_PATH}"/>`;
+    const hearts = [1, 2, 3, 4].map(n => `<svg class="nx-card-heart h${n}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${HEART_PATH}"/></svg>`).join('');
+    const box = document.createElement('div');
+    box.className = `nx-card nx-card-${variant}`;
+    box.setAttribute('role', 'status');
+    box.innerHTML = `
+        <span class="nx-card-badge"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></span>
+        ${hearts}
+        <strong>${escapeHtml(title)}</strong>
+        <p>${escapeHtml(text)}</p>`;
+    buttons.forEach(({ label, primary, onClick }) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = primary ? 'nx-card-btn primary' : 'nx-card-btn';
+        button.textContent = label;
+        button.addEventListener('click', onClick);
+        box.appendChild(button);
+    });
+    document.body.appendChild(box);
+    return box;
+}
+
+let savedCard = null;
+let savedCardTimer = null;
+
+function closeSavedCard() {
+    clearTimeout(savedCardTimer);
+    const card = savedCard;
+    savedCard = null;
+    if (!card) return;
+    card.classList.remove('show');
+    setTimeout(() => card.remove(), 300);
+}
+
+function showSavedCard() {
+    closeSavedCard();
+    savedCard = buildProfileCard({
+        variant: 'saved',
+        title: 'Perfil salvo!',
+        text: 'Ficou lindo. Suas mudanças já estão no ar.',
+        buttons: [
+            { label: 'Descobrir pessoas', primary: true, onClick: () => { closeSavedCard(); goToPage('descobrir', navLinkFor('descobrir')); } },
+            { label: 'Ver meu perfil', onClick: () => { closeSavedCard(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        ]
+    });
+    const card = savedCard;
+    requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('show')));
+    savedCardTimer = setTimeout(closeSavedCard, 8000);
+}
+
+function discardProfileChanges() {
+    discardDraft();
+    draftInterests = [...myProfile.interests];
+    draftPhoto = myProfile.photo;
+    draftPhotos = [...myProfile.photos];
+    renderMyProfile();
+    updateUsernameHint();
+}
+
 function syncUnsavedBar(dirty) {
+    if (dirty) closeSavedCard();
     const onProfile = Boolean(document.getElementById('me-name-input'))
         && document.getElementById('page-perfil')?.style.display === 'block';
     const visible = Boolean(dirty && onProfile);
     if (visible && !unsavedBar) {
-        unsavedBar = buildNxToast({
-            title: 'Alterações não salvas',
-            text: 'Toque em salvar para guardar seu perfil.',
-            buttons: [{ label: 'Salvar perfil', primary: true, onClick: () => saveProfileForm(null) }]
+        unsavedBar = buildProfileCard({
+            variant: 'pending',
+            title: 'Falta só salvar',
+            text: 'Salve para suas mudanças aparecerem no seu perfil.',
+            buttons: [
+                { label: 'Salvar perfil', primary: true, onClick: () => saveProfileForm(null) },
+                { label: 'Descartar mudanças', onClick: () => { discardProfileChanges(); syncUnsavedBar(isProfileDirty()); } }
+            ]
         });
     }
     if (unsavedBar) requestAnimationFrame(() => unsavedBar.classList.toggle('show', visible));
@@ -4104,12 +4175,7 @@ function showDraftRestoredNotice() {
             { label: 'Ver e salvar', primary: true, onClick: () => { close(); document.querySelector('nav a[onclick*="perfil"]')?.click(); } },
             { label: 'Descartar', onClick: () => {
                 close();
-                discardDraft();
-                draftInterests = [...myProfile.interests];
-                draftPhoto = myProfile.photo;
-                draftPhotos = [...myProfile.photos];
-                renderMyProfile();
-                updateUsernameHint();
+                discardProfileChanges();
             } }
         ]
     });

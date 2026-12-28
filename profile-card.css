@@ -1,0 +1,37 @@
+/* Cartões "Falta só salvar" e "Perfil salvo" */
+.nx-card {
+    position: fixed; z-index: 1200; left: 50%;
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    width: min(390px, calc(100% - 24px)); box-sizing: border-box;
+    padding: 56px 20px 14px; border-radius: 32px; border: 1px solid #ffb3c7;
+    background: #fff8f9; color: #5a0f2c; text-align: center;
+    box-shadow: 0 20px 44px rgba(42, 4, 20, .65);
+    opacity: 0; visibility: hidden; transform: translate(-50%, 20px);
+    transition: opacity .25s, transform .25s, visibility .25s;
+}
+.nx-card.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nx-card strong { display: block; font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.2; }
+.nx-card p { margin: 6px 0 18px; font-size: 15px; line-height: 1.45; color: #7d3f55; }
+.nx-card-badge {
+    position: absolute; left: 50%; top: -44px; margin-left: -44px;
+    width: 88px; height: 88px; box-sizing: border-box; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #c21f5b; border: 6px solid #fff0f3; color: #fff;
+}
+.nx-card-badge svg { width: 44px; height: 44px; }
+.nx-card-heart { position: absolute; color: #ff5c8a; }
+.nx-card-heart.h1 { left: 54px; top: 20px; width: 22px; height: 22px; }
+.nx-card-heart.h2 { left: 96px; top: 44px; width: 12px; height: 12px; }
+.nx-card-heart.h3 { right: 82px; top: 40px; width: 14px; height: 14px; }
+.nx-card-heart.h4 { right: 48px; top: 14px; width: 24px; height: 24px; }
+.nx-card-btn {
+    display: block; width: 100%; min-height: 44px; margin-top: 4px;
+    border: 0; border-radius: 999px; background: transparent;
+    color: #7d3f55; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.nx-card-btn.primary { min-height: 54px; margin-top: 0; background: #c21f5b; color: #fff; font-size: 17px; box-shadow: 0 8px 20px rgba(194, 31, 91, .4); }
+.nx-card-saved { background: #4a0b25; border-color: #ff8fb1; color: #fff; }
+.nx-card-saved p, .nx-card-saved .nx-card-btn { color: #ffd3de; }
+.nx-card-saved .nx-card-badge { background: #ff5c8a; color: #4a0b25; }
+.nx-card-saved .nx-card-btn.primary { background: #fff0f3; color: #5a0f2c; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .nx-card { transition: none; } }

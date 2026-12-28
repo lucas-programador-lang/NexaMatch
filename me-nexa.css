@@ -178,7 +178,8 @@ body .nx-me .nx-salvar { width: 184px; border: 0; background: linear-gradient(13
 .nx-me[data-tab="me-account"] .nx-rodape { display: none; }
 
 /* o rodapé já tem "Salvar perfil": o aviso flutuante só aparece na aba Conta */
-body.nx-perfil:has(.nx-me:not([data-tab="me-account"])) .nx-unsaved { display: none !important; }
+body.nx-perfil:has(.nx-me:not([data-tab="me-account"])) .nx-unsaved,
+body.nx-perfil:has(.nx-me:not([data-tab="me-account"])) .nx-card-pending { display: none !important; }
 
 /* ===== celular ===== */
 @media (max-width: 899px) {
