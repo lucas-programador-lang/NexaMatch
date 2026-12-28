@@ -1640,7 +1640,7 @@ function renderProfileDetail(id) {
                         <h2 class="pf-name">${profile.name}${profile.age ? `<span class="pf-age">, ${profile.age}</span>` : ''}</h2>
                         <div class="pf-meta">
                             <span class="pf-place">${placeHtml(profile)}</span>
-                            ${isMatch(id) ? `<span class="pf-match"><span class="pf-match-ico">${ico.heart}</span>Match</span>` : ''}
+                            ${isMatch(id) ? `<span class="pf-match"><span class="pf-match-ico" aria-hidden="true"></span><span class="pf-match-text"><b>Deu <em>Match!</em></b><small>Vocês se curtiram</small></span></span>` : ''}
                         </div>
                     </div>
 

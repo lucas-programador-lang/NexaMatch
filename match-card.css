@@ -1,0 +1,28 @@
+/* NexaMatch — match-card.css: cartão "Deu Match!" do perfil. Vem depois do profile-page.css. */
+html:root body #profile-detail#profile-detail .pf-match {
+    position: relative !important; display: flex !important; align-items: center !important; gap: 0.85rem !important;
+    flex: 0 0 auto !important; width: min(100%, 19rem) !important; height: auto !important; box-sizing: border-box !important;
+    margin: 0.6rem 5px 5px !important; padding: 0.55rem 1.2rem 0.55rem 0.6rem !important;
+    border: 2px solid #fff !important; border-radius: 999px !important;
+    background: linear-gradient(120deg, #ffffff 30%, #ffd3e3) !important;
+    box-shadow: 0 0 0 5px rgba(232,62,130,.3), 0 14px 34px rgba(232,62,130,.5) !important;
+}
+html:root body #profile-detail#profile-detail .pf-match::after {
+    content: '' !important; position: absolute !important; top: -9px; right: 8px; width: 20px; height: 20px;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%200%209.8%206.2%2016%208%209.8%209.8%208%2016%206.2%209.8%200%208%206.2%206.2Z%22%20fill%3D%22%23ffd27a%22/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none;
+}
+html:root body #profile-detail#profile-detail .pf-match .pf-match-ico {
+    flex: none !important; width: 4rem !important; height: 4rem !important; box-sizing: border-box !important;
+    border: 3px solid #fff !important; border-radius: 50% !important;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2021.3C6.3%2018.1%201.8%2013.9%201.8%208.9%201.8%205.5%204.3%203%207.4%203c2%200%203.7%201%204.6%202.6C12.9%204%2014.6%203%2016.6%203c3.1%200%205.6%202.5%205.6%205.9%200%205-4.5%209.2-10.2%2012.4Z%22%20fill%3D%22%23fff%22/%3E%3Cellipse%20cx%3D%227%22%20cy%3D%227.2%22%20rx%3D%222.2%22%20ry%3D%221.2%22%20transform%3D%22rotate%28-38%207%207.2%29%22%20fill%3D%22%23ffc2d8%22/%3E%3Cpath%20d%3D%22M2.6%2011.8H7.6L9.4%208.3l3%207.5%202.2-4h6.6%22%20fill%3D%22none%22%20stroke%3D%22%23d6336c%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center / 68% no-repeat, radial-gradient(circle at 30% 25%, #ff8fb8, #e82c6f 50%, #97093f) !important;
+    box-shadow: 0 6px 14px rgba(163,13,71,.45) !important;
+}
+html:root body #profile-detail#profile-detail .pf-match .pf-match-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.15; }
+html:root body #profile-detail#profile-detail .pf-match .pf-match-text b {
+    padding-bottom: 7px; white-space: nowrap;
+    font: italic 800 1.65rem/1.15 'Playfair Display', Georgia, serif !important;
+    color: #3d0b22 !important; -webkit-text-fill-color: #3d0b22 !important;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20150%207%22%3E%3Cpath%20d%3D%22M3%205C45%201%20100%201%20147%203%22%20fill%3D%22none%22%20stroke%3D%22%23e82c6f%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") left bottom / 100% 7px no-repeat;
+}
+html:root body #profile-detail#profile-detail .pf-match .pf-match-text em { font: inherit !important; color: #b3124f !important; -webkit-text-fill-color: #b3124f !important; }
+html:root body #profile-detail#profile-detail .pf-match .pf-match-text small { margin-top: 2px; font: 700 0.8rem 'Figtree', sans-serif !important; color: #6d2745 !important; }
