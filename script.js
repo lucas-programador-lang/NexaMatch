@@ -1356,10 +1356,10 @@ function renderMatches() {
         <article class="mr-card">
             <div class="mr-hero"><span>${heart}</span>Deu match!<span>${heart}</span></div>
             <div class="mr-avatars">
-                ${safePhoto(myProfile.photo)
+                <span class="mr-ring">${safePhoto(myProfile.photo)
                     ? `<img class="mr-av mr-you" src="${safePhoto(myProfile.photo)}" alt="Sua foto" draggable="false" onerror="this.outerHTML='<span class=&quot;mr-av mr-you&quot;>Você</span>'">`
-                    : '<span class="mr-av mr-you">Você</span>'}
-                <img class="mr-av" src="${profile.photo}" alt="Foto de ${profile.name}" draggable="false">
+                    : '<span class="mr-av mr-you">Você</span>'}<svg class="mr-drop" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#f4bda8" stroke="#8d4a45" stroke-width="2"/><path d="M17 6l9 11-9 11-9-11z" fill="#ff6a98"/><path d="M17 6l9 11h-9z" fill="#ffc2d4"/></svg><i class="mr-star" aria-hidden="true"></i><i class="mr-star small" aria-hidden="true"></i></span>
+                <span class="mr-ring"><img class="mr-av" src="${profile.photo}" alt="Foto de ${profile.name}" draggable="false"><svg class="mr-drop" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#f4bda8" stroke="#8d4a45" stroke-width="2"/><path d="M17 6l9 11-9 11-9-11z" fill="#ff6a98"/><path d="M17 6l9 11h-9z" fill="#ffc2d4"/></svg><i class="mr-star" aria-hidden="true"></i><i class="mr-star small" aria-hidden="true"></i></span>
                 <span class="mr-badge mr-gem">${gemSmall}</span>
             </div>
             <h3>${profile.name}${profile.age ? `, ${profile.age}` : ''}</h3>
