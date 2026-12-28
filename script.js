@@ -3278,7 +3278,7 @@ function renderMyProfile() {
                     <button type="button" class="nx-voltar" onclick="meStep(-1)">← Voltar</button>
                     <div class="nx-salvo"><p id="me-save-status" aria-live="polite">Tudo salvo</p><small id="me-save-sub">Seu perfil está atualizado</small></div>
                     <button type="button" class="nx-prox" onclick="meStep(1)"><span id="nx-prox-texto"></span><i>→</i></button>
-                    <button type="submit" form="nx-form" class="btn-save nx-salvar">${meIcon('heart')}Salvar perfil</button>
+                    <button type="submit" form="nx-form" class="btn-save nx-salvar"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M12 21S2.5 15.2 2.5 8.6C2.5 5.5 4.9 3.5 7.6 3.5c1.9 0 3.5 1 4.4 2.5.9-1.5 2.5-2.5 4.4-2.5 2.7 0 5.1 2 5.1 5.1C21.5 15.2 12 21 12 21z"/><path fill="none" stroke="#8e1f45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M8 11.2l2.7 2.7 5.3-5.4"/></svg>Salvar perfil</button>
                 </footer>
             </div>
         </div>
