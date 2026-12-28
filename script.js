@@ -2443,7 +2443,17 @@ function updateThread() {
         </div>`;
     }).join('');
 
-    thread.innerHTML = html;
+    // troca só os balões que mudaram (redesenhar tudo fazia a conversa piscar)
+    const molde = document.createElement('template');
+    molde.innerHTML = html;
+    const novos = Array.from(molde.content.children);
+    const chave = el => el.outerHTML.replace(/\s*\b(is-new|just-seen)\b/g, '').replace(/\s+"/g, '"');
+    novos.forEach((novo, i) => {
+        const atual = thread.children[i];
+        if (!atual) thread.appendChild(novo);
+        else if (chave(atual) !== chave(novo)) atual.replaceWith(novo);
+    });
+    while (thread.children.length > novos.length) thread.lastElementChild.remove();
     thread.scrollTop = thread.scrollHeight;
 
     threadRenderedFor = currentChatId;
