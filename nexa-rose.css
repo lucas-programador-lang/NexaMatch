@@ -28,3 +28,16 @@
 #page-perfil#page-perfil .me-page :is(.me-preview,.ac-danger) { background:linear-gradient(170deg,#8e2a4c,#4a0b22 60%,#2b0515)!important; border-color:transparent!important; color:#fff!important; border-radius:28px!important; }
 #page-perfil#page-perfil .me-page :is(.me-preview,.ac-danger) svg { color:#fff; }
 #page-perfil#page-perfil .me-page .ac-danger-btn { background:#fff!important; color:#a30f3c!important; -webkit-text-fill-color:#a30f3c!important; }
+
+/* ---- fundos escuros do tema antigo ---- */
+#page-perfil#page-perfil .me-page { padding:0; overflow:clip; }
+#page-perfil#page-perfil .me-page :is(.me-layout,.me-side,.me-grid,.me-col,.me-form,.me-preview-col) { background:transparent!important; border-color:rgba(92,15,42,.14)!important; }
+#page-perfil#page-perfil .me-page .me-side .me-tabs { background:transparent!important; border:0!important; box-shadow:none!important; }
+#page-perfil#page-perfil .me-page .me-step.me-step-v2 { padding:22px 24px 24px!important; margin-top:16px; }
+#page-perfil#page-perfil .me-page .me-step-head { background:transparent!important; }
+#page-perfil#page-perfil .me-page :is(.me-step-head>i,.me-step-state,.me-count,.pm-tips i,.ac-emoji,.ac-danger-ico,.ph-add-ico,.ph-add) { background:var(--claro)!important; border-color:var(--linha)!important; color:var(--vinho2)!important; }
+#page-perfil#page-perfil .me-page .pm-segs i:not(.on) { background:#f1d3d8!important; }
+#page-perfil#page-perfil .me-page .me-locked-note { background:var(--claro)!important; border:1px solid var(--linha)!important; border-radius:16px!important; color:var(--vinho)!important; -webkit-text-fill-color:currentColor!important; opacity:1!important; }
+#page-perfil#page-perfil .me-page .me-save-bar { background:#fffdfc!important; margin-bottom:8px; padding:12px 16px!important; }
+/* prévia: o corpo do celular continua vinho, com texto claro */
+#page-perfil#page-perfil .me-page .me-preview .pv-body { background:#35071a!important; color:#fff!important; }
