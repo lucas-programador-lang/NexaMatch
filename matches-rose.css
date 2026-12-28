@@ -59,3 +59,7 @@ img.mr-av:not(.mr-you){margin-left:-8px}
 @media(prefers-reduced-motion:reduce){.mr .mr-beat{animation:none}.mr .mr-quase button{transition:none}}
 .mr .mr-quase h3 em{font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important}
 .mr .mr-quase .mr-cancel{display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* Cartão "Deu match!": coração lapidado no selo */
+html:root body .mr-card .mr-avatars .mr-gem{background:#fff!important}
+html:root body .mr-card .mr-avatars .mr-gem svg{width:24px!important;height:23px!important}
