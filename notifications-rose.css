@@ -158,3 +158,12 @@ body:has(#page-notificacoes:not([style*="none"])) > header { background: #1a0a11
 #notifications-content .nt-btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #notifications-content .nt-btn svg .nt-soft { fill: currentColor; fill-opacity: .28; }
 @media (prefers-reduced-motion: reduce) { #notifications-content .nt-title strong { animation: none; } }
+
+/* joia rosa no selo "Novo match" */
+#notifications-content .nt-item.is-match .nt-kind { gap: .45rem; min-height: 2.4rem; padding: 0 1rem 0 .6rem; background: linear-gradient(135deg, #8e1350, #5a0c38); box-shadow: 0 0 0 1.5px #ff9dbb, 0 0 20px rgba(236,58,126,.6); }
+#notifications-content .nt-item .nt-kind svg.nt-gem { width: 1.7rem; height: 1.7rem; flex: none; overflow: visible; }
+
+/* selo verificado rosa (igual ao do perfil) */
+#notifications-content .nt-place .loc-verified { display: inline-flex; margin-left: .5rem; color: #fff; background: none; border: 0; box-shadow: none; }
+#notifications-content .nt-place .loc-verified svg { width: 1.45rem; height: 1.45rem; stroke-width: 2.8; color: #fff; filter: drop-shadow(0 2px 6px rgba(240,82,138,.65)); overflow: visible; }
+#notifications-content .nt-place .loc-verified .seal { fill: #e63d7c; stroke: #ffc4d4; stroke-width: 1.2; }
