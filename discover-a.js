@@ -74,6 +74,9 @@ addEventListener('DOMContentLoaded', () => {
             target?.scrollIntoView({ block: 'center' });
             (target?.nextElementSibling?.querySelector('.cf-btn') || target)?.focus();
         };
+        const icon = paths => '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg></i>';
+        city.innerHTML = icon('<path d="M3 11v10l6-2 6 2 6-2V11M9 14v5M15 14v7"/><path fill="currentColor" d="M12 14s-5-4.500-5-8a5 5 0 0 1 10 0c0 3.500-5 8-5 8z"/><circle cx="12" cy="6" r="1.6" fill="#fff" stroke="none"/>') + 'Mudar cidade';
+        clear.innerHTML = icon('<path d="M4 6h16M4 12h16M4 18h16"/><g fill="#fff"><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="15" cy="18" r="2.4"/></g>') + '<span>Limpar filtros</span>';
         end.append(city, clear);
     }
 
