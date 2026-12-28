@@ -244,3 +244,6 @@
 }
 #profile-detail .pf-photo .pf-thumb { background: #5c1a35 !important; }
 #profile-detail .pf-name .pf-age { font-family: inherit; }
+/* sem foto: a letra preenche a moldura inteira, sem faixas */
+#profile-detail .pf-letter .ph-main { object-fit: cover !important; }
+#profile-detail .pf-letter .ph-bg { display: none; }
