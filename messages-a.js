@@ -23,33 +23,47 @@
             '<path fill="url(#' + id + ')" d="M12 21C7 17.500 2.500 13.800 2.500 9.200 2.500 6.200 4.800 4 7.600 4c1.900 0 3.500 1 4.400 2.600C12.900 5 14.500 4 16.400 4c2.800 0 5.100 2.200 5.100 5.200 0 4.600-4.500 8.300-9.500 11.800z"/><ellipse cx="7.200" cy="7.600" rx="2.300" ry="1.400" transform="rotate(-35 7.200 7.600)" fill="#fff" opacity=".8"/></svg></span>';
     }
 
-    // Coração lapidado (o mesmo do aviso de match)
-    function gem() {
-        var H = 'M50 88C38 82 7 60 7 33C7 18 17 9 30 9C39 9 46 14 50 22C54 14 61 9 70 9C83 9 93 18 93 33C93 60 62 82 50 88Z';
-        var f = [['#d3155c','0,0 100,0 100,100 0,100'],['#ffd3e0','0,0 30,0 30,26 0,40'],['#ff8fb1','30,0 50,22 30,26'],['#ff9dbb','30,26 50,22 70,26 74,47 50,54 26,47'],
-            ['#ffb6cc','30,26 50,22 50,54 26,47'],['#ffc4d6','50,22 70,0 70,26'],['#f2477f','70,0 100,0 100,40 70,26'],['#ef3a77','0,40 30,26 26,47'],
-            ['#c70f52','100,40 70,26 74,47'],['#f4447f','26,47 50,54 50,95'],['#c30d50','50,54 74,47 50,95'],['#9d0640','74,47 100,40 100,100 50,95']];
-        return '<span class="ma-gem"><svg viewBox="-6 -8 112 108" aria-hidden="true"><defs><clipPath id="ma-gem-clip"><path d="' + H + '"/></clipPath></defs><g clip-path="url(#ma-gem-clip)">' +
-            f.map(function (p) { return '<polygon fill="' + p[0] + '" points="' + p[1] + '"/>'; }).join('') +
-            '</g><path d="' + H + '" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M86 -6Q88 8 101 10Q88 12 86 26Q84 12 71 10Q84 8 86 -6Z" fill="#fff"/></svg></span>';
+    // Aro cravejado (desenho em SVG, escala junto com a bolha)
+    var paveN = 0;
+    function pave(size, n, r, dot) {
+        var id = 'ma-pv' + (++paveN), c = size / 2, stones = '';
+        for (var i = 0; i < n; i++) {
+            var a = 2 * Math.PI * i / n;
+            stones += '<use href="#' + id + 'g" x="' + (c + r * Math.cos(a)).toFixed(1) + '" y="' + (c + r * Math.sin(a)).toFixed(1) + '"/>';
+        }
+        return '<svg class="ma-pave" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true"><defs><radialGradient id="' + id + '" cx=".35" cy=".3">' +
+            '<stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#ffe4ee"/><stop offset="1" stop-color="#c9829a"/></radialGradient>' +
+            '<g id="' + id + 'g"><circle r="' + (dot + 1) + '" fill="#8d4a45"/><circle r="' + dot + '" fill="url(#' + id + ')"/></g></defs>' + stones + '</svg>';
     }
 
-    // Bolha com anel de cristal; sem foto, mostra o texto
-    function bubble(src, fallback) {
-        var av = document.createElement('span');
-        av.className = 'ma-av';
-        var inner = document.createElement('span');
+    // Medalhão cravejado com o coração lapidado
+    function gem() {
+        var heart = '<svg class="ma-heartgem" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88L4 40V18L20 3h18l12 14L62 3h18l16 15v22z" fill="#e8336d"/>' +
+            '<path d="M4 18L20 3h18l12 14-22 12z" fill="#ffc2d4"/><path d="M50 17L62 3h18l16 15-24 11z" fill="#ff8fb1"/>' +
+            '<path d="M28 29l22-12 22 12-22 14z" fill="#ff6a98"/><path d="M4 40l24-11 22 59zM96 40L72 29 50 88z" fill="#c4154f"/><path d="M50 43v45L28 29z" fill="#f2497f"/></svg>';
+        return '<span class="ma-gem">' + pave(120, 26, 52, 2.6) + heart + '</span>';
+    }
+
+    // Bolha Joia rosé: aro cravejado, pedra na base, estrelas e nome
+    function bubble(src, fallback, name) {
+        var box = document.createElement('span');
+        box.className = 'ma-person';
+        box.innerHTML = '<span class="ma-ring"><span class="ma-av"><span></span>' + pave(236, 44, 109, 4.6) + '</span>' +
+            '<svg class="ma-drop" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#f4bda8" stroke="#8d4a45" stroke-width="2"/>' +
+            '<path d="M17 6l9 11-9 11-9-11z" fill="#ff6a98"/><path d="M17 6l9 11h-9z" fill="#ffc2d4"/></svg>' +
+            '<i class="ma-star" aria-hidden="true"></i><i class="ma-star small" aria-hidden="true"></i></span><span class="ma-name"></span>';
+        var inner = box.querySelector('.ma-av > span');
+        box.querySelector('.ma-name').textContent = name;
         inner.textContent = fallback;
         if (src) {
             var img = document.createElement('img');
-            img.alt = '';
+            img.alt = 'Foto de ' + name;
             img.onerror = function () { inner.textContent = fallback; };
             img.src = src;
             inner.textContent = '';
             inner.appendChild(img);
         }
-        av.appendChild(inner);
-        return av;
+        return box;
     }
 
     // Conversa nova com match: "Você ♥ foto" e o título "É um match!"
@@ -61,8 +75,10 @@
         var pair = document.createElement('span');
         pair.className = 'ma-pair';
         pair.innerHTML = gem();
-        pair.insertBefore(bubble(target.dataset.myPhoto, 'Você'), pair.firstChild);
-        pair.appendChild(bubble(photo && photo.src, '♥'));
+        var nameEl = target.querySelector('.chat-header .chat-name-row strong');
+        var name = (nameEl && nameEl.textContent.trim().split(/\s+/)[0]) || 'Match';
+        pair.insertBefore(bubble(target.dataset.myPhoto, 'Sua foto', 'Você'), pair.firstChild);
+        pair.appendChild(bubble(photo && photo.src, '♥', name));
         var title = document.createElement('strong');
         title.innerHTML = 'É um <em>match!</em>';
         p.insertBefore(title, p.firstChild);
