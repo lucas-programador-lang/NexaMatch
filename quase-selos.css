@@ -57,4 +57,4 @@
 .mr .mr-card .mr-chips>.mr-selo{display:inline-flex;align-items:center;gap:9px;min-height:40px;box-sizing:border-box;padding:4px 16px 4px 5px;border-radius:99px;background:#54192f;border:1px solid #ff9dbc;box-shadow:0 0 0 3px rgba(255,157,188,.2),inset 0 0 0 1px rgba(255,227,236,.12);color:#fff;font-size:13px;font-weight:700}
 .mr .mr-card .mr-chips .mr-selo-ico{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#ffe3ec}
 .mr .mr-card .mr-chips .mr-selo-ico svg{width:17px;height:17px;color:#d92662}
-.mr .mr-card .mr-chips .mr-flag{flex:none;width:24px;height:17px;border-radius:3px}
+.mr .mr-card .mr-chips .mr-flag{flex:none;width:24px;height:17px;border-radius:3px;object-fit:cover}
