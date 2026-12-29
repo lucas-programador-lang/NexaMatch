@@ -1331,8 +1331,6 @@ function renderMatches() {
     const chat = `<svg class="pfi-mr pfi-chat" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 13.5l2.6 6.8c.2.6 1 .6 1.2 0z" fill="currentColor" opacity=".3" /><path d="M21 3L3.5 10.2c-.6.3-.6 1 0 1.2L10 13.5l2.6 6.8c.2.6 1 .6 1.2 0z" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M10 13.5L21 3" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M12 21C12 21 3 14.8 3 8.8 3 5.8 5.3 3.5 8.2 3.5c1.6 0 3 .8 3.8 2.1.8-1.3 2.2-2.1 3.8-2.1C18.7 3.5 21 5.8 21 8.8 21 14.8 12 21 12 21z" fill="currentColor" transform="translate(1.5 15.5) scale(.3)"/></g></svg>`;
     const user = `<svg class="pfi-mr pfi-user" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5c.4-4.3 3.3-6.5 7-6.5s6 2 7 6.500z" fill="currentColor" opacity=".3" /><circle cx="10" cy="7.800" r="4.1" stroke="currentColor" stroke-width="1.7"/><path d="M3 20.500c.4-4.300 3.3-6.500 7-6.500 1.300 0 2.500.3 3.500.8" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M12 21C12 21 3 14.8 3 8.8 3 5.8 5.3 3.5 8.2 3.5c1.6 0 3 .8 3.8 2.1.8-1.3 2.2-2.1 3.8-2.1C18.7 3.5 21 5.8 21 8.8 21 14.8 12 21 12 21z" fill="currentColor" transform="translate(12.500 11) scale(.48)"/></g></svg>`;
     const go = svg('<path d="m9 5 7 7-7 7"/>');
-    const pin = svg('<path d="M12 18C8 14.4 6 11.5 6 8.8a6 6 0 0 1 12 0c0 2.7-2 5.6-6 9.2Z"/><circle cx="12" cy="8.8" r="2.2"/><path d="M7.5 18.6C5.9 19 5 19.6 5 20.3c0 1 3.1 1.8 7 1.8s7-.8 7-1.8c0-.7-.9-1.3-2.5-1.7"/>');
-    const clock = `<svg class="pfi-mr pfi-today" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="hj" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffa9c6"/><stop offset="1" stop-color="#e8366f"/></linearGradient></defs><rect x="2.500" y="4" width="19" height="18" rx="5" fill="url(#hj)"/><rect x="4.500" y="10" width="15" height="10" rx="3" fill="#fff"/><path d="M8 2.200v4M16 2.200v4" stroke="#fff" stroke-width="2.200"/><path d="M12 21C12 21 3 14.8 3 8.8 3 5.8 5.3 3.5 8.2 3.5c1.6 0 3 .8 3.8 2.1.8-1.3 2.2-2.1 3.8-2.1C18.7 3.5 21 5.8 21 8.8 21 14.8 12 21 12 21z" fill="#c01f5a" transform="translate(7.200 10.300) scale(.4)"/></g></svg>`;
     const broken = `<svg class="pfi-mr pfi-undo" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="df" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffa9c6"/><stop offset="1" stop-color="#e8366f"/></linearGradient></defs><path d="M10.600 5.800C9.700 4.600 8.400 3.900 6.900 3.900 4.200 3.900 2 6.100 2 9.100c0 4.800 4.800 8.600 8.200 11l-1.700-4.6 3-3.300-3.200-2.900z" fill="url(#df)" transform="rotate(-6 8 18)"/><path d="M13.400 5.800c.9-1.200 2.2-1.9 3.700-1.9 2.7 0 4.9 2.200 4.9 5.200 0 4.800-4.800 8.600-8.200 11l-1.2-4.500 3.2-3.400-3.200-3z" fill="url(#df)" transform="rotate(6 16 18)"/><path d="M4.800 9c.1-1.300 1-2.200 2.200-2.300" stroke="#fff" stroke-width="1.300"/><path d="M12 1.200v2M8.600 2l1 1.500M15.400 2l-1 1.500" stroke="#ffd0df" stroke-width="1.200"/></g></svg>`;
     // coração lapidado, versão simples para o selo pequeno (o clip-path é igual em todos os cartões)
     const gemPath = 'M50 88C38 82 7 60 7 33C7 18 17 9 30 9C39 9 46 14 50 22C54 14 61 9 70 9C83 9 93 18 93 33C93 60 62 82 50 88Z';
@@ -1350,6 +1348,15 @@ function renderMatches() {
         const days = Math.floor((Date.now() - time) / 86400000);
         return days < 1 ? 'Hoje' : days === 1 ? 'Há 1 dia' : `Há ${days} dias`;
     };
+    // Selos do card de match: local e "Hoje" (ícones Phosphor, licença MIT)
+    const seloIco = d => `<i class="mr-selo-ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${d}</svg></i>`;
+    const seloPin = seloIco('<path d="M124,175a8,8,0,0,0,7.94,0c2.45-1.41,60-35,60-94.95A64,64,0,0,0,64,80C64,140,121.58,173.54,124,175ZM128,56a24,24,0,1,1-24,24A24,24,0,0,1,128,56ZM240,184c0,31.18-57.71,48-112,48S16,215.18,16,184c0-14.59,13.22-27.51,37.23-36.37a8,8,0,0,1,5.54,15C42.26,168.74,32,176.92,32,184c0,13.36,36.52,32,96,32s96-18.64,96-32c0-7.08-10.26-15.26-26.77-21.36a8,8,0,0,1,5.54-15C226.78,156.49,240,169.41,240,184Z"/>');
+    const seloNovo = seloIco('<path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/>');
+    const bandeiraES = '<svg class="mr-flag" viewBox="0 0 24 17" role="img" aria-label="Bandeira do Espírito Santo"><path fill="#5bb8ea" d="M0 0h24v6H0z"/><path fill="#fff" d="M0 6h24v5H0z"/><path fill="#f59ab5" d="M0 11h24v6H0z"/></svg>';
+    // No Espírito Santo aparecem só a bandeira e a sigla; nos outros lugares, o local completo
+    const seloLocal = profile => inferCountry(profile) === 'BR' && /,\s*ES$/.test(profile.location || '')
+        ? `${bandeiraES}<span>ES</span>`
+        : `<span>${escapeHtml(profile.location || '')}</span>`;
     const sent = likedProfiles.size;
 
     const cards = matches.map(profile => `
@@ -1365,8 +1372,8 @@ function renderMatches() {
             <h3>${profile.name}${profile.age ? `, ${profile.age}` : ''}</h3>
             <p>Vocês se curtiram. Que tal dizer oi?</p>
             <div class="mr-chips">
-                <span>${pin}${profile.location}</span>
-                ${matchTime(profile) ? `<span>${clock}${since(matchTime(profile))}</span>` : ''}
+                <span class="mr-selo">${seloPin}${seloLocal(profile)}</span>
+                ${matchTime(profile) ? `<span class="mr-selo">${seloNovo}<span>${since(matchTime(profile))}</span></span>` : ''}
             </div>
             <button type="button" class="mr-btn mr-primary" onclick="goToMessages('${profile.id}')"><i>${chat}</i><span>Enviar mensagem</span>${go}</button>
             <button type="button" class="mr-btn" onclick="viewProfile('${profile.id}')"><i>${user}</i><span>Ver perfil</span>${go}</button>
