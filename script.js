@@ -1352,11 +1352,14 @@ function renderMatches() {
     const seloIco = d => `<i class="mr-selo-ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${d}</svg></i>`;
     const seloPin = seloIco('<path d="M124,175a8,8,0,0,0,7.94,0c2.45-1.41,60-35,60-94.95A64,64,0,0,0,64,80C64,140,121.58,173.54,124,175ZM128,56a24,24,0,1,1-24,24A24,24,0,0,1,128,56ZM240,184c0,31.18-57.71,48-112,48S16,215.18,16,184c0-14.59,13.22-27.51,37.23-36.37a8,8,0,0,1,5.54,15C42.26,168.74,32,176.92,32,184c0,13.36,36.52,32,96,32s96-18.64,96-32c0-7.08-10.26-15.26-26.77-21.36a8,8,0,0,1,5.54-15C226.78,156.49,240,169.41,240,184Z"/>');
     const seloNovo = seloIco('<path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/>');
-    const bandeiraES = '<svg class="mr-flag" viewBox="0 0 24 17" role="img" aria-label="Bandeira do Espírito Santo"><path fill="#5bb8ea" d="M0 0h24v6H0z"/><path fill="#fff" d="M0 6h24v5H0z"/><path fill="#f59ab5" d="M0 11h24v6H0z"/></svg>';
-    // No Espírito Santo aparecem só a bandeira e a sigla; nos outros lugares, o local completo
-    const seloLocal = profile => inferCountry(profile) === 'BR' && /,\s*ES$/.test(profile.location || '')
-        ? `${bandeiraES}<span>ES</span>`
-        : `<span>${escapeHtml(profile.location || '')}</span>`;
+    // Selo de local: no Brasil mostra a bandeira do estado e só a sigla; fora, o local completo
+    const seloLocal = profile => {
+        const local = String(profile.location || '').trim();
+        const sigla = local.toUpperCase();
+        const uf = UF_NAMES[sigla] ? sigla : parseLocation(local).uf;
+        if (inferCountry(profile) !== 'BR' || !UF_NAMES[uf]) return `<span>${escapeHtml(local)}</span>`;
+        return `<img class="mr-flag" src="flags/br/${uf.toLowerCase()}.svg" alt="Bandeira: ${UF_NAMES[uf]}" title="${UF_NAMES[uf]}" width="24" height="17" onerror="this.remove()"><span>${uf}</span>`;
+    };
     const sent = likedProfiles.size;
 
     const cards = matches.map(profile => `
