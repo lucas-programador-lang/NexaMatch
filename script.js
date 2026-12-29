@@ -1358,7 +1358,7 @@ function renderMatches() {
         const sigla = local.toUpperCase();
         const uf = UF_NAMES[sigla] ? sigla : parseLocation(local).uf;
         if (inferCountry(profile) !== 'BR' || !UF_NAMES[uf]) return `<span>${escapeHtml(local)}</span>`;
-        return `<img class="mr-flag" src="flags/br/${uf.toLowerCase()}.svg" alt="Bandeira: ${UF_NAMES[uf]}" title="${UF_NAMES[uf]}" width="24" height="17" onerror="this.remove()"><span>${uf}</span>`;
+        return `<img class="mr-flag" src="https://cdn.jsdelivr.net/gh/akagabi/bandeira-dos-estados-do-brasil@93624a385c870dc11a2ca686a89d3ab73b43538e/${uf.toLowerCase()}.svg" alt="Bandeira: ${UF_NAMES[uf]}" title="${UF_NAMES[uf]}" width="24" height="17" onerror="this.remove()"><span>${uf}</span>`;
     };
     const sent = likedProfiles.size;
 
