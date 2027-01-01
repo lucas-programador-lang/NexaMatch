@@ -659,9 +659,9 @@ function presenceOf(id) {
 
 function formatLastSeen(timestamp) {
     const now = Date.now();
-    if (sameDay(timestamp, now)) return `visto hoje às ${formatTime(timestamp)}`;
-    if (sameDay(timestamp, now - 24 * 60 * 60 * 1000)) return `visto ontem às ${formatTime(timestamp)}`;
-    return `visto em ${new Date(timestamp).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`;
+    if (sameDay(timestamp, now)) return `hoje às ${formatTime(timestamp)}`;
+    if (sameDay(timestamp, now - 24 * 60 * 60 * 1000)) return `ontem às ${formatTime(timestamp)}`;
+    return new Date(timestamp).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
 }
 
 // Escuta a presença de quem está na lista de conversas (e para de escutar quem saiu dela)
