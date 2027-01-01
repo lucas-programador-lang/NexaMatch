@@ -1,0 +1,88 @@
+/* NexaMatch — chat-cartao.css: "Visto por último" e "Localização" no cabeçalho da conversa.
+   Vem depois do chat-selo.css. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@500;700&display=swap');
+
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-name-row strong {
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-weight: 600 !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub {
+    padding: 0.35rem 1.1rem 0.35rem 2.6rem !important;
+    border: 1.5px solid rgba(168,21,76,.35) !important;
+    background-color: #fff !important;
+    background-position: 0.8rem center !important;
+    background-size: 1.4rem !important;
+    box-shadow: none !important;
+    font-family: 'Manrope', sans-serif !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    color: #3a0b20 !important;
+    text-align: left !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city { display: flex !important; }
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8154c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5'/%3E%3Cpath d='M3.5 3.5v5h5M12 7.5V12l3 2'/%3E%3C/svg%3E") !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8154c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state.off::before,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub::before {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    animation: none !important;
+    transform: none !important;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #75495a;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state.off::before { content: "Visto por último" !important; }
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub::before { content: "Localização" !important; }
+
+@media (max-width: 600px) {
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state,
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub {
+        padding: 0.25rem 0.6rem 0.25rem 1.8rem !important;
+        background-position: 0.5rem center !important;
+        background-size: 1rem !important;
+        font-size: 0.72rem !important;
+    }
+}
+
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city .place-text { font-weight: 700 !important; }
+
+/* no celular o rótulo não pode ser cortado pela altura da pílula */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .cs-state.off::before,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub::before {
+    font-size: 0.68rem !important;
+    line-height: 1.3 !important;
+    opacity: 1 !important;
+    color: #75495a !important;
+    -webkit-text-fill-color: #75495a !important;
+    filter: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status #chat-sub,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status .cs-state {
+    height: auto !important;
+    max-height: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status #chat-sub::before {
+    -webkit-mask: none !important;
+    mask: none !important;
+}
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city .place-country { display: inline !important; }
