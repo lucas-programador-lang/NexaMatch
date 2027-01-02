@@ -1551,19 +1551,67 @@ function refreshAll() {
 }
 
 // ---------- Aviso rápido ----------
+// Ícones dos avisos (traço simples, 24x24)
+const TOAST_ICONS = {
+    info: '<g transform="translate(0 2.88) scale(0.88)"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path fill="none" stroke="#a8154c" stroke-width="2.6" d="M12 11v5.5M12 7.5h.01"/></g>',
+    message: '<path fill="#ffb3c9" stroke="none" d="M16 5c4 0 7 2.600 7 6 0 1.700-.7 3.100-1.900 4.200l.6 2.800-3.100-1.500c-.8.300-1.700.4-2.600.4z"/><g transform="translate(0 2.88) scale(0.88)"><path fill="currentColor" stroke="none" d="M12 2C6.2 2 1.8 6 1.8 11c0 2.5 1.100 4.8 3 6.4L3.8 21.7c-.1.4.3.7.7.5l4.8-2.3c.9.2 1.8.3 2.7.3 5.8 0 10.2-4 10.2-9.2S17.8 2 12 2z"/><path fill="currentColor" stroke="none" style="fill:#a8154c" d="M12 15.6s-4.6-2.7-4.6-6a2.5 2.5 0 0 1 4.6-1.4 2.5 2.5 0 0 1 4.6 1.4c0 3.3-4.6 6-4.6 6z"/></g>',
+    heart: '<path fill="#ffb3c9" stroke="none" d="M16.500 2c3.3 0 5.500 2.300 5.5 5.300 0 3.700-4 7-5.500 8.200-1.500-1.200-5.5-4.5-5.5-8.200C11 4.300 13.200 2 16.500 2z"/><g transform="translate(0 2.88) scale(0.88)"><path fill="currentColor" stroke="none" d="M12 21.5S2 15.600 2 8.600A5.4 5.4 0 0 1 12 5.800a5.400 5.4 0 0 1 10 2.800c0 7-10 12.900-10 12.900z"/><path fill="none" stroke="#a8154c" stroke-width="1.8" d="M6.200 8.800a2.800 2.800 0 0 1 2.600-2.600"/></g>',
+    ok: '<g transform="translate(0 2.88) scale(0.88)"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path fill="none" stroke="#a8154c" stroke-width="2.6" d="M7.500 12.300l3.100 3.100 5.9-6.200"/></g><path fill="#ffb3c9" stroke="none" d="M20.5 0.6000000000000001Q20.5 4 23.9 4Q20.5 4 20.5 7.4Q20.5 4 17.1 4Q20.5 4 20.5 0.6000000000000001z"/>',
+    pin: '<g transform="translate(0 2.88) scale(0.88)"><path fill="currentColor" stroke="none" d="M12 1.5a8.5 8.5 0 0 0-8.5 8.5c0 5.800 8.5 12.5 8.5 12.5s8.5-6.7 8.5-12.5A8.5 8.5 0 0 0 12 1.500z"/><path fill="currentColor" stroke="none" style="fill:#a8154c" d="M12 14.2s-4-2.4-4-5.2a2.2 2.2 0 0 1 4-1.3 2.2 2.2 0 0 1 4 1.300c0 2.800-4 5.2-4 5.200z"/></g><path fill="#ffb3c9" stroke="none" d="M20.5 0.6000000000000001Q20.5 4 23.9 4Q20.5 4 20.5 7.4Q20.5 4 17.1 4Q20.5 4 20.5 0.6000000000000001z"/>',
+    lock: '<g transform="translate(0 2.88) scale(0.88)"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" stroke-width="2.6"/><rect x="3.5" y="10" width="17" height="12.5" rx="4.5" fill="currentColor" stroke="none"/><path fill="none" stroke="#a8154c" stroke-width="2.8" d="M12 15v3"/></g><path fill="#ffb3c9" stroke="none" d="M20.5 0.6000000000000001Q20.5 4 23.9 4Q20.5 4 20.5 7.4Q20.5 4 17.1 4Q20.5 4 20.5 0.6000000000000001z"/>',
+    wallet: '<g transform="translate(0 2.88) scale(0.88)"><path fill="currentColor" stroke="none" d="M5 4h12a2 2 0 0 1 2 2v1H5a1 1 0 0 1 0-2z"/><rect x="2.5" y="6" width="19" height="15" rx="3.5" fill="currentColor" stroke="none"/><path fill="none" stroke="#a8154c" stroke-width="3.4" d="M16.500 13.500h.01"/></g><path fill="#ffb3c9" stroke="none" d="M20.5 0.6000000000000001Q20.5 4 23.9 4Q20.5 4 20.5 7.4Q20.5 4 17.1 4Q20.5 4 20.5 0.6000000000000001z"/>',
+    photo: '<g transform="translate(0 2.88) scale(0.88)"><rect x="2" y="3.500" width="20" height="17" rx="4.5" fill="currentColor" stroke="none"/><path fill="none" stroke="#a8154c" stroke-width="2.2" d="M5 17l4.5-5 3.5 3.5 2.500-2.500 3.5 3.5M16 8.500h.01"/></g><path fill="#ffb3c9" stroke="none" d="M20.5 0.6000000000000001Q20.5 4 23.9 4Q20.5 4 20.5 7.4Q20.5 4 17.1 4Q20.5 4 20.5 0.6000000000000001z"/>',
+    alert: '<g transform="translate(0 2.88) scale(0.88)"><path fill="currentColor" stroke="none" d="M10.300 3.500a2 2 0 0 1 3.4 0l8.5 14.5a2 2 0 0 1-1.7 3h-17a2 2 0 0 1-1.7-3z"/><path fill="none" stroke="#a8154c" stroke-width="2.5" d="M12 9v4.5M12 17h.01"/></g>'
+};
+
+// Deixa cada aviso com ícone, título e explicação. O que não casar aparece como veio.
+const TOAST_RULES = [
+    [/^(.+) enviou uma mensagem\.$/, 'message', '$1', 'Nova mensagem para você'],
+    [/^(.+) curtiu você\.$/, 'heart', '$1 curtiu você', 'Que tal ver o perfil?'],
+    [/^Você curtiu (.+)\. Agora/, 'heart', 'Curtida enviada', 'Avisamos se $1 curtir de volta'],
+    [/^Curtida (.*)desfeita\.$/, 'ok', 'Curtida desfeita', ''],
+    [/^Localização confirmada!$/, 'pin', 'Localização confirmada', 'Selo ativado no seu perfil'],
+    [/^Seu link foi copiado!$/, 'ok', 'Link copiado', 'Pronto para colar e compartilhar'],
+    [/só pode enviar mensagem depois do match/, 'lock', 'Mensagem bloqueada', 'Vocês precisam dar match primeiro'],
+    [/^Não é possível enviar mensagens/, 'lock', 'Conversa indisponível', 'Não dá para enviar mensagens a esta pessoa'],
+    [/^Saldo insuficiente\. Cada mensagem custa (.+)\.$/, 'wallet', 'Saldo insuficiente', 'Cada mensagem custa $1'],
+    [/^Mensagem não enviada/, 'alert', 'Mensagem não enviada', 'Confira a internet e tente de novo'],
+    [/^(.+) foi bloquead[ao]\.$/, 'lock', 'Perfil bloqueado', 'Você bloqueou $1'],
+    [/^(.+) foi desbloquead[ao]\.$/, 'ok', 'Desbloqueio feito', 'Você desbloqueou $1'],
+    [/imagem|foto/i, 'photo', '', ''],
+    [/^(Não |O Firebase|Algumas|Essa |Esse |Por segurança)/, 'alert', '', '']
+];
+
 function showToast(message, actionLabel, action) {
     if (!toast) return;
-    toast.innerHTML = `<span>${message}</span>`;
-
-    if (actionLabel && action) {
-        const button = document.createElement('button');
-        button.textContent = actionLabel;
-        button.onclick = () => {
-            hideToast();
-            action();
-        };
-        toast.appendChild(button);
+    let kind = 'info', title = message, text = '';
+    for (const [pattern, ruleKind, ruleTitle, ruleText] of TOAST_RULES) {
+        const found = String(message).match(pattern);
+        if (!found) continue;
+        const fill = model => model.replace(/\$1/g, () => found[1] || '');
+        kind = ruleKind;
+        title = ruleTitle ? fill(ruleTitle) : message;
+        text = fill(ruleText);
+        break;
     }
+
+    toast.innerHTML = `
+        <i class="toast-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TOAST_ICONS[kind]}</svg></i>
+        <span class="toast-body"><strong>${title}</strong>${text ? `<small>${text}</small>` : ''}</span>`;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    if (actionLabel && action) {
+        button.className = 'toast-action';
+        button.textContent = actionLabel === 'Ver conversa' ? 'Responder' : actionLabel;
+        button.onclick = () => { hideToast(); action(); };
+    } else {
+        button.className = 'toast-close';
+        button.setAttribute('aria-label', 'Fechar aviso');
+        button.textContent = '✕';
+        button.onclick = hideToast;
+    }
+    toast.appendChild(button);
 
     toast.classList.add('show');
     clearTimeout(toastTimer);
@@ -4478,7 +4526,7 @@ async function blockPerson(id) {
 
     const ok = await askConfirm({
         title: `Bloquear ${name}?`,
-        message: `Vocês deixam de se ver no NexaMatch: sem perfil, curtidas, matches nem mensagens. ${name} não é avisada. Você pode desbloquear quando quiser em Meu Perfil.`,
+        message: `Vocês deixam de se ver no NexaMatch: sem perfil, curtidas, matches nem mensagens. ${name} não recebe nenhum aviso. Você pode desbloquear quando quiser em Meu Perfil.`,
         confirmText: 'Bloquear',
         cancelText: 'Cancelar',
         danger: true
