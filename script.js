@@ -461,7 +461,7 @@ function getAudio() {
 function unlockAudio() {
     const ctx = getAudio();
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-    if (ctx) loadSendSound(ctx);
+    if (ctx) { loadSendSound(ctx); loadReceiveSound(ctx); }
 }
 ['pointerdown', 'keydown', 'touchstart'].forEach(name => document.addEventListener(name, unlockAudio, { passive: true }));
 
@@ -510,6 +510,24 @@ function loadSendSound(ctx) {
         .finally(() => { sendBufferLoading = false; });
 }
 
+// Som de recebimento em arquivo (receive.mp3)
+let receiveBuffer = null;
+let receiveBufferLoading = false;
+
+function loadReceiveSound(ctx) {
+    if (receiveBuffer || receiveBufferLoading) return;
+    receiveBufferLoading = true;
+    fetch(new URL('receive.mp3', import.meta.url))
+        .then(response => {
+            if (!response.ok) throw new Error('receive.mp3 ' + response.status);
+            return response.arrayBuffer();
+        })
+        .then(data => new Promise((resolve, reject) => ctx.decodeAudioData(data, resolve, reject)))
+        .then(buffer => { receiveBuffer = buffer; })
+        .catch(error => console.warn('Som de recebimento não carregou:', error))
+        .finally(() => { receiveBufferLoading = false; });
+}
+
 // kind: 'send' (mensagem enviada) ou 'receive' (mensagem recebida)
 function playSound(kind) {
     if (!soundOn) return;
@@ -536,6 +554,14 @@ function playSound(kind) {
         // "pop" curto e leve, sobe um pouquinho
         playTone(ctx, { freq: 480, glideTo: 720, duration: 0.11, volume: 0.1, partials: [{ mult: 1, level: 1 }, { mult: 2, level: 0.18 }] });
     } else {
+        if (receiveBuffer) {
+            const source = ctx.createBufferSource();
+            source.buffer = receiveBuffer;
+            source.connect(ctx.destination);
+            source.start();
+            return;
+        }
+        // reserva enquanto o arquivo não carrega:
         // duas notas suaves (mi -> lá), timbre de sininho
         playTone(ctx, { freq: 659.25, duration: 0.22, volume: 0.11, partials: BELL_PARTIALS });
         playTone(ctx, { freq: 880, start: 0.11, duration: 0.4, volume: 0.11, partials: BELL_PARTIALS });
