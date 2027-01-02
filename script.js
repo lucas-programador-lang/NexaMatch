@@ -119,6 +119,7 @@ async function loadMyProfile() {
     notifSeenAt = toMillis(privateData.notifSeenAt);
     matchesSeenAt = toMillis(privateData.matchesSeenAt);
     hiddenLikes = readHiddenLikes(privateData.hiddenLikes);
+    clearedChats = { ...(privateData.clearedChats || {}) };
     myProfile = {
         username: cleanUsername(publicData.username),
         name: String(publicData.name || currentUser.name || '').slice(0, 40),
@@ -1078,6 +1079,9 @@ function startRealtime() {
         matchesSeenAt = Math.max(matchesSeenAt, toMillis(data.matchesSeenAt));
         Object.entries(readHiddenLikes(data.hiddenLikes)).forEach(([id, time]) => {
             hiddenLikes[id] = Math.max(hiddenLikes[id] || 0, time);
+        });
+        Object.entries(data.clearedChats || {}).forEach(([id, time]) => {
+            clearedChats[id] = Math.max(clearedChats[id] || 0, Number(time) || 0);
         });
         myProfile.interestedIn = normalizeInterestedIn(data.interestedIn);
         scheduleRefresh();
@@ -2160,7 +2164,12 @@ function renderNotifications() {
 //         (texto ou foto) e o valor vai para ela. Ela responde de graça.
 //   • Fotos podem ser enviadas em qualquer conversa.
 // ==========================================================
-const getLastMessage = id => { const conv = conversationFor(id); return conv ? conv.lastMessage : null; };
+let clearedChats = {}; // id da pessoa -> horário da última mensagem que você limpou (só para você)
+const getLastMessage = id => {
+    const conv = conversationFor(id);
+    const last = conv ? conv.lastMessage : null;
+    return last && toMillis(last.time) <= (clearedChats[id] || 0) ? null : last;
+};
 const unreadFor = id => { const conv = conversationFor(id); return conv ? conv.unread : 0; };
 const totalUnread = () => getConversations().reduce((sum, profile) => sum + unreadFor(profile.id), 0);
 const previewOf = last => (last ? (last.text || (last.image ? 'Foto' : '')) : '');
@@ -2225,13 +2234,15 @@ function startThread(otherId) {
             currentThread = snapshot.docs.map(d => {
                 const data = d.data({ serverTimestamps: 'estimate' });
                 return {
+                    id: d.id,
+                    edited: Boolean(data.editedAt),
                     from: data.from === myId ? 'me' : 'them',
                     text: String(data.text || ''),
                     image: safeChatImage(data.image),
                     price: Number(data.priceCents) || 0,
                     time: toMillis(data.createdAt) || Date.now()
                 };
-            });
+            }).filter(m => m.time > (clearedChats[otherId] || 0));
 
             updateThread();
             renderChatList();
@@ -2497,6 +2508,7 @@ function renderChatWindow() {
                 </button>
                 <div class="chat-menu" role="menu" hidden>
                     ${blockedMe.has(profile.id) ? '' : `<button type="button" role="menuitem" onclick="closeChatMenu(); viewProfile('${profile.id}')"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="mi-text"><b>Ver perfil</b><small>Fotos e informações</small></span></button>`}
+                    <button type="button" role="menuitem" class="danger" onclick="closeChatMenu(); clearChat('${profile.id}')"><span class="mi-ico">${meIcon('trash')}</span><span class="mi-text"><b>Apagar mensagens</b><small>Limpa a conversa só para você</small></span></button>
                     ${isBlocked(profile.id) ? '' : `<button type="button" role="menuitem" class="danger" onclick="closeChatMenu(); blockPerson('${profile.id}')"><span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><span class="mi-text"><b>Bloquear</b><small>Ninguém é avisado</small></span></button>`}
                 </div>
             </div>`}
@@ -2603,10 +2615,10 @@ function updateThread() {
         const groupClass = `${continues ? 'grp-cont' : 'grp-first'} ${nextContinues ? '' : 'grp-last'}`;
 
         return dayTitle + `
-        <div class="bubble ${m.from === 'me' ? 'me' : 'them'} ${m.image ? 'has-image' : ''} ${groupClass} ${i >= firstNew ? 'is-new' : ''}" title="${formatFullDate(m.time)}, ${formatTime(m.time)}">
+        <div class="bubble ${m.from === 'me' ? 'me' : 'them'} ${m.image ? 'has-image' : ''} ${groupClass} ${i >= firstNew ? 'is-new' : ''}" ${m.from === 'me' ? `data-id="${m.id}"` : ''} title="${formatFullDate(m.time)}, ${formatTime(m.time)}">
             ${m.image ? `<img class="bubble-img" src="${m.image}" alt="Foto enviada" onclick="openPhoto(this.src)">` : ''}
             ${m.text ? `<span>${escapeHtml(m.text)}</span>` : ''}
-            <small>${note}${formatTime(m.time)}${tick}</small>
+            <small>${note}${m.edited ? 'editada · ' : ''}${formatTime(m.time)}${tick}</small>
         </div>`;
     }).join('');
 
@@ -2680,6 +2692,91 @@ function closeChat() {
     currentChatId = null;
     renderMessages();
 }
+
+// ---------- Apagar e editar mensagens ----------
+async function clearChat(otherId) {
+    const newest = Math.max(0, ...currentThread.map(m => m.time), toMillis(getLastMessage(otherId)?.time) || 0);
+    if (!newest) return showToast('Não há mensagens para apagar.');
+    const ok = await askConfirm({
+        title: 'Apagar todas as mensagens?',
+        message: 'Somem só para você. A outra pessoa continua vendo.',
+        confirmText: 'Apagar',
+        danger: true
+    });
+    if (!ok) return;
+    try {
+        await setDoc(doc(db, 'accounts', myId), { clearedChats: { [otherId]: newest } }, { merge: true });
+        clearedChats[otherId] = newest;
+        if (currentChatId === otherId) startThread(otherId);
+        renderMessages();
+    } catch (error) {
+        console.error(error);
+        showToast('Não consegui apagar agora. Tente de novo.');
+    }
+}
+
+function openMessageMenu(messageId) {
+    const conv = conversationFor(currentChatId);
+    const index = currentThread.findIndex(m => m.id === messageId);
+    const message = currentThread[index];
+    if (!conv || !message || message.from !== 'me' || document.querySelector('.msg-menu')) return;
+    const otherId = currentChatId;
+    const isLast = index === currentThread.length - 1;
+    const ref = doc(db, conv.col, conv.id, 'messages', messageId);
+    const convRef = doc(db, conv.col, conv.id);
+    const canEdit = message.text && !chatLocked(otherId);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay msg-menu';
+    overlay.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Opções da mensagem">
+            ${canEdit ? `<textarea maxlength="500" rows="3" aria-label="Texto da mensagem">${escapeHtml(message.text)}</textarea>
+            <button type="button" data-act="save">Salvar edição</button>` : ''}
+            <button type="button" data-act="delete">Apagar esta mensagem</button>
+            <button type="button" data-act="close">Cancelar</button>
+        </div>`;
+    const close = () => overlay.remove();
+
+    overlay.addEventListener('click', async event => {
+        if (event.target === overlay) return close();
+        const act = event.target.dataset.act;
+        if (!act) return;
+        const text = overlay.querySelector('textarea')?.value.trim();
+        if (act === 'save' && !text) return showToast('A mensagem não pode ficar vazia.');
+        close();
+        try {
+            if (act === 'save' && text !== message.text) {
+                await updateDoc(ref, { text, editedAt: serverTimestamp() });
+                if (isLast) await updateDoc(convRef, { 'lastMessage.text': text });
+            } else if (act === 'delete') {
+                await deleteDoc(ref);
+                if (isLast) {
+                    const prev = currentThread.filter(m => m.id !== messageId).pop();
+                    await updateDoc(convRef, { lastMessage: prev ? {
+                        from: prev.from === 'me' ? myId : otherId,
+                        text: prev.text,
+                        ...(prev.image ? { image: true } : {}),
+                        time: new Date(prev.time)
+                    } : null });
+                }
+            }
+        } catch (error) {
+            console.error(error);
+            showToast('Não consegui alterar a mensagem. Confira se as novas regras foram publicadas.');
+        }
+    });
+
+    document.body.appendChild(overlay);
+    requestAnimationFrame(() => overlay.classList.add('show'));
+}
+
+// toque (ou toque longo, para fotos) em uma mensagem sua
+['click', 'contextmenu'].forEach(type => document.addEventListener(type, event => {
+    const bubble = event.target.closest('#chat-thread .bubble.me[data-id]');
+    if (!bubble || (type === 'click' && event.target.closest('.bubble-img'))) return;
+    event.preventDefault();
+    openMessageMenu(bubble.dataset.id);
+}));
 
 // ---------- Enviar mensagem ou foto ----------
 let sendingNow = false;
@@ -4953,7 +5050,7 @@ Object.assign(window, {
     fillLocation, verifyMyLocation, updateCountryFlag, setStateFilter, setCityFilter, clearLocationFilter, handleLike, handlePhotoUpload, handleExtraPhotos, removeExtraPhoto, openGallery, interestKey, logoutUser, openChat, quickInterest, removeInterest,
     removeLike, removeMyPhoto, renderMyAvatar, saveProfileForm, selectAllGenders, sendMessage,
     showToast, toggleDiscoverGender, toggleSound, updateMePreview, updateBioCount, viewProfile,
-    setNotificationFilter, blockPerson, unblockPerson, profileKeyOf, resolveProfileKey, copyMyLink, updateUsernameHint, syncDrawer
+    setNotificationFilter, blockPerson, unblockPerson, clearChat, profileKeyOf, resolveProfileKey, copyMyLink, updateUsernameHint, syncDrawer
 });
 
 const pendingDraft = readDraft();

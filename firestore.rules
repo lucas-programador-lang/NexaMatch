@@ -248,7 +248,16 @@ service cloud.firestore {
           && (!('image' in request.resource.data) || hasImage(request.resource.data))
           && request.resource.data.createdAt == request.time;
 
-        // mensagens não são editadas; só apagadas junto com o match
+        // só quem escreveu edita o texto
+        allow update: if signedIn()
+          && resource.data.from == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.editedAt == request.time
+          && !blockedBetween(get(matchPath(matchId)).data.users[0], get(matchPath(matchId)).data.users[1]);
+
         allow delete: if signedIn()
           && request.auth.uid in get(matchPath(matchId)).data.users;
       }
@@ -339,6 +348,15 @@ service cloud.firestore {
               (request.auth.uid == getAfter(/databases/$(database)/documents/chats/$(chatId)).data.manId
                && !exists(likePath(getAfter(/databases/$(database)/documents/chats/$(chatId)).data.womanId, request.auth.uid)))
               ? 200 : 0);
+
+        allow update: if signedIn()
+          && resource.data.from == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.editedAt == request.time
+          && !blockedBetween(get(/databases/$(database)/documents/chats/$(chatId)).data.users[0], get(/databases/$(database)/documents/chats/$(chatId)).data.users[1]);
 
         allow delete: if signedIn()
           && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.users;

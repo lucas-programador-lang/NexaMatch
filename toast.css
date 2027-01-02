@@ -60,3 +60,10 @@ html body .modal-overlay .modal.block .modal-actions { gap: .75rem; }
 html body .modal-overlay .modal.block .modal-actions button { min-height: 56px; font-size: 1.06rem; font-weight: 700; }
 html body .modal-overlay .modal.block .modal-ok { background: linear-gradient(135deg, #c21e5b, #8c0f3d); box-shadow: 0 8px 20px rgba(168,22,75,.3); }
 html body .modal-overlay .modal.block .modal-cancel { background: #fff; color: #8c0f3d; border: 1.5px solid #e6b3c4; }
+
+/* Opções da mensagem */
+html body .modal-overlay.msg-menu .modal { display: flex; flex-direction: column; gap: .75rem; background: #fff; color: #32091a; }
+html body .msg-menu textarea { width: 100%; box-sizing: border-box; padding: .8rem; border: 1.5px solid #e6b3c4; border-radius: 16px; font: inherit; font-size: 16px; background: #fdf4f6; color: #32091a; resize: none; }
+html body .msg-menu button { min-height: 52px; border-radius: 999px; border: 1.5px solid #e6b3c4; background: #fff; color: #8c0f3d; font: 700 1rem inherit; cursor: pointer; }
+html body .msg-menu button { font-family: inherit; font-size: 1rem; font-weight: 700; }
+html body .msg-menu button[data-act="save"] { border: 0; background: linear-gradient(135deg, #c21e5b, #8c0f3d); color: #fff; }
