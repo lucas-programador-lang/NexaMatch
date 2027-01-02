@@ -428,7 +428,7 @@ function ensureMatches() {
 }
 
 // ---------- Som das mensagens ----------
-// Sons gerados pelo próprio navegador (nenhum arquivo de áudio). A escolha fica salva no aparelho.
+// Envio usa send.mp3; recebimento é gerado pelo navegador. A escolha fica salva no aparelho.
 const SOUND_KEY = 'nexamatch:som';
 let soundOn = true;
 try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (error) { /* sem armazenamento: fica ligado */ }
@@ -461,6 +461,7 @@ function getAudio() {
 function unlockAudio() {
     const ctx = getAudio();
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (ctx) loadSendSound(ctx);
 }
 ['pointerdown', 'keydown', 'touchstart'].forEach(name => document.addEventListener(name, unlockAudio, { passive: true }));
 
@@ -491,6 +492,24 @@ function playTone(ctx, { freq, start = 0, duration = 0.18, type = 'sine', volume
     });
 }
 
+// Som de envio em arquivo (send.mp3). Toca pelo mesmo AudioContext, já liberado no toque.
+let sendBuffer = null;
+let sendBufferLoading = false;
+
+function loadSendSound(ctx) {
+    if (sendBuffer || sendBufferLoading) return;
+    sendBufferLoading = true;
+    fetch(new URL('send.mp3', import.meta.url))
+        .then(response => {
+            if (!response.ok) throw new Error('send.mp3 ' + response.status);
+            return response.arrayBuffer();
+        })
+        .then(data => new Promise((resolve, reject) => ctx.decodeAudioData(data, resolve, reject)))
+        .then(buffer => { sendBuffer = buffer; })
+        .catch(error => console.warn('Som de envio não carregou:', error))
+        .finally(() => { sendBufferLoading = false; });
+}
+
 // kind: 'send' (mensagem enviada) ou 'receive' (mensagem recebida)
 function playSound(kind) {
     if (!soundOn) return;
@@ -506,6 +525,14 @@ function playSound(kind) {
     lastSoundAt[kind] = now;
 
     if (kind === 'send') {
+        if (sendBuffer) {
+            const source = ctx.createBufferSource();
+            source.buffer = sendBuffer;
+            source.connect(ctx.destination);
+            source.start();
+            return;
+        }
+        // reserva enquanto o arquivo não carrega:
         // "pop" curto e leve, sobe um pouquinho
         playTone(ctx, { freq: 480, glideTo: 720, duration: 0.11, volume: 0.1, partials: [{ mult: 1, level: 1 }, { mult: 2, level: 0.18 }] });
     } else {
