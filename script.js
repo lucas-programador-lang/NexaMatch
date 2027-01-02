@@ -4598,6 +4598,16 @@ function renderBlockedList() {
 
 const BROKEN_HEART_ICON = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 40C12 33.5 6 27 6 18.5 6 13 10 9 15.5 9c3.8 0 6.8 2 8.5 5l-4 8 6 5-5 13Z"/><path d="M28 40c9-6.5 14-13 14-21.5C42 13 38 9 32.5 9c-2 0-3.8.6-5.3 1.7L25 16l6 8-5 5.5Z"/></svg>';
 
+// Consequências do bloqueio, uma por linha com ícone
+function blockList() {
+    const rows = [
+        ['M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM4 4l16 16', 'Vocês deixam de se ver'],
+        ['M4 5h16v11H9l-5 4zM4 3l16 17', 'Não conversam mais no NexaMatch'],
+        ['M9 7L4 12l5 5M4 12h10a6 6 0 016 6', 'Dá para desbloquear em <strong>Meu Perfil</strong>']
+    ];
+    return `<ul class="block-list">${rows.map(([path, text]) => `<li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></span>${text}</li>`).join('')}</ul>`;
+}
+
 function askConfirm({ title, message, items = [], image = '', confirmText = 'Confirmar', cancelText = 'Cancelar', danger = false, warning = '', variant = '' }) {
     return new Promise(resolve => {
         const previousFocus = document.activeElement;
@@ -4612,7 +4622,7 @@ function askConfirm({ title, message, items = [], image = '', confirmText = 'Con
                 <h3 id="modal-title">${escapeHtml(title)}</h3>
                 <p id="modal-text">${escapeHtml(message)}</p>
                 ${items.length ? `<ul class="modal-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : ''}
-                ${warning ? `<p class="modal-warning">${escapeHtml(warning)}</p>` : ''}
+                ${variant === 'block' ? blockList() : warning ? `<p class="modal-warning">${escapeHtml(warning)}</p>` : ''}
                 <div class="modal-actions">
                     <button type="button" class="modal-cancel">${escapeHtml(cancelText)}</button>
                     <button type="button" class="modal-ok">${escapeHtml(confirmText)}</button>

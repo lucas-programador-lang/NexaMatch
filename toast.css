@@ -43,3 +43,20 @@ html body .modal-overlay .modal.block .modal-actions button { width: 100%; flex:
 html body .modal-overlay .modal.block .modal-ok { background: #a8154c; color: #fff; box-shadow: none; }
 html body .modal-overlay .modal.block .modal-cancel { background: transparent; color: #3a0b20; border: 1px solid #a8154c66; }
 html body .modal-overlay .modal.block button:focus-visible { outline: 2px solid #a8154c; outline-offset: 2px; box-shadow: none; }
+
+/* Bloquear: acabamento refinado */
+html body .modal-overlay .modal.block { background: linear-gradient(180deg, #fff 70%, #fff7f9); border-radius: 36px 36px 0 0; padding-inline: 1.5rem; box-shadow: 0 -16px 48px rgba(0,0,0,.35); }
+html body .modal-overlay .modal.block::before { width: 2.75rem; left: calc(50% - 1.375rem); height: 5px; background: #ebc3d1; }
+html body .modal-overlay .modal.block .modal-icon { width: 4rem; height: 4rem; margin-left: 4px; border-radius: 22px; background: #fbe1e9; color: #a8164b; box-shadow: 0 0 0 6px #fdf0f4; }
+html body .modal-overlay .modal.block .modal-icon svg path[fill="#ffb3c9"] { fill: #e98aab; }
+html body .modal-overlay .modal.block .modal-icon svg circle, html body .modal-overlay .modal.block .modal-icon svg path[stroke] { stroke: #fff; }
+html body .modal-overlay .modal.block h3 { font-size: 1.44rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+html body .modal-overlay .modal.block .block-list { grid-column: 1 / -1; list-style: none; margin: 1rem 0 0; padding: .375rem 1rem; background: #fdf4f6; border: 1px solid #f5dde5; border-radius: 22px; }
+html body .modal-overlay .modal.block .block-list li { display: flex; align-items: center; gap: .875rem; padding: .75rem 0; font-size: .94rem; line-height: 1.4; color: #32091a; }
+html body .modal-overlay .modal.block .block-list li + li { border-top: 1px solid #f5dde5; }
+html body .modal-overlay .modal.block .block-list span { width: 36px; height: 36px; flex: none; display: grid; place-items: center; background: #fff; border-radius: 12px; }
+html body .modal-overlay .modal.block .block-list svg { width: 20px; height: 20px; fill: none; stroke: #a8164b; stroke-width: 2; stroke-linecap: round; }
+html body .modal-overlay .modal.block .modal-actions { gap: .75rem; }
+html body .modal-overlay .modal.block .modal-actions button { min-height: 56px; font-size: 1.06rem; font-weight: 700; }
+html body .modal-overlay .modal.block .modal-ok { background: linear-gradient(135deg, #c21e5b, #8c0f3d); box-shadow: 0 8px 20px rgba(168,22,75,.3); }
+html body .modal-overlay .modal.block .modal-cancel { background: #fff; color: #8c0f3d; border: 1.5px solid #e6b3c4; }
