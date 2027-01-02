@@ -97,3 +97,56 @@ html:root body #page-mensagens#page-mensagens #messages-content #chat-window #ch
     max-width: 100% !important;
     min-width: 0 !important;
 }
+
+/* ---------- celular: cabeçalho compacto ---------- */
+@media (max-width: 600px) {
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header {
+        display: grid !important;
+        grid-template-columns: auto auto minmax(0, 1fr) auto !important;
+        grid-template-areas: "back avatar name menu" "status status status status" !important;
+        align-items: center !important;
+        gap: 0.4rem 0.6rem !important;
+        padding: 0.7rem !important;
+        border-radius: 1.4rem !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-back { grid-area: back; margin: 0 !important; width: 2.2rem !important; height: 2.2rem !important; min-width: 0 !important; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-avatar { grid-area: avatar; margin: 0 !important; width: 2.9rem !important; height: 2.9rem !important; min-width: 0 !important; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-avatar img { width: 100% !important; height: 100% !important; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-header-info { display: contents !important; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-name-row { grid-area: name; min-width: 0; margin: 0 !important; justify-content: flex-start !important; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-name-row strong { font-size: 1.05rem !important; line-height: 1.2 !important; text-align: left !important; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-menu-wrap { grid-area: menu; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-menu-btn { width: 2.4rem !important; height: 2.4rem !important; min-width: 0 !important; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-header .chat-status {
+        grid-area: status;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 0.15rem 0.9rem !important;
+        margin: 0 !important;
+        padding-top: 0.4rem !important;
+        border-top: 1px solid rgba(168, 21, 76, 0.18);
+    }
+    /* sem cápsulas e sem rótulos: só ícone + texto */
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status .cs-state,
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status #chat-sub {
+        width: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 0 0 1.15rem !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background-color: transparent !important;
+        background-position: left center !important;
+        background-size: 0.9rem !important;
+        box-shadow: none !important;
+        font-size: 0.75rem !important;
+    }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status .cs-state[hidden] { display: none !important; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status #chat-sub::before { display: none !important; }
+    html:root body #page-mensagens#page-mensagens #messages-content #chat-window .chat-status .cs-state.off::before { content: "Visto" !important; display: inline !important; margin-right: 0.25rem !important; font-size: 0.75rem !important; }
+}
