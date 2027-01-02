@@ -4526,7 +4526,9 @@ async function blockPerson(id) {
 
     const ok = await askConfirm({
         title: `Bloquear ${name}?`,
-        message: `Vocês deixam de se ver no NexaMatch: sem perfil, curtidas, matches nem mensagens. ${name} não recebe nenhum aviso. Você pode desbloquear quando quiser em Meu Perfil.`,
+        message: 'Essa pessoa não é avisada',
+        warning: 'Vocês deixam de se ver e de conversar no NexaMatch. Se mudar de ideia, desbloqueie em Meu Perfil.',
+        variant: 'block',
         confirmText: 'Bloquear',
         cancelText: 'Cancelar',
         danger: true
@@ -4606,7 +4608,7 @@ function askConfirm({ title, message, items = [], image = '', confirmText = 'Con
             <div class="modal ${danger ? 'danger' : ''} ${variant}" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
                 ${image && safeChatImage(image)
                     ? `<img class="modal-photo" src="${image}" alt="Prévia da foto">`
-                    : `<div class="modal-icon">${variant === 'unmatch' ? BROKEN_HEART_ICON : meIcon(danger ? 'trash' : 'check')}</div>`}
+                    : `<div class="modal-icon">${variant === 'block' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb3c9" d="M13.5 2.2l8 3v6c0 4.9-3.1 8.6-7.6 10.4z"/><path fill="currentColor" d="M11 2l8.5 3.2v6c0 5.3-3.6 9.2-8.5 10.8-4.9-1.6-8.5-5.5-8.5-10.8v-6z"/><circle cx="11" cy="11.4" r="4.3" fill="none" stroke="#a8154c" stroke-width="2.2"/><path stroke="#a8154c" stroke-width="2.2" d="M8 14.4l6-6"/></svg>' : variant === 'unmatch' ? BROKEN_HEART_ICON : meIcon(danger ? 'trash' : 'check')}</div>`}
                 <h3 id="modal-title">${escapeHtml(title)}</h3>
                 <p id="modal-text">${escapeHtml(message)}</p>
                 ${items.length ? `<ul class="modal-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : ''}

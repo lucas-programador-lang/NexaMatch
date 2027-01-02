@@ -29,3 +29,17 @@ html body #toast .toast-close { width: 44px; padding: 0; background: transparent
 /* selo do ícone em gradiente */
 html body #toast .toast-ico { width: 2.75rem; height: 2.75rem; border-radius: 0.95rem; background: linear-gradient(145deg, #d6336c, #8e0f3f); }
 html body #toast .toast-ico svg { width: 1.6rem; height: 1.6rem; }
+
+/* janela de bloqueio (opção 1, compacta) */
+html body .modal-overlay .modal.block { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.9rem; align-items: center; text-align: left; padding: 2rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px)); background: #fdeef2; border: 0; color: #3a0b20; }
+html body .modal-overlay .modal.block::before { content: ''; display: block; position: absolute; top: 0.7rem; bottom: auto; left: calc(50% - 1.25rem); right: auto; width: 2.5rem; height: 4px; border-radius: 4px; background: #a8154c40; box-shadow: none; }
+html body .modal-overlay .modal.block .modal-icon { grid-column: 1; grid-row: 1 / span 2; width: 3.75rem; height: 3.75rem; margin: 0; border: 0; border-radius: 1.25rem; background: linear-gradient(145deg, #d6336c, #8e0f3f); color: #fff; box-shadow: 0 8px 18px -8px #8e0f3f; }
+html body .modal-overlay .modal.block .modal-icon svg { width: 2.25rem; height: 2.25rem; }
+html body .modal-overlay .modal.block h3 { grid-column: 2; align-self: end; margin: 0; font-size: 1.25rem; color: #3a0b20; overflow-wrap: anywhere; }
+html body .modal-overlay .modal.block #modal-text { grid-column: 2; align-self: start; margin: 0.15rem 0 0; font-size: 0.86rem; color: #75495a; }
+html body .modal-overlay .modal.block .modal-warning { grid-column: 1 / -1; margin: 1rem 0 0; padding: 0.8rem 0.9rem; background: #fff; border: 0; border-radius: 1rem; font-size: 0.93rem; line-height: 1.45; color: #3a0b20; }
+html body .modal-overlay .modal.block .modal-actions { grid-column: 1 / -1; display: flex; flex-direction: column-reverse; gap: 0.5rem; width: 100%; margin-top: 1rem; }
+html body .modal-overlay .modal.block .modal-actions button { width: 100%; flex: none; min-height: 48px; border-radius: 999px; }
+html body .modal-overlay .modal.block .modal-ok { background: #a8154c; color: #fff; box-shadow: none; }
+html body .modal-overlay .modal.block .modal-cancel { background: transparent; color: #3a0b20; border: 1px solid #a8154c66; }
+html body .modal-overlay .modal.block button:focus-visible { outline: 2px solid #a8154c; outline-offset: 2px; box-shadow: none; }
