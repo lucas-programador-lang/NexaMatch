@@ -461,7 +461,7 @@ function getAudio() {
 function unlockAudio() {
     const ctx = getAudio();
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-    if (ctx) { loadSendSound(ctx); loadReceiveSound(ctx); }
+    if (ctx) { loadSendSound(ctx); loadReceiveSound(ctx); loadTypingSound(ctx); }
 }
 ['pointerdown', 'keydown', 'touchstart'].forEach(name => document.addEventListener(name, unlockAudio, { passive: true }));
 
@@ -526,6 +526,53 @@ function loadReceiveSound(ctx) {
         .then(buffer => { receiveBuffer = buffer; })
         .catch(error => console.warn('Som de recebimento não carregou:', error))
         .finally(() => { receiveBufferLoading = false; });
+}
+
+// Som de "digitando" (typing.mp3): repete enquanto os três pontinhos estão na tela
+let typingBuffer = null;
+let typingBufferLoading = false;
+let typingSource = null;
+let typingWatch = null;
+
+function loadTypingSound(ctx) {
+    if (typingBuffer || typingBufferLoading) return;
+    typingBufferLoading = true;
+    fetch(new URL('typing.mp3', import.meta.url))
+        .then(response => {
+            if (!response.ok) throw new Error('typing.mp3 ' + response.status);
+            return response.arrayBuffer();
+        })
+        .then(data => new Promise((resolve, reject) => ctx.decodeAudioData(data, resolve, reject)))
+        .then(buffer => { typingBuffer = buffer; })
+        .catch(error => console.warn('Som de digitação não carregou:', error))
+        .finally(() => { typingBufferLoading = false; });
+}
+
+function typingBubbleVisible() {
+    const bubble = document.getElementById('typing-bubble');
+    return Boolean(bubble && !document.hidden && bubble.getClientRects().length);
+}
+
+function stopTypingSound() {
+    clearInterval(typingWatch);
+    typingWatch = null;
+    if (typingSource) typingSource.stop();
+    typingSource = null;
+}
+
+function startTypingSound() {
+    if (typingSource || !soundOn || !typingBuffer || !typingBubbleVisible()) return;
+    const ctx = getAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    typingSource = ctx.createBufferSource();
+    typingSource.buffer = typingBuffer;
+    typingSource.loop = true;
+    typingSource.connect(ctx.destination);
+    typingSource.start();
+    // para sozinho se os pontinhos sumirem, a conversa fechar ou o som for desligado
+    typingWatch = setInterval(() => {
+        if (!soundOn || !typingBubbleVisible()) stopTypingSound();
+    }, 150);
 }
 
 // kind: 'send' (mensagem enviada) ou 'receive' (mensagem recebida)
@@ -787,6 +834,8 @@ function updateTypingBubble() {
     } else if (!typing && bubble) {
         bubble.remove();
     }
+    if (typing) startTypingSound();
+    else stopTypingSound();
 }
 
 // Cabeçalho da conversa: o selo acompanha a última palavra do nome (não quebra sozinho)
