@@ -86,3 +86,9 @@ html body .bk-card .bk-btn:focus-visible { outline: 3px solid #ff9dbd; outline-o
 html body .bk-card.bk-chat { flex: none; gap: 14px; margin: 10px 16px; padding: 22px 20px 18px; }
 html body .bk-card.bk-chat .bk-av { width: 56px; height: 56px; }
 html body .bk-card.bk-chat strong { font-size: 1.1rem; }
+
+/* Correção: a lista de bloqueados tinha altura máxima de 100px e cortava o cartão */
+html body #blocked-list { max-height: none; overflow: visible; }
+
+/* Correção: texto invisível no campo de editar mensagem */
+html body .msg-menu textarea { color: #32091a !important; -webkit-text-fill-color: #32091a !important; caret-color: #a8164b; opacity: 1 !important; }
