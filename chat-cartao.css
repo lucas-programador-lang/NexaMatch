@@ -86,3 +86,14 @@ html:root body #page-mensagens#page-mensagens #messages-content #chat-window .ch
     mask: none !important;
 }
 html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city .place-country { display: inline !important; }
+
+/* celular: "Cidade, UF · País" quebra de linha em vez de cortar com "..." */
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city,
+html:root body #page-mensagens#page-mensagens #messages-content #chat-window #chat-sub .cs-city .place-text {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
