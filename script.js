@@ -2699,14 +2699,44 @@ function closeChat() {
 }
 
 // ---------- Apagar e editar mensagens ----------
+const SHEET_ICONS = {
+    trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
+    pen: 'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',
+    check: 'M5 12l5 5 9-10',
+    eye: 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM12 14.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z'
+};
+const sheetIcon = d => `<svg class="ms-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const sheetHead = (icon, title, text) => `<div class="ms-head"><i>${sheetIcon(icon)}</i><div><h2>${title}</h2><p>${text}</p></div></div>`;
+
+// Painel de baixo; onAct recebe o data-act tocado ('close' também ao tocar fora ou usar Esc)
+function openSheet(content, onAct) {
+    const overlay = document.createElement('div');
+    overlay.className = 'ms-overlay msg-menu';
+    overlay.innerHTML = `<div class="ms-sheet" role="dialog" aria-modal="true"><span class="ms-grab"></span>${content}</div>`;
+    const close = () => {
+        document.removeEventListener('keydown', onKey);
+        document.body.style.overflow = '';
+        overlay.remove();
+    };
+    const onKey = event => { if (event.key === 'Escape') onAct('close', close, overlay); };
+    overlay.addEventListener('click', event => {
+        const act = event.target === overlay ? 'close' : event.target.closest('[data-act]')?.dataset.act;
+        if (act) onAct(act, close, overlay);
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+}
 async function clearChat(otherId) {
     const newest = Math.max(0, ...currentThread.map(m => m.time), toMillis(getLastMessage(otherId)?.time) || 0);
     if (!newest) return showToast('Não há mensagens para apagar.');
-    const ok = await askConfirm({
-        title: 'Apagar todas as mensagens?',
-        message: 'Somem só para você. A outra pessoa continua vendo.',
-        confirmText: 'Apagar',
-        danger: true
+    const ok = await new Promise(resolve => {
+        openSheet(`
+            ${sheetHead(SHEET_ICONS.trash, 'Limpar a conversa?', 'As mensagens somem só para você.')}
+            <div class="ms-note">${sheetIcon(SHEET_ICONS.eye)}<span>A outra pessoa continua vendo a conversa.</span></div>
+            <button type="button" class="ms-main" data-act="ok">${sheetIcon(SHEET_ICONS.trash)}Apagar mensagens</button>
+            <button type="button" class="ms-line" data-act="close">Cancelar</button>`,
+            (act, close) => { close(); resolve(act === 'ok'); });
     });
     if (!ok) return;
     try {
@@ -2731,21 +2761,15 @@ function openMessageMenu(messageId) {
     const convRef = doc(db, conv.col, conv.id);
     const canEdit = message.text && !chatLocked(otherId);
 
-    const overlay = document.createElement('div');
-    overlay.className = 'modal-overlay msg-menu';
-    overlay.innerHTML = `
-        <div class="modal" role="dialog" aria-modal="true" aria-label="Opções da mensagem">
-            ${canEdit ? `<textarea maxlength="500" rows="3" aria-label="Texto da mensagem">${escapeHtml(message.text)}</textarea>
-            <button type="button" data-act="save">Salvar edição</button>` : ''}
-            <button type="button" data-act="delete">Apagar esta mensagem</button>
-            <button type="button" data-act="close">Cancelar</button>
-        </div>`;
-    const close = () => overlay.remove();
-
-    overlay.addEventListener('click', async event => {
-        if (event.target === overlay) return close();
-        const act = event.target.dataset.act;
-        if (!act) return;
+    openSheet(`
+        ${canEdit
+            ? sheetHead(SHEET_ICONS.pen, 'Editar mensagem', 'A outra pessoa verá a marca “editada”.')
+            : sheetHead(SHEET_ICONS.trash, 'Sua mensagem', 'Apagar remove para os dois.')}
+        ${canEdit ? `<textarea maxlength="500" rows="2" aria-label="Texto da mensagem">${escapeHtml(message.text)}</textarea>
+        <button type="button" class="ms-main" data-act="save">${sheetIcon(SHEET_ICONS.check)}Salvar alteração</button>` : ''}
+        <button type="button" class="ms-line" data-act="delete">${sheetIcon(SHEET_ICONS.trash)}Apagar para os dois</button>
+        <button type="button" class="ms-quiet" data-act="close">Cancelar</button>`, async (act, close, overlay) => {
+        if (act === 'close') return close();
         const text = overlay.querySelector('textarea')?.value.trim();
         if (act === 'save' && !text) return showToast('A mensagem não pode ficar vazia.');
         close();
@@ -2770,9 +2794,6 @@ function openMessageMenu(messageId) {
             showToast('Não consegui alterar a mensagem. Confira se as novas regras foram publicadas.');
         }
     });
-
-    document.body.appendChild(overlay);
-    requestAnimationFrame(() => overlay.classList.add('show'));
 }
 
 // toque (ou toque longo, para fotos) em uma mensagem sua

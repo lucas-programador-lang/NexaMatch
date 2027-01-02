@@ -61,13 +61,6 @@ html body .modal-overlay .modal.block .modal-actions button { min-height: 56px; 
 html body .modal-overlay .modal.block .modal-ok { background: linear-gradient(135deg, #c21e5b, #8c0f3d); box-shadow: 0 8px 20px rgba(168,22,75,.3); }
 html body .modal-overlay .modal.block .modal-cancel { background: #fff; color: #8c0f3d; border: 1.5px solid #e6b3c4; }
 
-/* Opções da mensagem */
-html body .modal-overlay.msg-menu .modal { display: flex; flex-direction: column; gap: .75rem; background: #fff; color: #32091a; }
-html body .msg-menu textarea { width: 100%; box-sizing: border-box; padding: .8rem; border: 1.5px solid #e6b3c4; border-radius: 16px; font: inherit; font-size: 16px; background: #fdf4f6; color: #32091a; resize: none; }
-html body .msg-menu button { min-height: 52px; border-radius: 999px; border: 1.5px solid #e6b3c4; background: #fff; color: #8c0f3d; font: 700 1rem inherit; cursor: pointer; }
-html body .msg-menu button { font-family: inherit; font-size: 1rem; font-weight: 700; }
-html body .msg-menu button[data-act="save"] { border: 0; background: linear-gradient(135deg, #c21e5b, #8c0f3d); color: #fff; }
-
 /* Pessoas bloqueadas: cartão vinho (Perfil e chat) */
 .bk-sub { margin: 0 0 14px; font-size: .9rem; color: #75495a; }
 html body .bk-card { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 0 0 14px; padding: 28px 22px 20px; text-align: center; color: #fff; background: radial-gradient(circle at 50% 0, rgba(255,98,150,.3), transparent 62%), linear-gradient(165deg, #7d133a, #440920); border: 1px solid rgba(255,196,214,.24); border-radius: 32px; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 40px rgba(68,9,32,.3); }
@@ -90,5 +83,23 @@ html body .bk-card.bk-chat strong { font-size: 1.1rem; }
 /* Correção: a lista de bloqueados tinha altura máxima de 100px e cortava o cartão */
 html body #blocked-list { max-height: none; overflow: visible; }
 
-/* Correção: texto invisível no campo de editar mensagem */
-html body .msg-menu textarea { color: #32091a !important; -webkit-text-fill-color: #32091a !important; caret-color: #a8164b; opacity: 1 !important; }
+
+/* Janelas de mensagem: rosa claro */
+.ms-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: flex-end; justify-content: center; background: rgba(23,6,16,.72); backdrop-filter: blur(6px); }
+.ms-overlay .ms-sheet { box-sizing: border-box; width: 100%; max-width: 440px; max-height: 92dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 12px 22px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 32px 32px 0 0; border: 1px solid #f6d3df; background: radial-gradient(ellipse at 50% 0, #ffe0ea, transparent 45%), linear-gradient(180deg, #fff, #fff5f7); box-shadow: 0 -18px 48px rgba(0,0,0,.4); color: #32091a; text-align: left; animation: ms-up .22s ease-out; }
+@keyframes ms-up { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ms-overlay .ms-sheet { animation: none; } }
+@media (min-width: 700px) { .ms-overlay { align-items: center; } .ms-overlay .ms-sheet { border-radius: 32px; } }
+.ms-overlay .ms-grab { flex: none; align-self: center; width: 48px; height: 5px; margin-bottom: 6px; border-radius: 3px; background: #e6aec0; }
+.ms-overlay .ms-head { display: flex; align-items: center; gap: 16px; padding-left: 5px; }
+.ms-overlay .ms-head i { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 18px; background: linear-gradient(145deg, #d6336c, #8c0f3d); color: #fff; box-shadow: 0 0 0 5px #fbe6ed, 0 10px 18px rgba(140,15,61,.3); }
+.ms-overlay .ms-head h2 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; color: #32091a !important; }
+.ms-overlay .ms-head p { margin: 3px 0 0; font-size: .84rem; line-height: 1.4; color: #76515f; }
+.ms-overlay textarea { box-sizing: border-box; width: 100%; flex: none; resize: none; padding: 14px 16px; border: 2px solid #e98aab; border-radius: 18px; background: #fff !important; color: #32091a !important; -webkit-text-fill-color: #32091a !important; caret-color: #a8164b; font: inherit; font-size: 16px; box-shadow: 0 0 0 4px #fde8ee; }
+.ms-overlay .ms-note { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #f5dde5; border-radius: 16px; background: #fdf0f4; font-size: .84rem; line-height: 1.4; }
+.ms-overlay .ms-ico { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+html body .ms-overlay button { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; border-radius: 999px; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; }
+html body .ms-overlay button.ms-main { border: 0; background: linear-gradient(180deg, #c9245f, #8c0f3d) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 10px 22px rgba(168,22,75,.35); }
+html body .ms-overlay button.ms-line { border: 1.5px solid #f0c7d4; background: #fff !important; color: #8c0f3d !important; box-shadow: 0 4px 12px rgba(140,15,61,.08); }
+html body .ms-overlay button.ms-quiet { min-height: 44px; border: 0; background: transparent !important; color: #76515f !important; box-shadow: none; }
+html body .ms-overlay button:focus-visible { outline: 3px solid #e98aab; outline-offset: 2px; }
