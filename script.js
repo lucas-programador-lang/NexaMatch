@@ -2426,9 +2426,14 @@ const chatLocked = id => isBlocked(id);
 let renderedLockState = '';
 const lockStateOf = id => `${blockedByMe.has(id) ? 1 : 0}${blockedMe.has(id) ? 1 : 0}`;
 
+// Cartão de pessoa bloqueada (Perfil e chat)
+const bkIcon = d => `<svg class="bk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const bkAvatar = photo => `<span class="bk-av">${photo}<i>${bkIcon('M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 9l6 6M15 9l-6 6')}</i></span>`;
+const bkButton = id => `<button type="button" class="bk-btn" onclick="unblockPerson('${escapeHtml(id)}')">${bkIcon('M7 11h10a2 2 0 012 2v6a2 2 0 01-2 2H7a2 2 0 01-2-2v-6a2 2 0 012-2zM8 11V7a4 4 0 017.7-1.5M12 15v2')}Desbloquear</button>`;
+
 function chatBannerHtml(profile) {
     if (profile && blockedByMe.has(profile.id)) {
-        return `<div class="chat-banner locked"><span>${meIcon('ban')}Você bloqueou ${profile.name}.</span><button type="button" class="banner-unblock" onclick="unblockPerson('${profile.id}')">${meIcon('shield')}Desbloquear</button></div>`;
+        return `<div class="bk-card bk-chat">${bkAvatar(`<img src="${profile.photo}" alt="">`)}<div><strong>Você bloqueou ${profile.name}</strong><p>A conversa está pausada. Desbloqueie para voltar a falar.</p></div>${bkButton(profile.id)}</div>`;
     }
     if (profile && chatLocked(profile.id)) {
         return `<div class="chat-banner locked"><span>${meIcon('ban')}Não é possível enviar mensagens para esta pessoa.</span></div>`;
@@ -3558,6 +3563,7 @@ function renderMyProfile() {
                     </div>
                     <div id="me-blocked">
                         <h2>Pessoas bloqueadas</h2>
+                        <p class="bk-sub">Quem está aqui não vê você nem envia mensagens.</p>
                         <div id="blocked-list"></div>
                     </div>
                 </section>
@@ -4685,10 +4691,10 @@ function renderBlockedList() {
             const photo = person ? `<img src="${person.photo}" alt="">` : `<span>?</span>`;
             const place = person ? placeHtml(person) : '';
             return `
-                <article class="blocked-item">
-                    <div class="blocked-avatar">${photo}</div>
-                    <div class="blocked-info"><strong>${name}</strong>${place ? `<small>${place}</small>` : ''}</div>
-                    <button type="button" class="btn-unblock" onclick="unblockPerson('${escapeHtml(id)}')">Desbloquear</button>
+                <article class="bk-card">
+                    ${bkAvatar(photo)}
+                    <div><strong>${name}</strong>${place ? `<small>${place}</small>` : ''}</div>
+                    ${bkButton(id)}
                 </article>`;
         }).join('');
 }

@@ -67,3 +67,22 @@ html body .msg-menu textarea { width: 100%; box-sizing: border-box; padding: .8r
 html body .msg-menu button { min-height: 52px; border-radius: 999px; border: 1.5px solid #e6b3c4; background: #fff; color: #8c0f3d; font: 700 1rem inherit; cursor: pointer; }
 html body .msg-menu button { font-family: inherit; font-size: 1rem; font-weight: 700; }
 html body .msg-menu button[data-act="save"] { border: 0; background: linear-gradient(135deg, #c21e5b, #8c0f3d); color: #fff; }
+
+/* Pessoas bloqueadas: cartão vinho (Perfil e chat) */
+.bk-sub { margin: 0 0 14px; font-size: .9rem; color: #75495a; }
+html body .bk-card { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 0 0 14px; padding: 28px 22px 20px; text-align: center; color: #fff; background: radial-gradient(circle at 50% 0, rgba(255,98,150,.3), transparent 62%), linear-gradient(165deg, #7d133a, #440920); border: 1px solid rgba(255,196,214,.24); border-radius: 32px; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 40px rgba(68,9,32,.3); }
+html body .bk-card > div { max-width: 100%; overflow-wrap: anywhere; }
+html body .bk-card strong { display: block; font-size: 1.3rem; font-weight: 800; color: #fff !important; }
+html body .bk-card small { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: .82rem; color: #ffd9e5 !important; }
+html body .bk-card small * { color: inherit; }
+html body .bk-card p { margin: 6px 0 0; font-size: .9rem; line-height: 1.45; color: #ffd9e5; }
+html body .bk-card .bk-av { position: relative; display: grid; place-items: center; width: 76px; height: 76px; flex: none; border-radius: 50%; background: #f0b0c6; box-shadow: 0 0 0 4px #6b1032, 0 0 0 6px #ff9dbd, 0 0 0 14px rgba(255,157,189,.12); }
+html body .bk-card .bk-av > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+html body .bk-card .bk-av > span { color: #6b0f30; font-size: 1.5rem; font-weight: 800; }
+html body .bk-card .bk-av i { position: absolute; right: -6px; bottom: -4px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #a8164b; }
+html body .bk-card .bk-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+html body .bk-card .bk-btn { display: flex; align-items: center; justify-content: center; gap: 10px; align-self: stretch; min-height: 54px; border: 0; border-radius: 27px; background: linear-gradient(180deg, #fff, #ffe8ef) !important; color: #8c0f3d !important; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 22px rgba(0,0,0,.28); }
+html body .bk-card .bk-btn:focus-visible { outline: 3px solid #ff9dbd; outline-offset: 3px; }
+html body .bk-card.bk-chat { flex: none; gap: 14px; margin: 10px 16px; padding: 22px 20px 18px; }
+html body .bk-card.bk-chat .bk-av { width: 56px; height: 56px; }
+html body .bk-card.bk-chat strong { font-size: 1.1rem; }
